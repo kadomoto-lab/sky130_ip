@@ -1,0 +1,57 @@
+version: 1
+notes: |
+  dig_i2c_master: I2C master core with a byte-level command interface.
+
+  Pins are open-drain style: the pad pulls the line low while *_o_en = 1 and
+  releases it (external pull-up) while *_o_en = 0; *_i read the line.
+
+  Timing: one quarter of an SCL period lasts (prescale + 1) clk, so
+    f_SCL ~= f_clk / (4 * (prescale + 1))   (plus synchronizer / stretching)
+    e.g. f_clk = 50 MHz: prescale = 124 -> ~99 kHz (Standard-mode),
+    prescale = 32 -> ~360 kHz (Fast-mode). The SCL low time is exactly 2
+    quarters, so Fast-mode (tLOW >= 1.3 us) needs (prescale + 1) / f_clk
+    >= 0.65 us, i.e. prescale >= 32 at 50 MHz; 400 kHz itself is not reachable
+    in spec (the high time is 2 quarters + input latency).
+  Inputs: scl_i / sda_i go through 2-FF synchronizers and a glitch filter (a
+  level change is accepted only after it was stable for FILT clk), so spikes
+  shorter than FILT clk are suppressed (UM10204 tSP = 50 ns: FILT * T_clk must
+  be >= 50 ns, e.g. FILT = 4 at 50 MHz = 80 ns). Input latency 2..3 + FILT clk.
+  Clock stretching: after releasing SCL the master waits until SCL reads high
+  before it times the high phase, so a slave holding SCL low stretches it.
+  prescale may be changed at any time (a lower value ends the current quarter
+  at once); the quarter in progress uses the new value.
+
+  Command interface: when busy = 0, a cmd_valid pulse latches the flags and
+  tx_data and runs, in this order:
+    cmd_start : START (a repeated START if the master already owns the bus)
+    cmd_write : send tx_data (MSB first), then read the ACK bit -> rx_nack
+    cmd_read  : receive a byte -> rx_data, then send ACK (cmd_nack = 0) or
+                NACK (cmd_nack = 1)
+    cmd_stop  : STOP
+  (cmd_write and cmd_read together: write wins.) done pulses one clk at the
+  end. arb_lost is set with done when a 1 driven by the master (data bit or
+  START) reads back 0; the master then releases both lines and stops.
+  Between commands the master holds SCL low (it owns the bus) unless the last
+  command ended with STOP.
+  Test: tb_dig_i2c, tb_dig_i2c_fm_spike (with dig_i2c_slave on a wired-AND bus). Parameter FILT (default 4).
+  Single clock clk (rising edge), asynchronous active-low reset rst_n.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  prescale: {kind: signal_in, side: W}
+  cmd_valid: {kind: signal_in, side: W}
+  cmd_start: {kind: signal_in, side: W}
+  cmd_stop: {kind: signal_in, side: W}
+  cmd_write: {kind: signal_in, side: W}
+  cmd_read: {kind: signal_in, side: W}
+  cmd_nack: {kind: signal_in, side: W}
+  tx_data: {kind: signal_in, side: W}
+  rx_data: {kind: signal_out, side: E}
+  rx_nack: {kind: signal_out, side: E}
+  busy: {kind: signal_out, side: E}
+  done: {kind: signal_out, side: E}
+  arb_lost: {kind: signal_out, side: E}
+  scl_i: {kind: signal_in, side: W}
+  scl_o_en: {kind: signal_out, side: E}
+  sda_i: {kind: signal_in, side: W}
+  sda_o_en: {kind: signal_out, side: E}

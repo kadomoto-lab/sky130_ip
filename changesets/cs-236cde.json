@@ -1,0 +1,158 @@
+{
+  "id": "cs-236cde",
+  "project": "sky130_ip",
+  "title": "Layout ana_bgr_amp",
+  "reason": "layout for the sky130_ana_ip package",
+  "actor": "agent:undine-cli/lay-ana_bgr_amp",
+  "created": "2026-11-23T18:31:16+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-236cde",
+  "baseline": "sky130_ip~cs-236cde~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-236cde",
+    "base": "2644cc4bc3260a7fdd1c4c31bce22ce4010514b0",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 292,
+      "sky130_dig_ip": 90,
+      "zz_pilot": 19
+    },
+    "tip": "6a0cffa7ba489cb863aec439db1ae71a83ba1990",
+    "ref": "refs/undine/changesets/sky130_ip/cs-236cde",
+    "commits": 4
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "lvs",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_bgr_amp",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-184916-0009"
+    },
+    {
+      "side": "work",
+      "kind": "erc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_bgr_amp",
+      "project": "sky130_ip~cs-236cde",
+      "job": "20261123-184916-0009",
+      "reused": true
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_bgr_amp",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-184916-001f"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_bgr_amp",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-184916-0026"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w4p0_l2p0_c96892",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-183959-0062"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w4p0_l2p0_c96892",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-183959-007d"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w8p0_l4p0_b22334",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-183959-0086"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w8p0_l4p0_b22334",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-183959-0093"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__pfet_01v8_lvt_w8p0_l8p0_034358",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-183959-00a3"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__pfet_01v8_lvt_w8p0_l8p0_034358",
+      "project": "sky130_ip~cs-236cde",
+      "reused": true,
+      "job": "20261123-183959-00be"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T19:16:37+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "history/sky130_ana_ip.jsonl",
+      "libs/sky130_ana_ip/ana_bgr_amp.oas",
+      "libs/sky130_ana_ip/sky130_fd_pr__nfet_01v8_w4p0_l2p0_c96892.oas",
+      "libs/sky130_ana_ip/sky130_fd_pr__nfet_01v8_w8p0_l4p0_b22334.oas",
+      "libs/sky130_ana_ip/sky130_fd_pr__pfet_01v8_lvt_w8p0_l8p0_034358.oas"
+    ],
+    "tip": "6a0cffa7ba489cb863aec439db1ae71a83ba1990"
+  },
+  "evidence": {
+    "path": "changesets/cs-236cde/evidence",
+    "captured": "2026-11-23T19:16:29+0900",
+    "jobs": 79,
+    "bytes": 47068044
+  }
+}

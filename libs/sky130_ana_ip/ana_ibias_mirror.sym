@@ -1,0 +1,34 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -60 -50 60 -50 {}
+L 4 60 -50 60 50 {}
+L 4 60 50 -60 50 {}
+L 4 -60 50 -60 -50 {}
+L 4 0 -50 0 -70 {undine_pin=VDD}
+L 4 0 50 0 70 {undine_pin=VSS}
+L 4 -60 0 -80 0 {undine_pin=IREF}
+L 4 60 -30 80 -30 {undine_pin=IOUT_N0}
+L 4 60 -10 80 -10 {undine_pin=IOUT_N1}
+L 4 60 10 80 10 {undine_pin=IOUT_P0}
+L 4 60 30 80 30 {undine_pin=IOUT_P1}
+B 5 -2.5 -72.5 2.5 -67.5 {name=VDD dir=inout}
+B 5 -2.5 67.5 2.5 72.5 {name=VSS dir=inout}
+B 5 -82.5 -2.5 -77.5 2.5 {name=IREF dir=in}
+B 5 77.5 -32.5 82.5 -27.5 {name=IOUT_N0 dir=out}
+B 5 77.5 -12.5 82.5 -7.5 {name=IOUT_N1 dir=out}
+B 5 77.5 7.5 82.5 12.5 {name=IOUT_P0 dir=out}
+B 5 77.5 27.5 82.5 32.5 {name=IOUT_P1 dir=out}
+T {@symname} -60 -96 0 0 0.3 0.3 {}
+T {@name} -60 76 0 0 0.2 0.2 {}
+T {VDD} 6 -45 1 0 0.2 0.2 {undine_pin=VDD}
+T {VSS} -6 45 3 0 0.2 0.2 {undine_pin=VSS}
+T {IREF} -55 -6 0 0 0.2 0.2 {undine_pin=IREF}
+T {IOUT_N0} 55 -36 0 1 0.2 0.2 {undine_pin=IOUT_N0}
+T {IOUT_N1} 55 -16 0 1 0.2 0.2 {undine_pin=IOUT_N1}
+T {IOUT_P0} 55 4 0 1 0.2 0.2 {undine_pin=IOUT_P0}
+T {IOUT_P1} 55 24 0 1 0.2 0.2 {undine_pin=IOUT_P1}

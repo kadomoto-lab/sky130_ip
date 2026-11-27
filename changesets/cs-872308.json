@@ -1,0 +1,106 @@
+{
+  "id": "cs-872308",
+  "project": "sky130_ip",
+  "title": "Harden dig_cpu_rv32i",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_cpu_rv32i",
+  "created": "2026-11-23T16:24:08+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-872308",
+  "baseline": "sky130_ip~cs-872308~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-872308",
+    "base": "31069e093ad980c0d9f2d57ea9229d72907b6aea",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "564391be27da2a27db5f19b5d58ebb5daa65daa2",
+    "ref": "refs/undine/changesets/sky130_ip/cs-872308",
+    "commits": 5
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_cpu_rv32i",
+      "project": "sky130_ip~cs-872308",
+      "reused": false,
+      "job": "20261123-182150-0004"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_cpu_rv32i",
+      "project": "sky130_ip~cs-872308",
+      "reused": false,
+      "job": "20261123-182150-0018"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T20:20:46+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_cpu_rv32i.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_cpu_rv32i.intent.yaml",
+      "libs/sky130_dig_ip/dig_cpu_rv32i.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a211o_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a211oi_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a211oi_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a21o_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a22o_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a2bb2o_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a311oi_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__and2_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__and3_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__and4_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__mux2_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand2_8.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand2b_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand3_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand4_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o211a_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o21ai_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o21ba_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o21bai_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o221ai_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o22a_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o311ai_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o31a_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o32a_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o41ai_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__or3b_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__or4b_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__or4bb_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__xnor2_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__xor2_4.oas"
+    ],
+    "tip": "564391be27da2a27db5f19b5d58ebb5daa65daa2"
+  },
+  "evidence": {
+    "path": "changesets/cs-872308/evidence",
+    "captured": "2026-11-23T20:20:36+0900",
+    "jobs": 20,
+    "bytes": 23407472729
+  }
+}

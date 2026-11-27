@@ -1,0 +1,407 @@
+version: 1
+notes: 'vrf-power system testbench: VIN 3.3 V + a 1.8 V supply -> ana_bgr + ana_ibias_bmr (IOUT_P0 ~8.5 uA as LDO
+  IBIAS) -> ana_ldo (1 nF, 1 mA) -> ana_por on VOUT. Limits are the verifier''s.
+
+  '
+ports: {}
+items:
+- id: sys_vmx
+  kind: spec
+  text: VOUT maximum during start-up (V)
+  spec:
+    measure: vmx
+    testbench: tb_ana_power_sys
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 50u 0 70u 3.3)
+      - PWL(0 0 20u 3.3)
+      - PWL(0 0 50u 3.3)
+      - PWL(0 0 200u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 20u 1.8)
+      - PWL(0 0 100u 0 120u 1.8)
+      - PWL(0 0 50u 1.8)
+      - PWL(0 0 200u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sys_vend
+  kind: spec
+  text: VOUT at 390 us (V)
+  spec:
+    measure: vend
+    testbench: tb_ana_power_sys
+    min: 1.74
+    max: 1.86
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 50u 0 70u 3.3)
+      - PWL(0 0 20u 3.3)
+      - PWL(0 0 50u 3.3)
+      - PWL(0 0 200u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 20u 1.8)
+      - PWL(0 0 100u 0 120u 1.8)
+      - PWL(0 0 50u 1.8)
+      - PWL(0 0 200u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sys_vref
+  kind: spec
+  text: VREF at 390 us (V)
+  spec:
+    measure: vref_end
+    testbench: tb_ana_power_sys
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 50u 0 70u 3.3)
+      - PWL(0 0 20u 3.3)
+      - PWL(0 0 50u 3.3)
+      - PWL(0 0 200u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 20u 1.8)
+      - PWL(0 0 100u 0 120u 1.8)
+      - PWL(0 0 50u 1.8)
+      - PWL(0 0 200u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sys_trel
+  kind: spec
+  text: 'POR on VOUT: release time (s)'
+  spec:
+    measure: trel
+    testbench: tb_ana_power_sys
+    max: 0.00038
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 50u 0 70u 3.3)
+      - PWL(0 0 20u 3.3)
+      - PWL(0 0 50u 3.3)
+      - PWL(0 0 200u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 20u 1.8)
+      - PWL(0 0 100u 0 120u 1.8)
+      - PWL(0 0 50u 1.8)
+      - PWL(0 0 200u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: sys_vrel
+  kind: spec
+  text: 'POR on VOUT: VOUT at release (V; >= ana_por''s release threshold 1.35 V: with a slow 1.8 V domain VOUT
+    follows VREF up slowly and the POR releases near its threshold)'
+  spec:
+    measure: vrel
+    testbench: tb_ana_power_sys
+    min: 1.35
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 50u 0 70u 3.3)
+      - PWL(0 0 20u 3.3)
+      - PWL(0 0 50u 3.3)
+      - PWL(0 0 200u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 20u 1.8)
+      - PWL(0 0 100u 0 120u 1.8)
+      - PWL(0 0 50u 1.8)
+      - PWL(0 0 200u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sys_n2
+  kind: spec
+  text: 'POR on VOUT: second release edge (must be absent)'
+  spec:
+    measure: trel2
+    testbench: tb_ana_power_sys
+    max: 0
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 50u 0 70u 3.3)
+      - PWL(0 0 20u 3.3)
+      - PWL(0 0 50u 3.3)
+      - PWL(0 0 200u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 20u 1.8)
+      - PWL(0 0 100u 0 120u 1.8)
+      - PWL(0 0 50u 1.8)
+      - PWL(0 0 200u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sys_iin
+  kind: spec
+  text: VIN current at the end (A; 1 mA load; LDO Iq ~48 x IBIAS, IBIAS = bmr IOUT_P0 up to 11 uA)
+  spec:
+    measure: -iin
+    testbench: tb_ana_power_sys
+    max: 0.0017
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 50u 0 70u 3.3)
+      - PWL(0 0 20u 3.3)
+      - PWL(0 0 50u 3.3)
+      - PWL(0 0 200u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 20u 1.8)
+      - PWL(0 0 100u 0 120u 1.8)
+      - PWL(0 0 50u 1.8)
+      - PWL(0 0 200u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sys_fast18
+  kind: spec
+  text: 'VIN up first, then the 1.8 V supply steps up in 100 ns / 1 us: VOUT maximum (V)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_power_sys
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    conditions:
+      tb_ana_power_sys/Vin.value:
+      - PWL(0 0 20u 3.3)
+      tb_ana_power_sys/Vdd18.value:
+      - PWL(0 0 100u 0 100.1u 1.8)
+      - PWL(0 0 100u 0 101u 1.8)
+  source:
+    by: agent:vrf-power
+- id: boot_vend
+  kind: spec
+  text: 'bootstrapped (bgr/bmr from VOUT; not supported): VOUT stays off at 390 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_power_sys_boot
+    max: 0.1
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: boot_vmx
+  kind: spec
+  text: 'bootstrapped: VOUT maximum (V)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_power_sys_boot
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 400u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=390u
+    - .meas tran vref_end FIND v(vref) AT=390u
+    - .meas tran ib_end FIND v(ibias) AT=390u
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran vrel FIND v(vout) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran tup WHEN v(vout)=1.75 RISE=1
+    - .meas tran rend FIND v(rst_n) AT=390u
+    - .meas tran iin AVG i(vin) FROM=380u TO=390u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power

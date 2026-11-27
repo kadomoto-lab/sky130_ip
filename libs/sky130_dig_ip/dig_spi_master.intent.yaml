@@ -1,0 +1,35 @@
+version: 1
+notes: |
+  dig_spi_master: SPI master core, modes 0-3, MSB/LSB first, 8/16/32-bit
+  transfers, programmable SCLK divider, manual chip selects.
+
+    SCLK frequency = f_clk / (2 * (div + 1)); div = 0 gives f_clk / 2.
+    len: 0 = 8 bit, 1 = 16 bit, 2/3 = 32 bit. tx_data/rx_data are right
+    aligned (an 8-bit transfer uses bits [7:0]).
+    start (one clk pulse, ignored while busy) latches tx_data and the
+    configuration; done pulses one clk when rx_data is valid (it holds the
+    value until the next transfer completes).
+    Timing: after start, the first SCLK edge comes div+1 clks later (CS setup)
+    and done comes div+1 clks after the last edge (CS hold). cs_n follows
+    cs_en directly (cs_n[i] = ~cs_en[i]); software frames the transfers.
+    MISO is sampled on the clk edge that makes the sampling SCLK edge.
+  Test: tb_dig_spi_master (behavioural slave, all 4 modes, MSB/LSB, 8/16/32 bit).
+  Single clock clk (rising edge), asynchronous active-low reset rst_n.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  cpol: {kind: signal_in, side: W}
+  cpha: {kind: signal_in, side: W}
+  lsb_first: {kind: signal_in, side: W}
+  len: {kind: signal_in, side: W}
+  div: {kind: signal_in, side: W}
+  start: {kind: signal_in, side: W}
+  tx_data: {kind: signal_in, side: W}
+  rx_data: {kind: signal_out, side: E}
+  busy: {kind: signal_out, side: E}
+  done: {kind: signal_out, side: E}
+  cs_en: {kind: signal_in, side: W}
+  cs_n: {kind: signal_out, side: E}
+  sclk: {kind: signal_out, side: E}
+  mosi: {kind: signal_out, side: E}
+  miso: {kind: signal_in, side: W}

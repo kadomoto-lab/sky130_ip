@@ -1,0 +1,21 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_apb_uart
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  core_util: 45.0
+variables:
+  FP_PDN_MULTILAYER: false
+  RT_MAX_LAYER: met4
+  PL_TARGET_DENSITY_PCT: 55
+  CTS_SINK_CLUSTERING_SIZE: 10
+  EXTRA_EXCLUDED_CELLS:
+  - sky130_fd_sc_hd__clkdlybuf4s*
+  - sky130_fd_sc_hd__buf_1
+  - sky130_fd_sc_hd__clkbuf_1
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  DESIGN_REPAIR_MAX_SLEW_PCT: 40
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 40

@@ -1,0 +1,35 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_temp_sense.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VPTAT: vp}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10p}
+    pins: {p: vp, m: '0'}
+  Iload:
+    symbol: devices/isource.sym
+    props: {value: PWL(0 0 20u 0 20.01u 1u 40u 1u 40.01u 0)}
+    pins: {p: vp, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10n 60u
+
+      .meas tran v0 FIND v(vp) AT=19.9u
+
+      .meas tran vmn MIN v(vp) FROM=20u TO=40u
+
+      .meas tran v1 FIND v(vp) AT=39.9u
+
+      .meas tran ovh MAX v(vp) FROM=20.2u TO=40u
+
+      .meas tran vmx MAX v(vp) FROM=40u TO=60u
+
+      .meas tran v2 FIND v(vp) AT=59.9u'}

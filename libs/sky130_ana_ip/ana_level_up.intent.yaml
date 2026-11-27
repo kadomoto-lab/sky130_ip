@@ -1,0 +1,169 @@
+version: 1
+notes: 'Level shifter 1.8 V logic -> 3.3 V logic: 1.8 V input buffer (core devices), cross-coupled g5v0d10v5 pMOS
+  latch with g5v0d10v5 nMOS pull-downs driven by IN / INB, 3.3 V output inverter (g5v0d10v5). OUT (0 / VDDH) follows
+  IN (0 / VDD). Supplies: VDD 1.8 V, VDDH 3.3 V (any order once both are up; no static current). Not a power-up-safe
+  shifter: with VDD off the output is undefined.
+
+  Operating range (specified, s5..s7): VDD 1.6 .. 1.8 V, VDDH 3.0 .. 3.63 V. Static VDDH current is thick-oxide
+  leakage: < 6 nA typically, up to ~11 nA at sf 125 C / 3.63 V (limit 30 nA at 125 C). With 100 ps input edges the
+  core nodes see a Miller kick to ~1.94 V (s7: <= 1.95 V).'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VDDH:
+    kind: supply
+    side: N
+  IN:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Delay IN rise (0.9 V) to OUT rise (1.65 V), 20 fF load, at most 1 ns
+  spec:
+    measure: tr
+    max: 1.0e-09
+    testbench: tb_ana_level_up
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tr TRIG v(IN) VAL=0.9 RISE=1 TARG v(OUT) VAL=1.65 RISE=1
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: Delay IN fall to OUT fall, 20 fF load, at most 1 ns
+  spec:
+    measure: tf
+    max: 1.0e-09
+    testbench: tb_ana_level_up
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tf TRIG v(IN) VAL=0.9 FALL=1 TARG v(OUT) VAL=1.65 FALL=1
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Output high level at least 3.25 V
+  spec:
+    measure: voh
+    min: 3.25
+    testbench: tb_ana_level_up
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran voh FIND v(OUT) AT=14n
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Static current from VDDH (IN high, settled) at most 10 nA (30 nA at 125 C)
+  spec:
+    measure: -ih
+    max: 1.0e-08
+    testbench: tb_ana_level_up
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran ih AVG i(Vddh) FROM=12n TO=14n
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 3.0e-08
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: 'Static current from VDDH at VDDH 3.63 V, IN high or low, every corner incl. sf / fs: at most 10 nA (30
+    nA at 125 C)'
+  spec:
+    measure: max(-ih, -il)
+    max: 1.0e-08
+    testbench: tb_ana_level_up_sup
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    corners:
+    - tt
+    - ss
+    - ff
+    - sf
+    - fs
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 3.0e-08
+    conditions:
+      tb_ana_level_up_sup/Vddh.value:
+      - '3.63'
+    meas:
+    - .meas tran ih AVG i(Vddh) FROM=31n TO=34n
+    - .meas tran il AVG i(Vddh) FROM=21n TO=24n
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: Delays (IN 50 % to OUT 50 % of VDDH) at most 1 ns at VDD 1.6 / 1.8 V and VDDH 3.0 / 3.63 V
+  spec:
+    measure: max(tr, tf)
+    max: 1.0e-09
+    testbench: tb_ana_level_up_sup
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    conditions:
+      tb_ana_level_up_sup/Vdd.value:
+      - '1.6'
+      - '1.8'
+      tb_ana_level_up_sup/Vddh.value:
+      - '3.0'
+      - '3.63'
+    meas:
+    - .meas tran tr TRIG v(P01) VAL=0.5 RISE=2 TARG v(ONRM) VAL=0.5 RISE=2
+    - .meas tran tf TRIG v(P01) VAL=0.5 FALL=2 TARG v(ONRM) VAL=0.5 FALL=2
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: Core-device nodes (IN, inb, inbuf) stay within -0.15 .. 1.95 V with 100 ps input edges and VDDH 3.63 V (Miller
+    kick from the thick-oxide pull-downs)
+  spec:
+    measure: max(mx_inb, mx_inbuf, 1.8-mn_inb, 1.8-mn_inbuf)
+    max: 1.95
+    testbench: tb_ana_level_up_sup
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    conditions:
+      tb_ana_level_up_sup/Vddh.value:
+      - '3.63'
+    meas:
+    - .meas tran mx_inb MAX v(x1.inb)
+    - .meas tran mx_inbuf MAX v(x1.inbuf)
+    - .meas tran mn_inb MIN v(x1.inb)
+    - .meas tran mn_inbuf MIN v(x1.inbuf)
+  source:
+    by: agent:ana-sig

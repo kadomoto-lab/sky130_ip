@@ -1,0 +1,52 @@
+version: 1
+notes: "dig_apb_regbank: APB3 slave wrapper around dig_regbank.\nEach 8-bit register sits in bits [7:0] of a 32-bit word (upper\
+  \ bits read 0,\nwrites to them ignored): APB offset = 4 x reg-bus address.\n  0x000 + 4*i : CFG[i]  (i < NREG)   R/W\n \
+  \ 0x100 + 4*j : STAT[j] (j < NSTAT)  RO   (STAT_BASE 0x40 x 4)\n  any other offset in the 4 KiB slot (incl. 0x200..0xFFF):\
+  \ reads 0, writes\n  ignored, no stat_rd. paddr[1:0] is ignored (byte offsets alias the word).\nThe regbank runs with RD_REG\
+  \ = 0 (combinational rdata, needed at zero wait).\nZero wait states (pready = 1), pslverr = 0.\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  psel:
+    kind: signal_in
+    side: W
+  penable:
+    kind: signal_in
+    side: W
+  pwrite:
+    kind: signal_in
+    side: W
+  paddr:
+    kind: signal_in
+    side: W
+  pwdata:
+    kind: signal_in
+    side: W
+  prdata:
+    kind: signal_out
+    side: E
+  pready:
+    kind: signal_out
+    side: E
+  pslverr:
+    kind: signal_out
+    side: E
+  cfg:
+    kind: signal_out
+    side: N
+  cfg_wr:
+    kind: signal_out
+    side: N
+  stat:
+    kind: signal_in
+    side: S
+  stat_rd:
+    kind: signal_out
+    side: S
+supplies:
+  VPWR: supply
+  VGND: ground

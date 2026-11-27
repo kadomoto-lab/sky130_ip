@@ -1,0 +1,78 @@
+{
+  "id": "cs-a5e6a9",
+  "project": "sky130_ip",
+  "title": "Harden dig_apb_bridge",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_apb_bridge",
+  "created": "2026-11-23T16:24:32+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-a5e6a9",
+  "baseline": "sky130_ip~cs-a5e6a9~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-a5e6a9",
+    "base": "1d0a2e5f83fa8a20bd96174d20ff0ea10accde11",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "ab7b4284ed80758ce353e02d7dacfe5879e27396",
+    "ref": "refs/undine/changesets/sky130_ip/cs-a5e6a9",
+    "commits": 2
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_bridge",
+      "project": "sky130_ip~cs-a5e6a9",
+      "reused": false,
+      "job": "20261123-163951-0004"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_bridge",
+      "project": "sky130_ip~cs-a5e6a9",
+      "reused": false,
+      "job": "20261123-163951-0019"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T16:40:24+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_apb_bridge.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_apb_bridge.intent.yaml",
+      "libs/sky130_dig_ip/dig_apb_bridge.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__clkbuf_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o21bai_2.oas"
+    ],
+    "tip": "ab7b4284ed80758ce353e02d7dacfe5879e27396"
+  },
+  "evidence": {
+    "path": "changesets/cs-a5e6a9/evidence",
+    "captured": "2026-11-23T16:40:23+0900",
+    "jobs": 5,
+    "bytes": 265938581
+  }
+}

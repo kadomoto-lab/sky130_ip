@@ -1,0 +1,20 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50u 0.9 50.05u 1.8 51u 1.8 51.05u 0.918 85u 1.53 85.05u 1.0 87u 1.0 87.05u
+        1.566 100u 1.8 300u 1.8 300.05u 1.2 300.2u 1.2 300.25u 1.8 400u 1.8 400.05u 0.9 402u 0.9 402.05u 1.8 700u 1.8)}
+    pins: {p: vdd, m: '0'}
+  X1:
+    symbol: sky130_ana_ip/ana_por.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', RST_N: rst_n}
+  CR:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 100f}
+    pins: {p: rst_n, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: .tran 10n 700u}

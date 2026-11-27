@@ -1,0 +1,255 @@
+version: 1
+notes: 'Unity-gain voltage buffer: two-stage Miller op-amp (LVT nMOS input pair, pMOS common-source output stage
+  that sources the load current, 100 uA class-A nMOS sink) wired as a follower inside the cell.
+
+  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source). Supply 1.8 V, quiescent ~160 uA.
+
+  Load: designed for 10 kOhm || 10 pF to VSS (the pMOS stage sources up to ~0.5 mA). Input / output range 0.6 ..
+  1.5 V (all corners, -40..125 C, 10 k || 10 pF): the loop gain stays >= 40 dB, i.e. incremental gain within 1 %
+  of unity, and the output device M6 stays saturated (s9..s12). At 0.5 V the tail is in triode: loop gain ~35 dB
+  (gain ~2 % low) and ~3 MHz loop bandwidth at ss -40 C; below that the error grows quickly.
+
+  Rev. 3 (after the vrf-amps review): LVT pair W24 L1 (was W8), LVT mirror W24 L2 (was W12 L1), output pMOS W240
+  (was W120), bias devices W8 / W16 / W80 (was W2 / W4 / W20). Offset: systematic < 1.5 mV; random (Monte Carlo,
+  tt, 40 runs) sigma 1.9 mV (was 3.9 mV).'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VIN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: 'Systematic offset at VIN 0.9 V (10 k || 10 pF) within +-3 mV: |OUT - VIN|'
+  spec:
+    measure: abs(voff)
+    max: 0.003
+    testbench: tb_ana_vbuf
+    analysis:
+      type: dc
+      source: Vin
+      start: 0
+      stop: 1.8
+      step: 0.005
+    meas: .meas dc voff FIND par('v(OUT)-v(VIN)') AT=0.9
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: 'Output swing low: follower error below 10 mV down to VIN 0.5 V'
+  spec:
+    measure: abs(elo)
+    max: 0.01
+    testbench: tb_ana_vbuf
+    analysis:
+      type: dc
+      source: Vin
+      start: 0
+      stop: 1.8
+      step: 0.005
+    meas: .meas dc elo FIND par('v(OUT)-v(VIN)') AT=0.5
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: 'Output swing high: follower error below 10 mV up to VIN 1.5 V'
+  spec:
+    measure: abs(ehi)
+    max: 0.01
+    testbench: tb_ana_vbuf
+    analysis:
+      type: dc
+      source: Vin
+      start: 0
+      stop: 1.8
+      step: 0.005
+    meas: .meas dc ehi FIND par('v(OUT)-v(VIN)') AT=1.5
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Settling of a 0.6 -> 1.2 V step to 0.1 % (1.2 mV) within 1 us (10 k || 10 pF)
+  spec:
+    measure: settle(v(OUT), tol=1.2m, from=1u, to=2u)
+    max: 1.0e-06
+    testbench: tb_ana_vbuf_step
+    analysis:
+      type: tran
+      step: 1n
+      stop: 3u
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: Settling of a 1.2 -> 0.6 V step to 0.1 % within 1 us
+  spec:
+    measure: settle(v(OUT), tol=1.2m, from=2u, to=3u)
+    max: 1.0e-06
+    testbench: tb_ana_vbuf_step
+    analysis:
+      type: tran
+      step: 1n
+      stop: 3u
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: Closed-loop AC peaking at most 1.5 dB (10 k || 10 pF; phase margin > ~55 deg)
+  spec:
+    measure: pk
+    max: 1.5
+    testbench: tb_ana_vbuf_ol
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+    meas: .meas ac pk MAX vdb(OUT)
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: Closed-loop -3 dB bandwidth at least 2 MHz (10 k || 10 pF)
+  spec:
+    measure: f_3db_hz
+    min: 2000000.0
+    testbench: tb_ana_vbuf_ol
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: Quiescent supply current (without the load current; incl. 10 uA IBIAS) at most 200 uA
+  spec:
+    measure: -idd-irl
+    max: 0.0002
+    testbench: tb_ana_vbuf_step
+    analysis:
+      type: tran
+      step: 1n
+      stop: 3u
+    meas:
+    - .meas tran idd AVG i(Vdd) FROM=0.5u TO=0.9u
+    - .meas tran irl AVG i(Vrl) FROM=0.5u TO=0.9u
+  source:
+    by: agent:ana-sig
+- id: s9
+  kind: spec
+  text: 'Range low end: loop gain T = OUT/(VIN - OUT) at least 40 dB at VIN 0.6 V (10 k || 10 pF; incremental gain
+    within 1 %)'
+  spec:
+    measure: dc_gain_db
+    min: 40
+    testbench: tb_ana_vbuf_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+    conditions:
+      tb_ana_vbuf_fl/Vcm.value:
+      - '0.6'
+  source:
+    by: agent:ana-sig
+- id: s10
+  kind: spec
+  text: 'Range high end: loop gain at least 40 dB at VIN 1.5 V'
+  spec:
+    measure: dc_gain_db
+    min: 40
+    testbench: tb_ana_vbuf_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+    conditions:
+      tb_ana_vbuf_fl/Vcm.value:
+      - '1.5'
+  source:
+    by: agent:ana-sig
+- id: s11
+  kind: spec
+  text: Loop gain at least 55 dB at VIN 0.9 V
+  spec:
+    measure: dc_gain_db
+    min: 55
+    testbench: tb_ana_vbuf_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s12
+  kind: spec
+  text: Output device M6 saturated with >= 20 mV margin at VIN 1.5 V (sourcing 150 uA into 10 k + the 100 uA sink)
+  spec:
+    measure: x1.xm6.vds_minus_vdsat
+    min: 0.02
+    testbench: tb_ana_vbuf_fl
+    analysis:
+      type: op
+    conditions:
+      tb_ana_vbuf_fl/Vcm.value:
+      - '1.5'
+  source:
+    by: agent:ana-sig
+- id: s13
+  kind: spec
+  text: 'Offset v(OUT) - v(VIN) within +-8 mV at VIN 0.9 V (systematic < 1.5 mV; run check_specs with mismatch:
+    sigma ~1.9 mV, so the limit is ~4 sigma)'
+  spec:
+    measure: v(OUT) - v(VCMDC)
+    min: -0.008
+    max: 0.008
+    testbench: tb_ana_vbuf_fl
+    analysis:
+      type: op
+  source:
+    by: agent:ana-sig
+- id: s14
+  kind: spec
+  text: Tail M5 saturated (vds - vdsat >= 0) at VIN 0.7 V
+  spec:
+    measure: x1.xm5.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_fl
+    analysis:
+      type: op
+    conditions:
+      tb_ana_vbuf_fl/Vcm.value:
+      - '0.7'
+  source:
+    by: agent:ana-sig

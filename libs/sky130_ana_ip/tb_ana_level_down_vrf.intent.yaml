@@ -1,0 +1,81 @@
+version: 1
+notes: 'vrf-logicsw: ana_level_down stress (IN 3.63 V)'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: IN rise -> OUT rise
+  spec:
+    measure: tr
+    max: 1.0e-09
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tr TRIG v(P01) VAL=0.5 RISE=2 TARG v(ONRM) VAL=0.5 RISE=2
+    testbench: tb_ana_level_down_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v2
+  kind: spec
+  text: IN fall -> OUT fall
+  spec:
+    measure: tf
+    max: 1.0e-09
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tf TRIG v(P01) VAL=0.5 FALL=2 TARG v(ONRM) VAL=0.5 FALL=2
+    testbench: tb_ana_level_down_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v3
+  kind: spec
+  text: max of inb / OUT (the 1.8 V inverter's nodes)
+  spec:
+    measure: max(mx_inb, mx_out)
+    max: 1.95
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas:
+    - .meas tran mx_inb MAX v(x1.inb)
+    - .meas tran mx_out MAX v(OUT)
+    testbench: tb_ana_level_down_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v4
+  kind: spec
+  text: min of inb / OUT
+  spec:
+    measure: min(mn_inb, mn_out)
+    min: -0.15
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas:
+    - .meas tran mn_inb MIN v(x1.inb)
+    - .meas tran mn_out MIN v(OUT)
+    testbench: tb_ana_level_down_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v5
+  kind: spec
+  text: VDD static current IN high
+  spec:
+    measure: -ih
+    max: 1.0e-08
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran ih AVG i(Vdd) FROM=31n TO=34n
+    testbench: tb_ana_level_down_vrf
+  source:
+    by: agent:vrf-logicsw

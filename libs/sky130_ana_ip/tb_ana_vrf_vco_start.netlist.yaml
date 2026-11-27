@@ -1,0 +1,67 @@
+version: 1
+ports: []
+instances:
+  Vdds:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 1010n 1.8)}
+    pins: {p: VDDS, m: '0'}
+  Vddf:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 11n 1.8)}
+    pins: {p: VDDF, m: '0'}
+  Vc:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: VC09, m: '0'}
+  CLs0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Os0, m: '0'}
+  xs0:
+    symbol: sky130_ana_ip/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDS, VCTRL: '0', OUT: Os0, VSS: '0'}
+  CLsm:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Osm, m: '0'}
+  xsm:
+    symbol: sky130_ana_ip/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDS, VCTRL: VC09, OUT: Osm, VSS: '0'}
+  CLsv:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Osv, m: '0'}
+  xsv:
+    symbol: sky130_ana_ip/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDS, VCTRL: VDDS, OUT: Osv, VSS: '0'}
+  CLf0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Of0, m: '0'}
+  xf0:
+    symbol: sky130_ana_ip/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDF, VCTRL: '0', OUT: Of0, VSS: '0'}
+  CLfm:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ofm, m: '0'}
+  xfm:
+    symbol: sky130_ana_ip/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDF, VCTRL: VC09, OUT: Ofm, VSS: '0'}
+  CLfv:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ofv, m: '0'}
+  xfv:
+    symbol: sky130_ana_ip/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDF, VCTRL: VDDF, OUT: Ofv, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: .tran 20p 2u}

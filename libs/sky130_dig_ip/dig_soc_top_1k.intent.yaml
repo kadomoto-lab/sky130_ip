@@ -1,0 +1,68 @@
+version: 1
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  uart_txd:
+    kind: signal_out
+    side: E
+  uart_rxd:
+    kind: signal_in
+    side: W
+  gpio_in:
+    kind: signal_in
+    side: W
+  gpio_out:
+    kind: signal_out
+    side: E
+  gpio_oe:
+    kind: signal_out
+    side: E
+  spi_sclk:
+    kind: signal_out
+    side: E
+  spi_mosi:
+    kind: signal_out
+    side: E
+  spi_miso:
+    kind: signal_in
+    side: W
+  spi_cs_n:
+    kind: signal_out
+    side: E
+  i2c_scl_i:
+    kind: signal_in
+    side: W
+  i2c_scl_oe:
+    kind: signal_out
+    side: E
+  i2c_sda_i:
+    kind: signal_in
+    side: W
+  i2c_sda_oe:
+    kind: signal_out
+    side: E
+  pwm:
+    kind: signal_out
+    side: E
+  cfg:
+    kind: signal_out
+    side: N
+  cfg_wr:
+    kind: signal_out
+    side: N
+  stat:
+    kind: signal_in
+    side: N
+  ext_irq:
+    kind: signal_in
+    side: W
+  sys_rst_n:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

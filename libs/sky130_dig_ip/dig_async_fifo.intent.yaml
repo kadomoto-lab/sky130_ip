@@ -1,0 +1,23 @@
+version: 1
+notes: |
+  dig_async_fifo: dual-clock FIFO with gray-coded pointers (Cummings style).
+  Depth = 2**AW. First-word-fall-through: rdata shows the oldest entry while
+  rempty = 0; rinc pops it. winc while wfull and rinc while rempty are
+  ignored. Each side has its own asynchronous reset; reset both sides together
+  (e.g. from one source through a dig_reset_sync per domain).
+  wfull / rempty are exact in their own domain and pessimistic (they release
+  two to three cycles late) with respect to the other side. AW >= 2. wlevel / rlevel
+  give the fill level as seen from each side (pessimistic in the same way).
+ports:
+  wclk: {kind: clock, side: W}
+  wrst_n: {kind: signal_in, side: W}
+  winc: {kind: signal_in, side: W}
+  wdata: {kind: signal_in, side: W}
+  wfull: {kind: signal_out, side: E}
+  wlevel: {kind: signal_out, side: E}
+  rclk: {kind: clock, side: W}
+  rrst_n: {kind: signal_in, side: W}
+  rinc: {kind: signal_in, side: W}
+  rdata: {kind: signal_out, side: E}
+  rempty: {kind: signal_out, side: E}
+  rlevel: {kind: signal_out, side: E}

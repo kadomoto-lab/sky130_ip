@@ -1,0 +1,9 @@
+/runs/
+/tapeout/
+/llm/
+/.undine/
+*.pre-split
+/changesets/*/evidence/
+/changesets/requests.jsonl
+/changesets/requests/
+__pycache__/

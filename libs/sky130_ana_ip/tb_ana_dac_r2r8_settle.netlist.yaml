@@ -1,0 +1,33 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vrp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VREFP, m: '0'}
+  Vd7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 1u 0 1.001u 1.8)}
+    pins: {p: D7, m: '0'}
+  Vdl:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: DL, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: OUT, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_dac_r2r8.sym
+    props: {}
+    pins: {VDD: VDD, VREFP: VREFP, D0: DL, D1: DL, D2: DL, D3: DL, D4: DL, D5: DL, D6: DL, D7: D7, OUT: OUT, VREFN: '0', VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 2n 3u
+
+      .save all'}

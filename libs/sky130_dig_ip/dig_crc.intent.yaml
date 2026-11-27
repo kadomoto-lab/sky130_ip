@@ -1,0 +1,18 @@
+version: 1
+notes: |
+  dig_crc: byte-serial CRC engine (one byte per clock), parameterizable.
+  Presets (parameter sets):
+    CRC-8         WIDTH=8,  POLY=8'h07,        INIT=0,           REFIN=0, REFOUT=0, XOROUT=0      check 0xF4
+    CRC-16-CCITT  WIDTH=16, POLY=16'h1021,     INIT=16'hFFFF,    REFIN=0, REFOUT=0, XOROUT=0      check 0x29B1 (CCITT-FALSE)
+    CRC-32        WIDTH=32, POLY=32'h04C11DB7, INIT=32'hFFFFFFFF,REFIN=1, REFOUT=1, XOROUT=32'hFFFFFFFF  check 0xCBF43926
+  ("check" = CRC of the ASCII string "123456789").
+  init = 1 loads INIT (takes priority over din_valid). din_valid = 1 adds
+  din to the CRC at the clock edge. crc is the final value (reflection and
+  XOROUT applied), valid the cycle after the last byte.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  init: {kind: signal_in, side: W}
+  din_valid: {kind: signal_in, side: W}
+  din: {kind: signal_in, side: W}
+  crc: {kind: signal_out, side: E}

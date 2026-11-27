@@ -1,0 +1,78 @@
+version: 1
+notes: 'CMOS transmission gate of LVT devices (nMOS 6/0.15 um || pMOS 20/0.5 um) with its own inverter for EN: EN
+  = 1 connects A and B, EN = 0 isolates them. Signals 0 .. VDD (1.8 V). No bias. Body of the nMOS at VSS, of the
+  pMOS at VDD; A / B must stay within the rails.
+
+  LVT devices because standard-Vt ones leave a mid-rail dead zone at 1.8 V (Ron ~20 kOhm at ss). Ron peaks near
+  mid-rail (~0.8 kOhm at ss); the price is off leakage: ~1 nA typ, 12 nA ff, 42 nA at fs (the LVT pMOS 20/0.5 um
+  leaks most at fs) at 27 C; up to ~2.5 uA at fs 125 C. A longer pMOS (40/0.75 um) would leak < 20 nA at fs but
+  triples the switch charge (worse pedestal in ana_sh), so the limits cover fs instead.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  A:
+    kind: inout
+    side: W
+  EN:
+    kind: signal_in
+    side: W
+  B:
+    kind: inout
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: On-resistance at most 1 kOhm over the whole 0 .. 1.8 V range (EN = 1; 1.1 kOhm at -40 C)
+  spec:
+    measure: ronmax
+    max: 1000
+    testbench: tb_ana_tgate
+    temps:
+      -40:
+        max: 1100
+      27: {}
+      125: {}
+    analysis:
+      type: dc
+      source: Vb
+      start: 0
+      stop: 1.79
+      step: 0.01
+    meas: .meas dc ronmax MAX par('(v(A)-v(B))/10u')
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: 'Off: current through the switch (EN = 0, A = 1.8 V, B swept 0 .. 1.8 V) at most 50 nA (3 uA at 125 C: LVT;
+    corners incl. sf / fs)'
+  spec:
+    measure: ileak
+    max: 5.0e-08
+    testbench: tb_ana_tgate_off
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 3.0e-06
+    corners:
+    - tt
+    - ss
+    - ff
+    - sf
+    - fs
+    analysis:
+      type: dc
+      source: Vb
+      start: 0
+      stop: 1.79
+      step: 0.01
+    meas: .meas dc ileak MAX par('abs(i(Vb))')
+  source:
+    by: agent:ana-sig

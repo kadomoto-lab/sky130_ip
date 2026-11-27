@@ -1,0 +1,39 @@
+version: 1
+ports:
+- {name: VDD, type: iopin}
+- {name: VSS, type: iopin}
+- {name: INP, type: ipin}
+- {name: INN, type: ipin}
+- {name: IBN, type: ipin}
+- {name: OUT, type: opin}
+instances:
+  M1:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '4', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '2', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: d1, G: INP, S: tail, B: VSS}
+  M2:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '4', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '2', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: OUT, G: INN, S: tail, B: VSS}
+  M3:
+    symbol: sky130_fd_pr/pfet_01v8_lvt.sym
+    props: {L: '8', W: '16', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8_lvt,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: d1, G: d1, S: VDD, B: VDD}
+  M4:
+    symbol: sky130_fd_pr/pfet_01v8_lvt.sym
+    props: {L: '8', W: '16', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8_lvt,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: OUT, G: d1, S: VDD, B: VDD}
+  M5:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '2', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '2', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: tail, G: IBN, S: VSS, B: VSS}

@@ -1,0 +1,58 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -50 -110 50 -110 {}
+L 4 50 -110 50 110 {}
+L 4 50 110 -50 110 {}
+L 4 -50 110 -50 -110 {}
+L 4 -10 -110 -10 -130 {undine_pin=VDD}
+L 4 10 -110 10 -130 {undine_pin=VREFP}
+L 4 -50 -90 -70 -90 {undine_pin=VIN}
+L 4 -50 -70 -70 -70 {undine_pin=SAMPLE}
+L 4 -50 -50 -70 -50 {undine_pin=D0}
+L 4 -50 -30 -70 -30 {undine_pin=D1}
+L 4 -50 -10 -70 -10 {undine_pin=D2}
+L 4 -50 10 -70 10 {undine_pin=D3}
+L 4 -50 30 -70 30 {undine_pin=D4}
+L 4 -50 50 -70 50 {undine_pin=D5}
+L 4 -50 70 -70 70 {undine_pin=D6}
+L 4 -50 90 -70 90 {undine_pin=D7}
+L 4 50 0 70 0 {undine_pin=TOP}
+L 4 -10 110 -10 130 {undine_pin=VREFN}
+L 4 10 110 10 130 {undine_pin=VSS}
+B 5 -12.5 -132.5 -7.5 -127.5 {name=VDD dir=inout}
+B 5 7.5 -132.5 12.5 -127.5 {name=VREFP dir=inout}
+B 5 -72.5 -92.5 -67.5 -87.5 {name=VIN dir=in}
+B 5 -72.5 -72.5 -67.5 -67.5 {name=SAMPLE dir=in}
+B 5 -72.5 -52.5 -67.5 -47.5 {name=D0 dir=in}
+B 5 -72.5 -32.5 -67.5 -27.5 {name=D1 dir=in}
+B 5 -72.5 -12.5 -67.5 -7.5 {name=D2 dir=in}
+B 5 -72.5 7.5 -67.5 12.5 {name=D3 dir=in}
+B 5 -72.5 27.5 -67.5 32.5 {name=D4 dir=in}
+B 5 -72.5 47.5 -67.5 52.5 {name=D5 dir=in}
+B 5 -72.5 67.5 -67.5 72.5 {name=D6 dir=in}
+B 5 -72.5 87.5 -67.5 92.5 {name=D7 dir=in}
+B 5 67.5 -2.5 72.5 2.5 {name=TOP dir=inout}
+B 5 -12.5 127.5 -7.5 132.5 {name=VREFN dir=inout}
+B 5 7.5 127.5 12.5 132.5 {name=VSS dir=inout}
+T {@symname} -50 -156 0 0 0.3 0.3 {}
+T {@name} -50 136 0 0 0.2 0.2 {}
+T {VDD} -4 -105 1 0 0.2 0.2 {undine_pin=VDD}
+T {VREFP} 16 -105 1 0 0.2 0.2 {undine_pin=VREFP}
+T {VIN} -45 -96 0 0 0.2 0.2 {undine_pin=VIN}
+T {SAMPLE} -45 -76 0 0 0.2 0.2 {undine_pin=SAMPLE}
+T {D0} -45 -56 0 0 0.2 0.2 {undine_pin=D0}
+T {D1} -45 -36 0 0 0.2 0.2 {undine_pin=D1}
+T {D2} -45 -16 0 0 0.2 0.2 {undine_pin=D2}
+T {D3} -45 4 0 0 0.2 0.2 {undine_pin=D3}
+T {D4} -45 24 0 0 0.2 0.2 {undine_pin=D4}
+T {D5} -45 44 0 0 0.2 0.2 {undine_pin=D5}
+T {D6} -45 64 0 0 0.2 0.2 {undine_pin=D6}
+T {D7} -45 84 0 0 0.2 0.2 {undine_pin=D7}
+T {TOP} 45 -6 0 1 0.2 0.2 {undine_pin=TOP}
+T {VREFN} -16 105 3 0 0.2 0.2 {undine_pin=VREFN}
+T {VSS} 4 105 3 0 0.2 0.2 {undine_pin=VSS}

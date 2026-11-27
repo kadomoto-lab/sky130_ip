@@ -1,0 +1,200 @@
+version: 1
+notes: |
+  RC relaxation oscillator, target 2.0 MHz, 1.8 V (1.6..2.0 V). A CMOS driver (output node rm) charges / discharges CT
+  (MIM ~2 pF) through RT = xhigh_po (~840 kOhm) in PARALLEL with high_po (~410 kOhm): their opposite TCs cancel to
+  first order, and with no node between the two types the simulator cannot run away (the earlier series version had a
+  spurious solution at +-1e5 V at the middle node). One comparator (ana_rosc_cmp: NMOS lvt OTA + matched second stage,
+  no systematic offset, ~8.6 uA tail) compares vc with a threshold switched between 0.6 VDD (charging) and 0.4 VDD
+  (discharging) by transmission gates on a 5-unit ladder, so f = 1 / (2 RC ln 1.5) independent of slow VDD changes;
+  comparator delay adds a few %. CLK is the buffered charge phase (~50 % duty); it drives ~100 fF.
+  EN = 0 stops it (CLK = 0, vc discharged) and opens the ladder and bias switches (no static current). After EN rises the
+  thresholds settle with the ladder filter (~0.5 us) and the first CLK high phase is longer (vc starts at 0); the
+  frequency is within ~1 % after ~3 us. Supply current ~19 uA running (1.8 V, tt). Drive EN with VDD-level logic.
+  SUPPLY RIPPLE: the thresholds are low-passed (CFH / CFL on the ladder, ~0.5 us): 50 mV at 1.1 MHz (near f) moves the period by 2.2 % peak-to-peak / 0.7 % sigma (spec s9; 14 % before the filter), 50 mV at 100 kHz by 0.8 % peak-to-peak (slow ripple: thresholds and RC both follow), 10 mV rms white supply noise (500 MHz) gives ~0.16 ns rms period jitter (0.03 %, numerical floor 0.12 ns). Keep supply ripple near 0.3..3 MHz low or filter VDD for a clean clock.
+  PROCESS SPREAD (not in the PDK's tt/ss/ff MOSFET corners, which s1..s3 use): the frequency follows R and C. With the
+  model library's resistor / MIM corners (ngspice with `.lib ... hh` etc.): tt 1.98..2.00 MHz over -40..125 C; hh 1.58..1.60 MHz (-21 %); ll 2.56..2.58 MHz (+29 %); hl / lh 1.99..2.04 MHz (R and C cancel); worst ss_hh -40 C 1.572 MHz (-21 %) and ff_ll 125 C 2.581 MHz (+29 %).
+  Untrimmed, plan for -22 / +30 %: trim RT (e.g. a binary-weighted series string, +-35 % range) for an absolute frequency;
+  1.8..2.2 MHz assumes a trimmed RT (or typical R / C). Mismatch alone: frequency sigma 0.67 % (60 runs, tt 27 C: 1.974..2.030 MHz)
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  EN:
+    kind: signal_in
+    side: W
+  CLK:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: frequency 1.8..2.2 MHz at 1.8 V, 27 C (MOSFET corners tt/ss/ff; typical R / C)
+  spec:
+    measure: 10/tper
+    testbench: tb_ana_relax_osc
+    min: 1800000.0
+    max: 2200000.0
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s2
+  kind: spec
+  text: frequency 1.7..2.3 MHz over -40..125 C (tt/ss/ff)
+  spec:
+    measure: 10/tper
+    testbench: tb_ana_relax_osc
+    min: 1700000.0
+    max: 2300000.0
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s3
+  kind: spec
+  text: frequency 1.7..2.3 MHz at VDD 1.6 and 2.0 V (EN = VDD), -40..125 C
+  spec:
+    measure: 10/tper
+    testbench: tb_ana_relax_osc
+    min: 1700000.0
+    max: 2300000.0
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    conditions:
+      tb_ana_relax_osc/Vdd.value:
+      - '1.6'
+      - '2.0'
+  source:
+    by: agent:ana-ref
+- id: s4
+  kind: spec
+  text: CLK duty cycle 45..55 %
+  spec:
+    measure: thi/tp1*100
+    testbench: tb_ana_relax_osc
+    min: 45
+    max: 55
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s5
+  kind: spec
+  text: 'disabled: CLK low (under 50 mV)'
+  spec:
+    measure: voff
+    testbench: tb_ana_relax_osc
+    max: 0.05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s6
+  kind: spec
+  text: 'disabled: supply current under 100 nA (27 C)'
+  spec:
+    measure: abs(ioff)
+    testbench: tb_ana_relax_osc
+    max: 1.0e-07
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s7
+  kind: spec
+  text: running supply current under 50 uA
+  spec:
+    measure: -iavg
+    testbench: tb_ana_relax_osc
+    max: 5.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s8
+  kind: spec
+  text: 'sanity: RC node vc stays within -0.3..2.3 V (no numerical runaway)'
+  spec:
+    measure: max(rmx-2.3, -0.3-rmn)
+    testbench: tb_ana_relax_osc
+    max: 0
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s9
+  kind: spec
+  text: '50 mV supply ripple at 1.1 MHz: period spread (max - min of 30 periods) under 5 % of the mean'
+  spec:
+    measure: (max(p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, p23, p24, p25, p26, p27,
+      p28, p29, p30, p31, p32, p33, p34, p35, p36, p37)-min(p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18,
+      p19, p20, p21, p22, p23, p24, p25, p26, p27, p28, p29, p30, p31, p32, p33, p34, p35, p36, p37))/((p8+p9+p10+p11+p12+p13+p14+p15+p16+p17+p18+p19+p20+p21+p22+p23+p24+p25+p26+p27+p28+p29+p30+p31+p32+p33+p34+p35+p36+p37)/30)*100
+    testbench: tb_ana_relax_osc_ripple
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s10
+  kind: spec
+  text: 'frequency mismatch: within 1.8..2.2 MHz at tt 27 C including MISMATCH (judge with check_specs mismatch
+    {runs: 40}; frequency sigma 0.67 % (60 runs, tt 27 C: 1.974..2.030 MHz))'
+  spec:
+    measure: 10/tper
+    testbench: tb_ana_relax_osc
+    min: 1800000.0
+    max: 2200000.0
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref

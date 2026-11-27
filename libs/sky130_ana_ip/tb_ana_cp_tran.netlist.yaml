@@ -1,0 +1,33 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Ib:
+    symbol: devices/isource.sym
+    props: {value: 10u}
+    pins: {p: VDD, m: IBIAS}
+  Vup:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 10n 50p 50p 2n 100n)}
+    pins: {p: UP, m: '0'}
+  Vdn:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 10n 50p 50p 2n 100n)}
+    pins: {p: DN, m: '0'}
+  Vo:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: OUT, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_cp.sym
+    props: {}
+    pins: {VDD: VDD, UP: UP, DN: DN, IBIAS: IBIAS, OUT: OUT, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 40n
+
+      .save all'}

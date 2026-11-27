@@ -1,0 +1,25 @@
+version: 1
+notes: |
+  dig_wdt: watchdog timer core (count-down, one clk per count).
+  While en = 0 the counter is held at load. While en = 1 it counts down by one
+  per clk; kick reloads it with load. When it reaches 0 (load + 1 cycles after
+  the last kick / enable) timeout pulses for one cycle, the counter reloads,
+  and if rst_en = 1 wdt_rst is asserted (active high) for RST_CYCLES cycles.
+  warn pulses for one cycle when the count passes the warn value (early
+  warning interrupt, e.g. warn = load / 4): exactly, warn_pulse comes in the
+  cycle after count == warn while counting down. Valid range 0 < warn < load:
+  warn = 0 never fires (count 0 is the timeout step), warn = load fires one
+  cycle after every kick, warn > load never fires.
+  Connect rst_n to the power-on reset, not to the reset that wdt_rst drives.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  en: {kind: signal_in, side: W}
+  rst_en: {kind: signal_in, side: W}
+  load: {kind: signal_in, side: W}
+  warn: {kind: signal_in, side: W}
+  kick: {kind: signal_in, side: W}
+  count: {kind: signal_out, side: E}
+  warn_pulse: {kind: signal_out, side: E}
+  timeout: {kind: signal_out, side: E}
+  wdt_rst: {kind: signal_out, side: E}

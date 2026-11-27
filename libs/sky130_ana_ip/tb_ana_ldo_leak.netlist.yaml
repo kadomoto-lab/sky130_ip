@@ -1,0 +1,35 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_ldo.sym
+    props: {}
+    pins: {VIN: vin, VSS: '0', VREF: vref, IBIAS: ibias, VSENSE: vsn, VOUT: vout}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '3.6'}
+    pins: {p: vin, m: '0'}
+  Vref:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: vref, m: '0'}
+  Ib:
+    symbol: devices/isource.sym
+    props: {value: '0'}
+    pins: {p: vin, m: ibias}
+  Vo:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vout, m: '0'}
+  Vs:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vsn, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.dc Vin 3.59 3.61 0.01
+
+      .meas dc ilk FIND i(vo) AT=3.6
+
+      .meas dc ipg FIND v(x1.pg) AT=3.6'}

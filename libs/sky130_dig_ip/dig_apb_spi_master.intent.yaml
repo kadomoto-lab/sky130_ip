@@ -1,0 +1,39 @@
+version: 1
+notes: |
+  dig_apb_spi_master: APB3 wrapper around dig_spi_master with 4-entry TX and
+  RX FIFOs (dig_comms_fifo). A transfer starts whenever the TX FIFO holds a
+  word and the core is idle; each completed transfer pushes the received word
+  into the RX FIFO (dropped and RX_OVF set when it is full and RXDATA is not
+  read in the same clk; a same-clk RXDATA read frees the slot and the word is stored).
+
+  Register map (byte offsets, 32-bit registers, pready = 1, pslverr = 0):
+    0x00 CTRL    RW [0] CPOL [1] CPHA [2] LSB_FIRST [5:4] LEN (0:8 1:16 2,3:32 bit)
+                 W  [8] TX_FLUSH [9] RX_FLUSH (self clearing, read 0)
+    0x04 DIV     RW [15:0] SCLK = f_clk / (2*(DIV+1))           reset 0x0004
+    0x08 TXDATA  W  [31:0] push into TX FIFO (ignored when full)  read 0
+    0x0C RXDATA  R  [31:0] pop from RX FIFO (0 when empty)
+    0x10 STATUS  R  [0] BUSY (transfer running or TX FIFO not empty) [1] TX_FULL
+                    [2] TX_EMPTY [3] RX_FULL [4] RX_NOT_EMPTY
+                 RW1C [5] DONE (a transfer completed) [6] RX_OVF
+                 R  [10:8] TX_COUNT [14:12] RX_COUNT
+    0x14 CS      RW [3:0] chip select enables (1 = cs_n[i] low)
+    0x18 IRQ_EN  RW [0] DONE [1] RX_NOT_EMPTY [2] TX_EMPTY
+    irq = |(IRQ_EN & {TX_EMPTY, RX_NOT_EMPTY, DONE})  (level)
+  Test: tb_dig_apb_spi_master. Uses dig_spi_master and two dig_comms_fifo (32 bit x 4).
+  Single clock clk (rising edge), asynchronous active-low reset rst_n.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  psel: {kind: signal_in, side: W}
+  penable: {kind: signal_in, side: W}
+  pwrite: {kind: signal_in, side: W}
+  paddr: {kind: signal_in, side: W}
+  pwdata: {kind: signal_in, side: W}
+  prdata: {kind: signal_out, side: E}
+  pready: {kind: signal_out, side: E}
+  pslverr: {kind: signal_out, side: E}
+  irq: {kind: signal_out, side: E}
+  sclk: {kind: signal_out, side: E}
+  mosi: {kind: signal_out, side: E}
+  miso: {kind: signal_in, side: W}
+  cs_n: {kind: signal_out, side: E}

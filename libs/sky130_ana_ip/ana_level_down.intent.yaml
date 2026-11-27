@@ -1,0 +1,145 @@
+version: 1
+notes: 'Level shifter 3.3 V (or 1.8 V) logic -> 1.8 V logic: an input inverter of g5v0d10v5 devices supplied from
+  VDD (their gate oxide tolerates a 3.3 V input) followed by a core inverter. OUT (0 / VDD) follows IN. Input threshold
+  ~0.8 V, so 1.8 V inputs work too. Supply VDD 1.8 V only; no static current for a full-swing 3.3 V input above
+  VDD (the pMOS is off).
+
+  Both inverters are g5v0d10v5 (supplied from VDD): the fast 3.3 V input edge couples through the input devices''
+  Cgd onto the internal node inb (overshoot to ~2.2 V / undershoot to -0.4 V with 100 ps edges), so inb drives only
+  thick-oxide gates. (The earlier version had a core inverter there, whose gates saw > 1.95 V for input edges faster
+  than ~1 ns.) OUT stays within -0.15 .. 1.95 V (s5). Operating range (specified, s4): VDD 1.6 .. 1.8 V, input high
+  1.6 .. 3.63 V.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  IN:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Delay IN rise (1.65 V) to OUT rise (0.9 V), 20 fF load, at most 1 ns
+  spec:
+    measure: tr
+    max: 1.0e-09
+    testbench: tb_ana_level_down
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tr TRIG v(IN) VAL=1.65 RISE=1 TARG v(OUT) VAL=0.9 RISE=1
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: Delay IN fall to OUT fall at most 1 ns
+  spec:
+    measure: tf
+    max: 1.0e-09
+    testbench: tb_ana_level_down
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tf TRIG v(IN) VAL=1.65 FALL=1 TARG v(OUT) VAL=0.9 FALL=1
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Static VDD current with IN = 3.3 V at most 10 nA
+  spec:
+    measure: -idd
+    max: 1.0e-08
+    testbench: tb_ana_level_down
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran idd AVG i(Vdd) FROM=12n TO=14n
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Delays (IN 50 % to OUT 50 % of VDD) at most 1 ns at VDD 1.6 / 1.8 V, input high 1.6 / 3.63 V
+  spec:
+    measure: max(tr, tf)
+    max: 1.0e-09
+    testbench: tb_ana_level_down_sup
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    conditions:
+      tb_ana_level_down_sup/Vdd.value:
+      - '1.6'
+      - '1.8'
+      tb_ana_level_down_sup/Vinh.value:
+      - '1.6'
+      - '3.63'
+    meas:
+    - .meas tran tr TRIG v(P01) VAL=0.5 RISE=2 TARG v(ONRM) VAL=0.5 RISE=2
+    - .meas tran tf TRIG v(P01) VAL=0.5 FALL=2 TARG v(ONRM) VAL=0.5 FALL=2
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: OUT (to core logic) stays within -0.15 .. 1.95 V with 100 ps 0 .. 3.63 V input edges
+  spec:
+    measure: max(mx_out, 1.8-mn_out)
+    max: 1.95
+    testbench: tb_ana_level_down_sup
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    conditions:
+      tb_ana_level_down_sup/Vinh.value:
+      - '3.63'
+    meas:
+    - .meas tran mx_out MAX v(OUT)
+    - .meas tran mn_out MIN v(OUT)
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: 'Static VDD current, IN high (3.63 V) or low, every corner incl. sf / fs: at most 10 nA (30 nA at 125 C)'
+  spec:
+    measure: max(-ih, -il)
+    max: 1.0e-08
+    testbench: tb_ana_level_down_sup
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    corners:
+    - tt
+    - ss
+    - ff
+    - sf
+    - fs
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 3.0e-08
+    conditions:
+      tb_ana_level_down_sup/Vinh.value:
+      - '3.63'
+    meas:
+    - .meas tran ih AVG i(Vdd) FROM=31n TO=34n
+    - .meas tran il AVG i(Vdd) FROM=21n TO=24n
+  source:
+    by: agent:ana-sig

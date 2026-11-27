@@ -1,0 +1,50 @@
+version: 1
+notes: "dig_apb_timer: dig_timer with APB3 slave (zero wait states, pslverr = 0).\nRegister map:\n  0x00 CTRL       R/W [0]\
+  \ EN, [1] AUTO_RELOAD, [2] IRQ_EN; [3] CLR (write 1:\n                      clears COUNT / prescaler / PWM counter, reads\
+  \ 0)\n  0x04 PRESCALE   R/W [15:0] tick every PRESCALE+1 clk cycles\n  0x08 CMP        R/W [31:0] compare value (period\
+  \ - 1 with AUTO_RELOAD)\n                      (AUTO_RELOAD: match / reload when COUNT >= CMP, so lowering\n           \
+  \           CMP below COUNT reloads on the next tick; without AUTO_RELOAD\n                      match is COUNT == CMP and\
+  \ the timer keeps running: no one-shot\n                      mode, clear CTRL.EN in the ISR)\n  0x0C COUNT      RO  [31:0]\n\
+  \  0x10 STATUS     R/W1C [0] MATCH (set on compare match)\n  0x14 PWM_EN     R/W [NPWM-1:0] channel enables\n  0x18 PWM_PERIOD\
+  \ R/W [15:0] PWM period - 1 (in ticks)\n  0x20 + 4*i PWM_DUTY[i] R/W [15:0] high time in ticks (0: always low,\n       \
+  \               > PWM_PERIOD: always high; 100 % needs PWM_PERIOD <= 0xFFFE)\nirq = STATUS.MATCH & CTRL.IRQ_EN.\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  psel:
+    kind: signal_in
+    side: W
+  penable:
+    kind: signal_in
+    side: W
+  pwrite:
+    kind: signal_in
+    side: W
+  paddr:
+    kind: signal_in
+    side: W
+  pwdata:
+    kind: signal_in
+    side: W
+  prdata:
+    kind: signal_out
+    side: E
+  pready:
+    kind: signal_out
+    side: E
+  pslverr:
+    kind: signal_out
+    side: E
+  irq:
+    kind: signal_out
+    side: E
+  pwm_out:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

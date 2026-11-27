@@ -1,0 +1,121 @@
+version: 1
+notes: |
+  Enable-able ring oscillator: NAND2 (EN) + 6 inverters (all L = 0.5 um, NMOS 1 / PMOS 2 um; NAND 2 / 2 um) = 7
+  inverting stages, then a 3-inverter tapered buffer (min L) to OUT. EN = 0 stops it with OUT = 0 (no static current).
+  Frequency ~390 MHz at tt / 1.8 V / 27 C (324 ss, 455 ff; -8 % from -40 to 125 C) and it moves with supply: use it
+  as a clock for tests, a seed for a PLL / DLL, or a process monitor, not as a timing reference (see ana_relax_osc). OUT
+  drives ~50 fF with rail-to-rail swing. Supply current ~ C V f (see specs).
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  EN:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: frequency per corner at 1.8 V, 27 C (tt 330..450 MHz, ss 270..380, ff 390..520)
+  spec:
+    measure: 5/tper
+    testbench: tb_ana_ring_osc
+    min: 330000000.0
+    max: 450000000.0
+    corners:
+      tt: {}
+      ss:
+        min: 270000000.0
+        max: 380000000.0
+      ff:
+        min: 390000000.0
+        max: 520000000.0
+  source:
+    by: agent:ana-ref
+- id: s2
+  kind: spec
+  text: frequency over -40..125 C stays within 250..550 MHz (tt/ss/ff)
+  spec:
+    measure: 5/tper
+    testbench: tb_ana_ring_osc
+    min: 250000000.0
+    max: 550000000.0
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s3
+  kind: spec
+  text: duty cycle 40..60 %
+  spec:
+    measure: thi/(tper/5)*100
+    testbench: tb_ana_ring_osc
+    min: 40
+    max: 60
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s4
+  kind: spec
+  text: 'disabled: OUT low (under 50 mV)'
+  spec:
+    measure: voff
+    testbench: tb_ana_ring_osc
+    max: 0.05
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s5
+  kind: spec
+  text: 'disabled: supply current under 100 nA (27 C)'
+  spec:
+    measure: abs(ioff)
+    testbench: tb_ana_ring_osc
+    max: 1.0e-07
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s6
+  kind: spec
+  text: running supply current under 300 uA (50 fF load)
+  spec:
+    measure: -iavg
+    testbench: tb_ana_ring_osc
+    max: 0.0003
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref

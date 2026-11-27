@@ -1,0 +1,219 @@
+{
+  "id": "cs-a799b9",
+  "project": "sky130_ip",
+  "title": "Layout ana_pfd",
+  "reason": "layout for the sky130_ana_ip package",
+  "actor": "agent:undine-cli/lay-ana_pfd",
+  "created": "2026-11-23T18:40:33+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-a799b9",
+  "baseline": "sky130_ip~cs-a799b9~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-a799b9",
+    "base": "c503625690921fdd1d47c90223abd0ca01bfc029",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 292,
+      "sky130_dig_ip": 90,
+      "zz_pilot": 19
+    },
+    "tip": "39dc7ab5318a1a0c4deea3901a32fbfbb67f3864",
+    "ref": "refs/undine/changesets/sky130_ip/cs-a799b9",
+    "commits": 8
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "lvs",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_pfd",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0006"
+    },
+    {
+      "side": "work",
+      "kind": "erc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_pfd",
+      "project": "sky130_ip~cs-a799b9",
+      "job": "20261124-003307-0006",
+      "reused": false
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_pfd",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-001c"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "ana_pfd",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0023"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w0p42_l0p15_7985e5",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-003f"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w0p42_l0p15_7985e5",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0043"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w0p84_l0p15_ad69ea",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0052"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w0p84_l0p15_ad69ea",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0069"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p26_l0p15_917bf2",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0078"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p26_l0p15_917bf2",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0086"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p68_l0p15_18c025",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-0090"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p68_l0p15_18c025",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-00a7"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__pfet_01v8_w1p0_l0p15_d7f8d3",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-00b3"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__pfet_01v8_w1p0_l0p15_d7f8d3",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-00c9"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__pfet_01v8_w1p68_l0p15_845543",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-00d7"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_ana_ip",
+      "cell": "sky130_fd_pr__pfet_01v8_w1p68_l0p15_845543",
+      "project": "sky130_ip~cs-a799b9",
+      "reused": false,
+      "job": "20261124-003307-00e3"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-26T14:37:52+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "history/sky130_ana_ip.jsonl",
+      "libs/sky130_ana_ip/ana_pfd.netlist.yaml",
+      "libs/sky130_ana_ip/ana_pfd.oas",
+      "libs/sky130_ana_ip/ana_pfd.sch",
+      "libs/sky130_ana_ip/sky130_fd_pr__nfet_01v8_w1p68_l0p15_18c025.oas",
+      "libs/sky130_ana_ip/sky130_fd_pr__pfet_01v8_w1p68_l0p15_845543.oas"
+    ],
+    "tip": "39dc7ab5318a1a0c4deea3901a32fbfbb67f3864"
+  },
+  "evidence": {
+    "path": "changesets/cs-a799b9/evidence",
+    "captured": "2026-11-26T14:37:51+0900",
+    "jobs": 318,
+    "bytes": 29459349796
+  }
+}

@@ -1,0 +1,11 @@
+version: 1
+notes: |
+  dig_reset_sync: reset synchronizer, asynchronous assertion, synchronous
+  de-assertion. rst_n_out goes low immediately when rst_n goes low and goes
+  high STAGES rising edges of clk after rst_n is released.
+  Use STAGES >= 2 (2 flops minimum for metastability); STAGES = 1 is accepted
+  (one flop, release after one edge) but gives no metastability protection.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  rst_n_out: {kind: signal_out, side: E}

@@ -1,0 +1,82 @@
+{
+  "id": "cs-a9fad6",
+  "project": "sky130_ip",
+  "title": "Harden dig_spi_slave",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_spi_slave",
+  "created": "2026-11-23T16:24:02+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-a9fad6",
+  "baseline": "sky130_ip~cs-a9fad6~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-a9fad6",
+    "base": "84305981535625b8728931bdd647b915a860c427",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "ea126f87ce50261789b5763f84d1ac9d41675b0d",
+    "ref": "refs/undine/changesets/sky130_ip/cs-a9fad6",
+    "commits": 2
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_spi_slave",
+      "project": "sky130_ip~cs-a9fad6",
+      "reused": false,
+      "job": "20261123-163237-0002"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_spi_slave",
+      "project": "sky130_ip~cs-a9fad6",
+      "reused": false,
+      "job": "20261123-163237-001b"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T16:33:17+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_spi_slave.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_spi_slave.intent.yaml",
+      "libs/sky130_dig_ip/dig_spi_slave.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a221o_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a31oi_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand3_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand4_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o211ai_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o32a_2.oas"
+    ],
+    "tip": "ea126f87ce50261789b5763f84d1ac9d41675b0d"
+  },
+  "evidence": {
+    "path": "changesets/cs-a9fad6/evidence",
+    "captured": "2026-11-23T16:33:14+0900",
+    "jobs": 6,
+    "bytes": 460402808
+  }
+}

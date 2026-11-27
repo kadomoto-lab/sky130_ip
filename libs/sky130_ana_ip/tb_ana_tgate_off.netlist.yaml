@@ -1,0 +1,25 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Va:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: A, m: '0'}
+  Vb:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: B, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_tgate.sym
+    props: {}
+    pins: {VDD: VDD, A: A, EN: '0', B: B, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.dc Vb 0 1.8 0.01
+
+      .save all'}

@@ -1,0 +1,43 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -40 -80 40 -80 {}
+L 4 40 -80 40 80 {}
+L 4 40 80 -40 80 {}
+L 4 -40 80 -40 -80 {}
+L 4 0 -80 0 -100 {undine_pin=VDD}
+L 4 -40 -60 -60 -60 {undine_pin=IN0}
+L 4 -40 -40 -60 -40 {undine_pin=IN1}
+L 4 -40 -20 -60 -20 {undine_pin=IN2}
+L 4 -40 0 -60 0 {undine_pin=IN3}
+L 4 -40 20 -60 20 {undine_pin=SEL0}
+L 4 -40 40 -60 40 {undine_pin=SEL1}
+L 4 -40 60 -60 60 {undine_pin=EN}
+L 4 40 0 60 0 {undine_pin=OUT}
+L 4 0 80 0 100 {undine_pin=VSS}
+B 5 -2.5 -102.5 2.5 -97.5 {name=VDD dir=inout}
+B 5 -62.5 -62.5 -57.5 -57.5 {name=IN0 dir=inout}
+B 5 -62.5 -42.5 -57.5 -37.5 {name=IN1 dir=inout}
+B 5 -62.5 -22.5 -57.5 -17.5 {name=IN2 dir=inout}
+B 5 -62.5 -2.5 -57.5 2.5 {name=IN3 dir=inout}
+B 5 -62.5 17.5 -57.5 22.5 {name=SEL0 dir=in}
+B 5 -62.5 37.5 -57.5 42.5 {name=SEL1 dir=in}
+B 5 -62.5 57.5 -57.5 62.5 {name=EN dir=in}
+B 5 57.5 -2.5 62.5 2.5 {name=OUT dir=inout}
+B 5 -2.5 97.5 2.5 102.5 {name=VSS dir=inout}
+T {@symname} -40 -126 0 0 0.3 0.3 {}
+T {@name} -40 106 0 0 0.2 0.2 {}
+T {VDD} 6 -75 1 0 0.2 0.2 {undine_pin=VDD}
+T {IN0} -35 -66 0 0 0.2 0.2 {undine_pin=IN0}
+T {IN1} -35 -46 0 0 0.2 0.2 {undine_pin=IN1}
+T {IN2} -35 -26 0 0 0.2 0.2 {undine_pin=IN2}
+T {IN3} -35 -6 0 0 0.2 0.2 {undine_pin=IN3}
+T {SEL0} -35 14 0 0 0.2 0.2 {undine_pin=SEL0}
+T {SEL1} -35 34 0 0 0.2 0.2 {undine_pin=SEL1}
+T {EN} -35 54 0 0 0.2 0.2 {undine_pin=EN}
+T {OUT} 35 -6 0 1 0.2 0.2 {undine_pin=OUT}
+T {VSS} -6 75 3 0 0.2 0.2 {undine_pin=VSS}

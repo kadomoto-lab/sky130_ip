@@ -1,0 +1,145 @@
+version: 1
+notes: 'vrf-logicsw: ana_comp_strongarm tiny-input / metastability / CM range / reset'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: decision time OUTP rise (edge at 64.95 n, +dv)
+  spec:
+    measure: tdr
+    max: 1.2e-09
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    missing: fail
+    meas: .meas tran tdr TRIG v(CLK) VAL=0.9 TD=60n RISE=1 TARG v(OUTP) VAL=0.9 TD=60n RISE=1
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v2
+  kind: spec
+  text: decision time OUTP fall (edge at 54.95 n, -dv)
+  spec:
+    measure: tdf
+    max: 1.2e-09
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    missing: fail
+    meas: .meas tran tdf TRIG v(CLK) VAL=0.9 TD=50n RISE=1 TARG v(OUTP) VAL=0.9 TD=50n FALL=1
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v3
+  kind: spec
+  text: max of min(OUTP, OUTN) after the first decision (both high?)
+  spec:
+    measure: bothhi
+    max: 0.9
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    meas: .meas tran bothhi MAX par('min(v(OUTP),v(OUTN))') FROM=6.5n TO=80n
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v4
+  kind: spec
+  text: OUTP+OUTN at the end of evaluation (both low = unresolved), min over 4 late cycles
+  spec:
+    measure: min(s1, s2, s3, s4)
+    min: 1.6
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    meas:
+    - .meas tran s1 FIND par('v(OUTP)+v(OUTN)') AT=49.9n
+    - .meas tran s2 FIND par('v(OUTP)+v(OUTN)') AT=59.9n
+    - .meas tran s3 FIND par('v(OUTP)+v(OUTN)') AT=69.9n
+    - .meas tran s4 FIND par('v(OUTP)+v(OUTN)') AT=79.9n
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v5
+  kind: spec
+  text: 'reset: min of xn, xp, dn, dp just before the CLK rise at 64.95 n (after a - decision)'
+  spec:
+    measure: min(r1, r2, r3, r4)
+    min: 1.7
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    meas:
+    - .meas tran r1 FIND v(x1.xn) AT=64.9n
+    - .meas tran r2 FIND v(x1.xp) AT=64.9n
+    - .meas tran r3 FIND v(x1.dn) AT=64.9n
+    - .meas tran r4 FIND v(x1.dp) AT=64.9n
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v6
+  kind: spec
+  text: 'reset: min of xn, xp, dn, dp just before the CLK rise at 74.95 n (after a + decision)'
+  spec:
+    measure: min(q1, q2, q3, q4)
+    min: 1.7
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    meas:
+    - .meas tran q1 FIND v(x1.xn) AT=74.9n
+    - .meas tran q2 FIND v(x1.xp) AT=74.9n
+    - .meas tran q3 FIND v(x1.dn) AT=74.9n
+    - .meas tran q4 FIND v(x1.dp) AT=74.9n
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v7
+  kind: spec
+  text: OUTP correct after the + decision at 64.95 n (value at 69.9 n)
+  spec:
+    measure: op_hi
+    min: 1.7
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    meas: .meas tran op_hi FIND v(OUTP) AT=69.9n
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v8
+  kind: spec
+  text: OUTP after the - decision at 74.95 n (value at 79.9 n)
+  spec:
+    measure: op_lo
+    max: 0.1
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    meas: .meas tran op_lo FIND v(OUTP) AT=79.9n
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v9
+  kind: spec
+  text: xn/xp separation at 0.5 ns after the CLK rise at 64.95 n
+  spec:
+    measure: abs(dx)
+    min: 0
+    analysis:
+      type: tran
+      step: 10p
+      stop: 80n
+    meas: .meas tran dx FIND par('v(x1.xn)-v(x1.xp)') AT=65.45n
+    testbench: tb_ana_comp_strongarm_vrf
+  source:
+    by: agent:vrf-logicsw

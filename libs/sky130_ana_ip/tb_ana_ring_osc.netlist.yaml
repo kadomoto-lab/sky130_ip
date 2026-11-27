@@ -1,0 +1,33 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', EN: en, OUT: out}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  Ven:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 5n 0 5.1n 1.8 150n 1.8 150.1n 0)}
+    pins: {p: en, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: out, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 200n
+
+      .meas tran tper TRIG v(out) VAL=0.9 RISE=5 TARG v(out) VAL=0.9 RISE=10
+
+      .meas tran thi TRIG v(out) VAL=0.9 RISE=5 TARG v(out) VAL=0.9 FALL=5
+
+      .meas tran iavg AVG i(vdd) FROM=60n TO=140n
+
+      .meas tran voff FIND v(out) AT=199n
+
+      .meas tran ioff AVG i(vdd) FROM=180n TO=199n'}

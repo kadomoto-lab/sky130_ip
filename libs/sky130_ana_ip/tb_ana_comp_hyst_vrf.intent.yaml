@@ -1,0 +1,105 @@
+version: 1
+notes: 'vrf-logicsw: ana_comp_hyst slow ramp with a sine on top'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: rising trip (ramp only, rel. to INN)
+  spec:
+    measure: vtr
+    min: 0
+    analysis:
+      type: tran
+      step: 10n
+      stop: 400u
+      tmax: 10n
+    meas: .meas tran vtr FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 RISE=1
+    missing: fail
+    testbench: tb_ana_comp_hyst_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v2
+  kind: spec
+  text: falling trip
+  spec:
+    measure: vtf
+    max: 0
+    analysis:
+      type: tran
+      step: 10n
+      stop: 400u
+      tmax: 10n
+    meas: .meas tran vtf FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 FALL=1
+    missing: fail
+    testbench: tb_ana_comp_hyst_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v3
+  kind: spec
+  text: hysteresis
+  spec:
+    measure: vtr-vtf
+    min: 0.01
+    max: 0.03
+    analysis:
+      type: tran
+      step: 10n
+      stop: 400u
+      tmax: 10n
+    meas:
+    - .meas tran vtr FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 RISE=1
+    - .meas tran vtf FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 FALL=1
+    missing: fail
+    testbench: tb_ana_comp_hyst_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v4
+  kind: spec
+  text: centre
+  spec:
+    measure: (vtr+vtf)/2
+    min: -0.005
+    max: 0.005
+    analysis:
+      type: tran
+      step: 10n
+      stop: 400u
+      tmax: 10n
+    meas:
+    - .meas tran vtr FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 RISE=1
+    - .meas tran vtf FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 FALL=1
+    missing: fail
+    testbench: tb_ana_comp_hyst_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v5
+  kind: spec
+  text: 'second rising edge (chatter) time: must not exist'
+  spec:
+    measure: tr2
+    max: 0
+    analysis:
+      type: tran
+      step: 10n
+      stop: 400u
+      tmax: 10n
+    meas: .meas tran tr2 WHEN v(OUT)=0.9 RISE=2
+    testbench: tb_ana_comp_hyst_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v6
+  kind: spec
+  text: 'second falling edge (chatter) time: must not exist'
+  spec:
+    measure: tf2
+    max: 0
+    analysis:
+      type: tran
+      step: 10n
+      stop: 400u
+      tmax: 10n
+    meas: .meas tran tf2 WHEN v(OUT)=0.9 FALL=2
+    testbench: tb_ana_comp_hyst_vrf
+  source:
+    by: agent:vrf-logicsw

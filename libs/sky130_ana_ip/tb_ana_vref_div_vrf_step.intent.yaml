@@ -1,0 +1,85 @@
+version: 1
+notes: 'vrf-timing: ana_vref_div buffer stability / settling with 10 pF per tap'
+ports: {}
+supplies: {}
+items:
+- id: ovta
+  kind: spec
+  text: 'case a: buffer output overshoot, 0.2 V step (mV)'
+  spec:
+    measure: (tmxA-tfinA)*1000
+    max: 10
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: ovsa
+  kind: spec
+  text: 'case a: buffer output overshoot, 10 mV step (% of step)'
+  spec:
+    measure: (smxA-sfinA)/0.01*100
+    max: 20
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: sta
+  kind: spec
+  text: 'case a: OUT50 settles to 0.1 % (s)'
+  spec:
+    measure: settle(v(BA), tol=0.6m, from=5.01u, to=24.9u)
+    max: 1.5e-05
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: stta
+  kind: spec
+  text: 'case a: buffer output settles to 0.1 % (s)'
+  spec:
+    measure: settle(v(xa.top), tol=1.2m, from=5.01u, to=24.9u)
+    max: 5.0e-06
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: ovtb
+  kind: spec
+  text: 'case b: buffer output overshoot, 0.2 V step (mV)'
+  spec:
+    measure: (tmxB-tfinB)*1000
+    max: 10
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: ovsb
+  kind: spec
+  text: 'case b: buffer output overshoot, 10 mV step (% of step)'
+  spec:
+    measure: (smxB-sfinB)/0.01*100
+    max: 20
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: stb
+  kind: spec
+  text: 'case b: OUT50 settles to 0.1 % (s)'
+  spec:
+    measure: settle(v(BB), tol=0.6m, from=5.01u, to=24.9u)
+    max: 1.5e-05
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: sttb
+  kind: spec
+  text: 'case b: buffer output settles to 0.1 % (s)'
+  spec:
+    measure: settle(v(xb.top), tol=1.2m, from=5.01u, to=24.9u)
+    max: 5.0e-06
+    testbench: tb_ana_vref_div_vrf_step
+    missing: fail
+  source:
+    by: agent:vrf-timing

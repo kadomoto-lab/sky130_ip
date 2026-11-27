@@ -1,0 +1,75 @@
+version: 1
+ports: []
+instances:
+  Vdda:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 1e-08 0 2.1e-07 1.8)}
+    pins: {p: VDDA, m: '0'}
+  Vddb:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 1e-08 0 1.1e-08 1.8)}
+    pins: {p: VDDB, m: '0'}
+  Vddc:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDDC, m: '0'}
+  Venc:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 1e-08 0 1.002e-08 1.8 1.022e-08 1.8 1.024e-08 0 1.054e-08 0 1.056e-08 1.8
+        1.106e-08 1.8 1.108e-08 0 1.158e-08 0 1.16e-08 1.8 1.26e-08 1.8 1.262e-08 0 1.362e-08 0 1.364e-08 1.8 1.514e-08 1.8
+        1.516e-08 0 1.586e-08 0 1.588e-08 1.8 1.788e-08 1.8 1.79e-08 0 1.99e-08 0 1.992e-08 1.8 2.292e-08 1.8 2.294e-08 0
+        2.324e-08 0 2.326e-08 1.8 300n 1.8 3.0002e-07 0 3.0012e-07 0 3.0014e-07 1.8 400n 1.8 4.0002e-07 0 4.0052e-07 0 4.0054e-07
+        1.8)}
+    pins: {p: ENC, m: '0'}
+  CLa:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: OA, m: '0'}
+  xa:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VDDA, VSS: '0', EN: VDDA, OUT: OA}
+  CLb:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: OB, m: '0'}
+  xb:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VDDB, VSS: '0', EN: VDDB, OUT: OB}
+  CLc:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: OC, m: '0'}
+  xc:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VDDC, VSS: '0', EN: ENC, OUT: OC}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 600n
+
+      .meas tran tpA TRIG v(OA) VAL=0.9 RISE=1 TD=450n TARG v(OA) VAL=0.9 RISE=11 TD=450n
+
+      .meas tran mnA MIN v(OA) FROM=450n TO=600n
+
+      .meas tran mxA MAX v(OA) FROM=450n TO=600n
+
+      .meas tran tpB TRIG v(OB) VAL=0.9 RISE=1 TD=450n TARG v(OB) VAL=0.9 RISE=11 TD=450n
+
+      .meas tran mnB MIN v(OB) FROM=450n TO=600n
+
+      .meas tran mxB MAX v(OB) FROM=450n TO=600n
+
+      .meas tran tpC TRIG v(OC) VAL=0.9 RISE=1 TD=450n TARG v(OC) VAL=0.9 RISE=11 TD=450n
+
+      .meas tran mnC MIN v(OC) FROM=450n TO=600n
+
+      .meas tran mxC MAX v(OC) FROM=450n TO=600n
+
+      .meas tran t1a WHEN v(OA)=0.9 RISE=1
+
+      .meas tran t1b WHEN v(OB)=0.9 RISE=1
+
+      .meas tran t1c TRIG v(ENC) VAL=0.9 RISE=7 TARG v(OC) VAL=0.9 RISE=1 TD=40n'}

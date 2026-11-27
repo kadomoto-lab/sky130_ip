@@ -1,0 +1,227 @@
+version: 1
+notes: '4:1 analog multiplexer: four LVT CMOS transmission gates (nMOS 6/0.15 || pMOS 20/0.5 um, as ana_tgate) onto
+  OUT, with a decoder of SEL1:SEL0 (IN0 .. IN3 = code 0 .. 3) gated by EN. EN = 0 opens every switch. Signals 0
+  .. 1.8 V, no bias. Bidirectional (OUT may also be the input of a demux).
+
+  Break-before-make: a channel''s switch closes only after every other channel''s nMOS gate is low (en_i = dec_i
+  AND NOR(en_j, j != i)), so two inputs are never shorted through OUT when SEL changes (s6..s9: break interval >
+  0 in both directions; s5: charge into the channel being left; the earlier decoder shorted adjacent inputs for
+  40..190 ps, up to 1.7 mA / 0.3 pC). OUT floats for the break interval (~0.1 ns).'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  IN0:
+    kind: inout
+    side: W
+  IN1:
+    kind: inout
+    side: W
+  IN2:
+    kind: inout
+    side: W
+  IN3:
+    kind: inout
+    side: W
+  SEL0:
+    kind: signal_in
+    side: W
+  SEL1:
+    kind: signal_in
+    side: W
+  EN:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: inout
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: On-resistance of the selected channel (IN2) at most 1 kOhm over 0 .. 1.8 V (1.1 kOhm at -40 C)
+  spec:
+    measure: ronmax
+    max: 1000
+    testbench: tb_ana_amux4
+    temps:
+      -40:
+        max: 1100
+      27: {}
+      125: {}
+    analysis:
+      type: dc
+      source: Vb
+      start: 0
+      stop: 1.79
+      step: 0.01
+    meas: .meas dc ronmax MAX par('(v(IN2)-v(OUT))/10u')
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: Leakage into OUT from the three off channels at 1.8 V (IN0 selected, OUT at 0 V) at most 150 nA (8 uA at
+    125 C; corners incl. sf / fs)
+  spec:
+    measure: abs(ileak)
+    max: 1.5e-07
+    testbench: tb_ana_amux4_off
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 8.0e-06
+    corners:
+    - tt
+    - ss
+    - ff
+    - sf
+    - fs
+    analysis:
+      type: dc
+      source: Vout
+      start: 0
+      stop: 0.01
+      step: 0.01
+    meas: .meas dc ileak FIND i(Vout) AT=0
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: SEL change to OUT settled (0 -> 1.8 V step between channels, 1 pF on OUT) within 10 ns
+  spec:
+    measure: tsel
+    max: 1.0e-08
+    testbench: tb_ana_amux4_sel
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran tsel TRIG v(SEL0) VAL=0.9 RISE=1 TARG v(OUT) VAL=1.71 RISE=1
+    missing: fail
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Leakage into OUT with EN = 0 (IN1..IN3 at 1.8 V, IN0 and OUT at 0 V) at most 150 nA (8 uA at 125 C; corners
+    incl. sf / fs)
+  spec:
+    measure: abs(ileak)
+    max: 1.5e-07
+    testbench: tb_ana_amux4_off
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 8.0e-06
+    corners:
+    - tt
+    - ss
+    - ff
+    - sf
+    - fs
+    analysis:
+      type: dc
+      source: Vout
+      start: 0
+      stop: 0.01
+      step: 0.01
+    meas: .meas dc ileak FIND i(Vout) AT=0
+    conditions:
+      tb_ana_amux4_off/Ven.value:
+      - '0'
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: 'Break-before-make, SEL 0 -> 1 (IN0 = 0 V, IN1 = 1.8 V hard sources, 1 pF on OUT): charge into IN0 (the
+    channel being left) within +-QBBM'
+  spec:
+    measure: q01
+    min: -2.0e-14
+    max: 2.0e-14
+    testbench: tb_ana_amux4_bbm
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran q01 INTEG i(Vi0) FROM=9.9n TO=14n
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: 'Break-before-make interval (SEL 0 -> 1, nMOS gates): new channel starts to turn on at least 10 ps after
+    the old one is off (en < 0.3 V / enb > 1.5 V)'
+  spec:
+    measure: tns6-tos6
+    min: 1.0e-11
+    testbench: tb_ana_amux4_bbm
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    missing: fail
+    meas:
+    - .meas tran tos6 WHEN v(x1.en0)=0.3 FALL=1
+    - .meas tran tns6 WHEN v(x1.en1)=0.3 RISE=1
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: 'Break-before-make interval (SEL 0 -> 1, pMOS gates): new channel starts to turn on at least 10 ps after
+    the old one is off (en < 0.3 V / enb > 1.5 V)'
+  spec:
+    measure: tns7-tos7
+    min: 1.0e-11
+    testbench: tb_ana_amux4_bbm
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    missing: fail
+    meas:
+    - .meas tran tos7 WHEN v(x1.enb0)=1.5 RISE=1
+    - .meas tran tns7 WHEN v(x1.enb1)=1.5 FALL=1
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: 'Break-before-make interval (SEL 1 -> 0, nMOS gates): new channel starts to turn on at least 10 ps after
+    the old one is off (en < 0.3 V / enb > 1.5 V)'
+  spec:
+    measure: tns8-tos8
+    min: 1.0e-11
+    testbench: tb_ana_amux4_bbm
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    missing: fail
+    meas:
+    - .meas tran tos8 WHEN v(x1.en1)=0.3 FALL=1
+    - .meas tran tns8 WHEN v(x1.en0)=0.3 RISE=1
+  source:
+    by: agent:ana-sig
+- id: s9
+  kind: spec
+  text: 'Break-before-make interval (SEL 1 -> 0, pMOS gates): new channel starts to turn on at least 10 ps after
+    the old one is off (en < 0.3 V / enb > 1.5 V)'
+  spec:
+    measure: tns9-tos9
+    min: 1.0e-11
+    testbench: tb_ana_amux4_bbm
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    missing: fail
+    meas:
+    - .meas tran tos9 WHEN v(x1.enb1)=1.5 RISE=1
+    - .meas tran tns9 WHEN v(x1.enb0)=1.5 FALL=1
+  source:
+    by: agent:ana-sig

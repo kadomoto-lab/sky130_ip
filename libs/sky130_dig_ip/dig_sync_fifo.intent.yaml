@@ -1,0 +1,22 @@
+version: 1
+notes: |
+  dig_sync_fifo: synchronous FIFO, flop based, first-word-fall-through.
+  rdata shows the oldest entry whenever empty = 0; rd_en pops it.
+  A write when full and a read when empty are ignored (overflow / underflow
+  pulse for one cycle). With rd_en and wr_en together on a full FIFO the read
+  happens and the write is ignored only if the FIFO was full before (a full
+  FIFO accepts a simultaneous read + write). clr empties it synchronously.
+  DEPTH may be any value >= 2.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  clr: {kind: signal_in, side: W}
+  wr_en: {kind: signal_in, side: W}
+  wdata: {kind: signal_in, side: W}
+  rd_en: {kind: signal_in, side: W}
+  rdata: {kind: signal_out, side: E}
+  full: {kind: signal_out, side: E}
+  empty: {kind: signal_out, side: E}
+  count: {kind: signal_out, side: E}
+  overflow: {kind: signal_out, side: E}
+  underflow: {kind: signal_out, side: E}

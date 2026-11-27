@@ -1,0 +1,190 @@
+version: 1
+notes: 'Continuous-time comparator with built-in hysteresis: nMOS input pair with diode-connected pMOS loads and
+  cross-coupled pMOS (positive feedback sets the hysteresis, ~20 mV), a differential-to-single-ended second stage
+  and two inverters (rail-to-rail CMOS output).
+
+  OUT = 1 when INP > INN + Vhys/2, OUT = 0 when INP < INN - Vhys/2.
+
+  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source); tail 20 uA. Supply 1.8 V.
+
+  Input CM 0.7 .. 1.4 V, specified at both ends (s6 / s7: hysteresis 8..30 mV, centre within 5 mV; s8: no chatter
+  with a 3 mV-peak 1 MHz sine on a slow ramp). The hysteresis spreads ~12..27 mV over corners, temperatures and
+  CM (lowest at ff 125 C, low CM). The loads are wide LVT pMOS (low VSG) so the input pair stays saturated up to
+  CM 1.4 V: with the earlier standard-Vt 2/1 um loads the pair went into triode above CM ~1.15 V and the hysteresis
+  vanished. Below CM ~0.65 V the tail leaves saturation and the hysteresis shrinks (not specified there).'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  INP:
+    kind: signal_in
+    side: W
+  INN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Hysteresis (rising minus falling trip point at VCM 0.9 V) between 10 and 30 mV
+  spec:
+    measure: vtr-vtf
+    min: 0.01
+    max: 0.03
+    testbench: tb_ana_comp_hyst
+    analysis:
+      type: tran
+      step: 10n
+      stop: 40u
+    meas:
+    - .meas tran vtr FIND v(INP) WHEN v(OUT)=0.9 RISE=1
+    - .meas tran vtf FIND v(INP) WHEN v(OUT)=0.9 FALL=1
+    missing: fail
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: Centre of the hysteresis within +-5 mV of INN (systematic offset)
+  spec:
+    measure: (vtr+vtf)/2-0.9
+    min: -0.005
+    max: 0.005
+    testbench: tb_ana_comp_hyst
+    analysis:
+      type: tran
+      step: 10n
+      stop: 40u
+    meas:
+    - .meas tran vtr FIND v(INP) WHEN v(OUT)=0.9 RISE=1
+    - .meas tran vtf FIND v(INP) WHEN v(OUT)=0.9 FALL=1
+    missing: fail
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Propagation delay, INP rising 50 mV beyond INN (OUT rises) at most 20 ns
+  spec:
+    measure: tpr
+    max: 2.0e-08
+    testbench: tb_ana_comp_hyst_delay
+    analysis:
+      type: tran
+      step: 0.1n
+      stop: 1u
+    missing: fail
+    meas: .meas tran tpr TRIG v(INP) VAL=0.9 RISE=1 TARG v(OUT) VAL=0.9 RISE=1
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Propagation delay, INP falling 50 mV below INN (OUT falls) at most 20 ns
+  spec:
+    measure: tpf
+    max: 2.0e-08
+    testbench: tb_ana_comp_hyst_delay
+    analysis:
+      type: tran
+      step: 0.1n
+      stop: 1u
+    missing: fail
+    meas: .meas tran tpf TRIG v(INP) VAL=0.9 FALL=1 TARG v(OUT) VAL=0.9 FALL=1
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: Supply current (static, incl. 10 uA IBIAS) at most 60 uA
+  spec:
+    measure: -idd
+    max: 6.0e-05
+    testbench: tb_ana_comp_hyst_delay
+    analysis:
+      type: tran
+      step: 0.1n
+      stop: 1u
+    meas: .meas tran idd AVG i(Vdd) FROM=100n TO=400n
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: Hysteresis at the input CM limits (INN = 0.7 V and 1.4 V) between 8 and 30 mV
+  spec:
+    measure: vtr-vtf
+    min: 0.008
+    max: 0.03
+    testbench: tb_ana_comp_hyst_cm
+    analysis:
+      type: tran
+      step: 10n
+      stop: 200u
+      tmax: 10n
+    meas:
+    - .meas tran vtr FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 RISE=1
+    - .meas tran vtf FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 FALL=1
+    missing: fail
+    conditions:
+      tb_ana_comp_hyst_cm/Vref.value:
+      - '0.7'
+      - '1.4'
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: Centre of the hysteresis at the CM limits within +-5 mV of INN
+  spec:
+    measure: (vtr+vtf)/2
+    min: -0.005
+    max: 0.005
+    testbench: tb_ana_comp_hyst_cm
+    analysis:
+      type: tran
+      step: 10n
+      stop: 200u
+      tmax: 10n
+    meas:
+    - .meas tran vtr FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 RISE=1
+    - .meas tran vtf FIND par('v(MID)-v(INN)') WHEN v(OUT)=0.9 FALL=1
+    missing: fail
+    conditions:
+      tb_ana_comp_hyst_cm/Vref.value:
+      - '0.7'
+      - '1.4'
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: 'No chatter: slow ramp (0.6 mV/us) with a 3 mV-peak 1 MHz sine on INP, INN = 0.7 / 1.0 / 1.4 V: OUT stays
+    at the rails between the trips (min of ohi, VDD-olo1, VDD-olo2 at least 1.7 V)'
+  spec:
+    measure: min(ohi, 1.8-olo1, 1.8-olo2)
+    min: 1.7
+    testbench: tb_ana_comp_hyst_cm
+    analysis:
+      type: tran
+      step: 10n
+      stop: 200u
+      tmax: 10n
+    missing: fail
+    meas:
+    - .meas tran olo1 MAX v(OUT) FROM=1u TO=45u
+    - .meas tran ohi MIN v(OUT) FROM=80u TO=140u
+    - .meas tran olo2 MAX v(OUT) FROM=185u TO=200u
+    conditions:
+      tb_ana_comp_hyst_cm/Vref.value:
+      - '0.7'
+      - '1.0'
+      - '1.4'
+      tb_ana_comp_hyst_cm/Vn.value:
+      - SIN(0 3m 1Meg)
+  source:
+    by: agent:ana-sig

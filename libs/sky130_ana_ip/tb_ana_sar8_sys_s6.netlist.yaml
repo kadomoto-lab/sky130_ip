@@ -1,0 +1,250 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vrp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VREFP, m: '0'}
+  Vcm:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: VCMP, m: '0'}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: SIN(0.9 0.80213 181361.6071)}
+    pins: {p: VIN, m: '0'}
+  Vsmp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(1.8 0 119.903n 0.1n 0.1n 159.8n 280n)}
+    pins: {p: SAMPLE, m: '0'}
+  Vclk:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 10n 0.1n 0.1n 9.8n 20n)}
+    pins: {p: CLK, m: '0'}
+  Vtr0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 260.013n 0.1n 0.1n 19.8n 280n)}
+    pins: {p: TR0, m: '0'}
+  Vlat0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 276n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT0, m: '0'}
+  Bh0:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B0)-v(OUTP))*v(LAT0)/1.8, VAR: I}
+    pins: {p: B0, m: '0'}
+  Ch0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B0, m: '0'}
+  Bd0:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR0), VAR: V}
+    pins: {p: D0, m: '0'}
+  Vtr1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 240.015n 0.1n 0.1n 19.8n 280n)}
+    pins: {p: TR1, m: '0'}
+  Vaf1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 259.908n 0.1n 0.1n 19.9n 280n)}
+    pins: {p: AF1, m: '0'}
+  Vlat1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 256n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT1, m: '0'}
+  Bh1:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B1)-v(OUTP))*v(LAT1)/1.8, VAR: I}
+    pins: {p: B1, m: '0'}
+  Ch1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B1, m: '0'}
+  Bd1:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR1)+v(AF1)*v(B1)/1.8, VAR: V}
+    pins: {p: D1, m: '0'}
+  Vtr2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 220.017n 0.1n 0.1n 19.8n 280n)}
+    pins: {p: TR2, m: '0'}
+  Vaf2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 239.91n 0.1n 0.1n 39.9n 280n)}
+    pins: {p: AF2, m: '0'}
+  Vlat2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 236n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT2, m: '0'}
+  Bh2:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B2)-v(OUTP))*v(LAT2)/1.8, VAR: I}
+    pins: {p: B2, m: '0'}
+  Ch2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B2, m: '0'}
+  Bd2:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR2)+v(AF2)*v(B2)/1.8, VAR: V}
+    pins: {p: D2, m: '0'}
+  Vtr3:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 200.019n 0.1n 0.1n 19.8n 280n)}
+    pins: {p: TR3, m: '0'}
+  Vaf3:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 219.912n 0.1n 0.1n 59.9n 280n)}
+    pins: {p: AF3, m: '0'}
+  Vlat3:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 216n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT3, m: '0'}
+  Bh3:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B3)-v(OUTP))*v(LAT3)/1.8, VAR: I}
+    pins: {p: B3, m: '0'}
+  Ch3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B3, m: '0'}
+  Bd3:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR3)+v(AF3)*v(B3)/1.8, VAR: V}
+    pins: {p: D3, m: '0'}
+  Vtr4:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 180.021n 0.1n 0.1n 19.8n 280n)}
+    pins: {p: TR4, m: '0'}
+  Vaf4:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 199.914n 0.1n 0.1n 79.9n 280n)}
+    pins: {p: AF4, m: '0'}
+  Vlat4:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 196n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT4, m: '0'}
+  Bh4:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B4)-v(OUTP))*v(LAT4)/1.8, VAR: I}
+    pins: {p: B4, m: '0'}
+  Ch4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B4, m: '0'}
+  Bd4:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR4)+v(AF4)*v(B4)/1.8, VAR: V}
+    pins: {p: D4, m: '0'}
+  Vtr5:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 160.023n 0.1n 0.1n 19.8n 280n)}
+    pins: {p: TR5, m: '0'}
+  Vaf5:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 179.916n 0.1n 0.1n 99.9n 280n)}
+    pins: {p: AF5, m: '0'}
+  Vlat5:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 176n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT5, m: '0'}
+  Bh5:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B5)-v(OUTP))*v(LAT5)/1.8, VAR: I}
+    pins: {p: B5, m: '0'}
+  Ch5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B5, m: '0'}
+  Bd5:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR5)+v(AF5)*v(B5)/1.8, VAR: V}
+    pins: {p: D5, m: '0'}
+  Vtr6:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 140.025n 0.1n 0.1n 19.8n 280n)}
+    pins: {p: TR6, m: '0'}
+  Vaf6:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 159.918n 0.1n 0.1n 119.9n 280n)}
+    pins: {p: AF6, m: '0'}
+  Vlat6:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 156n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT6, m: '0'}
+  Bh6:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B6)-v(OUTP))*v(LAT6)/1.8, VAR: I}
+    pins: {p: B6, m: '0'}
+  Ch6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B6, m: '0'}
+  Bd6:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR6)+v(AF6)*v(B6)/1.8, VAR: V}
+    pins: {p: D6, m: '0'}
+  Vtr7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(1.8 0 139.905n 0.1n 0.1n 139.8n 280n)}
+    pins: {p: TR7, m: '0'}
+  Vaf7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 139.898n 0.1n 0.1n 139.9n 280n)}
+    pins: {p: AF7, m: '0'}
+  Vlat7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 136n 0.1n 0.1n 2.8n 280n)}
+    pins: {p: LAT7, m: '0'}
+  Bh7:
+    symbol: devices/bsource.sym
+    props: {FUNC: 10m*(v(B7)-v(OUTP))*v(LAT7)/1.8, VAR: I}
+    pins: {p: B7, m: '0'}
+  Ch7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: B7, m: '0'}
+  Bd7:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(TR7)+v(AF7)*v(B7)/1.8, VAR: V}
+    pins: {p: D7, m: '0'}
+  Bcode:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1*u(v(B0)-0.9)+2*u(v(B1)-0.9)+4*u(v(B2)-0.9)+8*u(v(B3)-0.9)+16*u(v(B4)-0.9)+32*u(v(B5)-0.9)+64*u(v(B6)-0.9)+128*u(v(B7)-0.9),
+      VAR: V}
+    pins: {p: CODEOUT, m: '0'}
+  xdac:
+    symbol: sky130_ana_ip/ana_cdac8.sym
+    props: {}
+    pins: {VDD: VDD, VREFP: VREFP, VIN: VIN, SAMPLE: SAMPLE, D0: D0, D1: D1, D2: D2, D3: D3, D4: D4, D5: D5, D6: D6, D7: D7,
+      TOP: TOP, VREFN: '0', VSS: '0'}
+  xcmp:
+    symbol: sky130_ana_ip/ana_comp_strongarm.sym
+    props: {}
+    pins: {VDD: VDD, CLK: CLK, INP: TOP, INN: VCMP, OUTP: OUTP, OUTN: OUTN, VSS: '0'}
+  Cop:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10f}
+    pins: {p: OUTP, m: '0'}
+  Con:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10f}
+    pins: {p: OUTN, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* ideal SAR controller in behavioural sources; codes B7..B0 valid at 300n + k *
+      280n
+
+      * comparator: real, CDAC: real, sampling 120n (6 clocks of 20n)
+
+      * spectrum: bits B0..B7, fs 3.57143e+06, points 256, start 300n, fin_bin 13
+
+      .tran 0.2n 71750n
+
+      .save v(VIN) v(TOP) v(OUTP) v(CODEOUT) v(B0) v(B1) v(B2) v(B3) v(B4) v(B5) v(B6) v(B7)'}

@@ -1,0 +1,243 @@
+version: 1
+notes: |
+  Power-on reset for a 1.8 V supply. RST_N is low while VDD is below the release threshold (~1.45 V at tt; 1.38..1.54 V
+  over corners and -40..125 C) and goes high ~11 us (RC; 9.5..13 us) after VDD crosses it; it falls again on a brown-out
+  (VDD below ~1.27 V; 1.20..1.35 V, ~170 mV hysteresis).
+  Detector: divider RT1 + RT2 (high_po) over RB (xhigh_po) into the gate of MD; the resistor TCs partly cancel MD's Vth
+  drift. MH shorts RT1 while RST_N is high (hysteresis). Delay: RD (xhigh_po, ~2 MOhm) charges CD (MIM 5 pF) through
+  MPC once the detector fires; MDC discharges it while VDD is low but above ~0.6 V. When VDD collapses towards 0, MPD
+  (pfet_01v8_lvt, source on vc, gate / n-well on VDD) and its p+/n-well junction let vc follow VDD down, so even a
+  1 us outage to 0 V gives a full reset pulse (7..12.5 us) when VDD returns (before 2026-11-23 vc stayed charged and
+  outages up to ~10 us gave only a 30 ns glitch). A Schmitt trigger and an inverter drive RST_N (it can
+  drive a few hundred fF; buffer it for a large reset net). Resistive pull-ups keep every node defined from VDD = 0.
+  The threshold follows MD's Vth (corner and temperature: ~1.3..1.6 V, see specs); it is not a precision supervisor.
+  Supply current ~4 uA when released. Below ~0.5 V nothing switches and RST_N may follow VDD part way (harmless:
+  no logic works there).
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  RST_N:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: release threshold (slow 2 ms ramp, RST_N crosses VDD/2) 1.35..1.6 V at 27 C (tt/ss/ff)
+  spec:
+    measure: vrel
+    testbench: tb_ana_por_slow
+    min: 1.35
+    max: 1.6
+    corners:
+    - tt
+    - ss
+    - ff
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s2
+  kind: spec
+  text: release threshold 1.2..1.7 V over -40..125 C
+  spec:
+    measure: vrel
+    testbench: tb_ana_por_slow
+    min: 1.2
+    max: 1.7
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s3
+  kind: spec
+  text: RST_N held low (under 0.3 V) while the slow ramp is between 0.6 and 1.1 V
+  spec:
+    measure: rstmax
+    testbench: tb_ana_por_slow
+    max: 0.3
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s4
+  kind: spec
+  text: 'brown-out: a dip to 1.0 V pulls RST_N low (under 0.2 V)'
+  spec:
+    measure: dipmax
+    testbench: tb_ana_por_slow
+    max: 0.2
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s5
+  kind: spec
+  text: 'brown-out: RST_N released again after the dip'
+  spec:
+    measure: trel2
+    testbench: tb_ana_por_slow
+    min: 0.0033
+    max: 0.0036
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s4b
+  kind: spec
+  text: brown-out threshold (RST_N falls) 1.1..1.5 V
+  spec:
+    measure: vfall
+    testbench: tb_ana_por_slow
+    min: 1.1
+    max: 1.5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s6
+  kind: spec
+  text: release delay after a 10 us ramp (from VDD = 1.5 V) 3..40 us
+  spec:
+    measure: tdel
+    testbench: tb_ana_por
+    min: 3.0e-06
+    max: 4.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s7
+  kind: spec
+  text: release delay after a 100 ns ramp 3..40 us
+  spec:
+    measure: tdel
+    testbench: tb_ana_por_vfast
+    min: 3.0e-06
+    max: 4.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s8
+  kind: spec
+  text: RST_N low (under 0.2 V) during a 10 us ramp from VDD = 0.6 V to 1.5 V
+  spec:
+    measure: rstmax
+    testbench: tb_ana_por
+    max: 0.2
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s9
+  kind: spec
+  text: released supply current under 5 uA
+  spec:
+    measure: -idd
+    testbench: tb_ana_por_slow
+    max: 5.0e-06
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s10
+  kind: spec
+  text: 'power cycle (VDD 1.8 -> 0 V in 100 ns, off 1 us, back in 50 ns): reset pulse after VDD returns at least
+    5 us'
+  spec:
+    measure: trel2-101.05e-6
+    testbench: tb_ana_por_cycle
+    min: 5.0e-06
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s11
+  kind: spec
+  text: 'power cycle: RST_N released again at the end (over 1.7 V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_por_cycle
+    min: 1.7
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref

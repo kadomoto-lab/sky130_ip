@@ -1,0 +1,39 @@
+version: 1
+ports: []
+instances:
+  XP:
+    symbol: sky130_ana_ip/ana_temp_sense.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VPTAT: vip}
+  XN:
+    symbol: sky130_ana_ip/ana_temp_sense.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VPTAT: vin}
+  XR:
+    symbol: sky130_ana_ip/ana_temp_sense.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VPTAT: vr}
+  X0:
+    symbol: sky130_ana_ip/ana_temp_sense.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VPTAT: v0}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  Iip:
+    symbol: devices/isource.sym
+    props: {value: 1u}
+    pins: {p: '0', m: vip}
+  Iin:
+    symbol: devices/isource.sym
+    props: {value: 1u}
+    pins: {p: vin, m: '0'}
+  RL:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1Meg}
+    pins: {P: vr, M: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: .op}

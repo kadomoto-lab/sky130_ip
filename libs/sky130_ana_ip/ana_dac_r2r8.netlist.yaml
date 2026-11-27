@@ -1,0 +1,314 @@
+version: 1
+ports:
+- {name: VDD, type: iopin}
+- {name: VREFP, type: iopin}
+- {name: D0, type: ipin}
+- {name: D1, type: ipin}
+- {name: D2, type: ipin}
+- {name: D3, type: ipin}
+- {name: D4, type: ipin}
+- {name: D5, type: ipin}
+- {name: D6, type: ipin}
+- {name: D7, type: ipin}
+- {name: OUT, type: opin}
+- {name: VREFN, type: iopin}
+- {name: VSS, type: iopin}
+instances:
+  RT1:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: t0, P: n0, B: VSS}
+  RT2:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: t1, P: t0, B: VSS}
+  MNT:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: t1, G: VDD, S: VREFN, B: VSS}
+  XB0N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db0, G: D0, S: VSS, B: VSS}
+  XB0P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db0, G: D0, S: VDD, B: VDD}
+  MP0:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l0, G: db0, S: VREFP, B: VDD}
+  MN0:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l0, G: db0, S: VREFN, B: VSS}
+  RL0a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m0, P: l0, B: VSS}
+  RL0b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n0, P: m0, B: VSS}
+  RS0:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n1, P: n0, B: VSS}
+  XB1N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db1, G: D1, S: VSS, B: VSS}
+  XB1P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db1, G: D1, S: VDD, B: VDD}
+  MP1:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l1, G: db1, S: VREFP, B: VDD}
+  MN1:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l1, G: db1, S: VREFN, B: VSS}
+  RL1a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m1, P: l1, B: VSS}
+  RL1b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n1, P: m1, B: VSS}
+  RS1:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n2, P: n1, B: VSS}
+  XB2N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db2, G: D2, S: VSS, B: VSS}
+  XB2P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db2, G: D2, S: VDD, B: VDD}
+  MP2:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l2, G: db2, S: VREFP, B: VDD}
+  MN2:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l2, G: db2, S: VREFN, B: VSS}
+  RL2a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m2, P: l2, B: VSS}
+  RL2b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n2, P: m2, B: VSS}
+  RS2:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n3, P: n2, B: VSS}
+  XB3N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db3, G: D3, S: VSS, B: VSS}
+  XB3P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db3, G: D3, S: VDD, B: VDD}
+  MP3:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l3, G: db3, S: VREFP, B: VDD}
+  MN3:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l3, G: db3, S: VREFN, B: VSS}
+  RL3a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m3, P: l3, B: VSS}
+  RL3b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n3, P: m3, B: VSS}
+  RS3:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n4, P: n3, B: VSS}
+  XB4N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db4, G: D4, S: VSS, B: VSS}
+  XB4P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db4, G: D4, S: VDD, B: VDD}
+  MP4:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l4, G: db4, S: VREFP, B: VDD}
+  MN4:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l4, G: db4, S: VREFN, B: VSS}
+  RL4a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m4, P: l4, B: VSS}
+  RL4b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n4, P: m4, B: VSS}
+  RS4:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n5, P: n4, B: VSS}
+  XB5N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db5, G: D5, S: VSS, B: VSS}
+  XB5P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db5, G: D5, S: VDD, B: VDD}
+  MP5:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l5, G: db5, S: VREFP, B: VDD}
+  MN5:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l5, G: db5, S: VREFN, B: VSS}
+  RL5a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m5, P: l5, B: VSS}
+  RL5b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n5, P: m5, B: VSS}
+  RS5:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n6, P: n5, B: VSS}
+  XB6N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db6, G: D6, S: VSS, B: VSS}
+  XB6P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db6, G: D6, S: VDD, B: VDD}
+  MP6:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l6, G: db6, S: VREFP, B: VDD}
+  MN6:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l6, G: db6, S: VREFN, B: VSS}
+  RL6a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m6, P: l6, B: VSS}
+  RL6b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: n6, P: m6, B: VSS}
+  RS6:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: OUT, P: n6, B: VSS}
+  XB7N:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db7, G: D7, S: VSS, B: VSS}
+  XB7P:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '1.0', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: db7, G: D7, S: VDD, B: VDD}
+  MP7:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '0.15', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l7, G: db7, S: VREFP, B: VDD}
+  MN7:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '0.15', W: '4', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: l7, G: db7, S: VREFN, B: VSS}
+  RL7a:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: m7, P: l7, B: VSS}
+  RL7b:
+    symbol: sky130_fd_pr/res_xhigh_po_2p85.sym
+    props: {L: '137', model: res_xhigh_po_2p85, mult: '1', spiceprefix: X}
+    pins: {M: OUT, P: m7, B: VSS}

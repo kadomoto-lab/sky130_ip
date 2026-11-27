@@ -1,0 +1,129 @@
+version: 1
+notes: 'vrf-timing: ana_relax_osc start-up (VDD ramps with EN high, fast EN toggling, EN glitches)'
+ports: {}
+supplies: {}
+items:
+- id: fa
+  kind: spec
+  text: 'case a: frequency 25..40 us'
+  spec:
+    measure: 10/tpA
+    min: 1500000.0
+    max: 2500000.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: swa
+  kind: spec
+  text: 'case a: CLK swing'
+  spec:
+    measure: mxA-mnA
+    min: 1.6
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: rma
+  kind: spec
+  text: 'case a: sanity, |v(rm)| (between RTX and RTH) under 2 V (no numerical runaway)'
+  spec:
+    measure: max(rmA, -rnA)
+    max: 2.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: fb
+  kind: spec
+  text: 'case b: frequency 25..40 us'
+  spec:
+    measure: 10/tpB
+    min: 1500000.0
+    max: 2500000.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: swb
+  kind: spec
+  text: 'case b: CLK swing'
+  spec:
+    measure: mxB-mnB
+    min: 1.6
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: rmb
+  kind: spec
+  text: 'case b: sanity, |v(rm)| (between RTX and RTH) under 2 V (no numerical runaway)'
+  spec:
+    measure: max(rmB, -rnB)
+    max: 2.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: fc
+  kind: spec
+  text: 'case c: frequency 25..40 us'
+  spec:
+    measure: 10/tpC
+    min: 1500000.0
+    max: 2500000.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: swc
+  kind: spec
+  text: 'case c: CLK swing'
+  spec:
+    measure: mxC-mnC
+    min: 1.6
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: rmc
+  kind: spec
+  text: 'case c: sanity, |v(rm)| (between RTX and RTH) under 2 V (no numerical runaway)'
+  spec:
+    measure: max(rmC, -rnC)
+    max: 2.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: fd
+  kind: spec
+  text: 'case d: frequency 25..40 us'
+  spec:
+    measure: 10/tpD
+    min: 1500000.0
+    max: 2500000.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: swd
+  kind: spec
+  text: 'case d: CLK swing'
+  spec:
+    measure: mxD-mnD
+    min: 1.6
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: rmd
+  kind: spec
+  text: 'case d: sanity, |v(rm)| (between RTX and RTH) under 2 V (no numerical runaway)'
+  spec:
+    measure: max(rmD, -rnD)
+    max: 2.0
+    testbench: tb_ana_relax_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing

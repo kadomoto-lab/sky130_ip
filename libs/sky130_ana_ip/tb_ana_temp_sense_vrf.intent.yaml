@@ -1,0 +1,90 @@
+version: 1
+notes: 'vrf-timing: ana_temp_sense linearity, load sensitivity, trimmed / untrimmed error (mismatch)'
+ports: {}
+supplies: {}
+items:
+- id: v27
+  kind: spec
+  text: VPTAT at 27 C (unloaded)
+  spec:
+    measure: p27
+    min: 0.54
+    max: 0.68
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: slope
+  kind: spec
+  text: slope -40..125 C in mV/C
+  spec:
+    measure: (p125-m40)/165*1000
+    min: 1.8
+    max: 2.4
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: e125
+  kind: spec
+  text: temperature error at 125 C after a one-point trim at 27 C with the nominal slope 2.041 mV/C (C)
+  spec:
+    measure: (p125-p27)/0.002041-98
+    min: -2
+    max: 2
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: em40
+  kind: spec
+  text: temperature error at -40 C after a one-point trim at 27 C (C)
+  spec:
+    measure: (m40-p27)/0.002041+67
+    min: -2
+    max: 2
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: t27raw
+  kind: spec
+  text: untrimmed temperature reading at 27 C with the datasheet formula (C)
+  spec:
+    measure: (p27-0.636)/0.002041+27
+    min: 17
+    max: 37
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: zout
+  kind: spec
+  text: output resistance at 27 C (+-1 uA)
+  spec:
+    measure: (ip_p27-in_p27)/2e-6
+    max: 200000.0
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: dr1
+  kind: spec
+  text: error from a 1 MOhm load at 27 C (mV)
+  spec:
+    measure: (p27-r1_p27)*1000
+    max: 30
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: dr10
+  kind: spec
+  text: error from a 10 MOhm load at 27 C (mV)
+  spec:
+    measure: (p27-r10_p27)*1000
+    max: 3
+    testbench: tb_ana_temp_sense_vrf
+    missing: fail
+  source:
+    by: agent:vrf-timing

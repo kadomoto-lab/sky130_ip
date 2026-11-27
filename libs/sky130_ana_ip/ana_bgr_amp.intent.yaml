@@ -1,0 +1,35 @@
+version: 1
+notes: |
+  Internal amplifier of ana_vref_div (ana_bgr and ana_temp_sense now carry their own larger, lower-offset copies of this
+  topology): NMOS input pair (W/L 8/4 x2) with a PMOS lvt mirror load (16/8) and an
+  NMOS tail (8/2 x2) mirrored from IBN, the gate of an NMOS diode W/L 8/2 (tail = 2x the diode current). Input common
+  mode 0.75..1.3 V at VDD 1.6..2.0 V; OUT sits at about VDD - 0.75 V when it drives pfet_01v8_lvt gates. Not meant as a
+  general-purpose OTA (see ana-sig's ana_ota_* cells).
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  INP:
+    kind: signal_in
+    side: W
+  INN:
+    kind: signal_in
+    side: W
+  IBN:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: x1
+  kind: context
+  text: Used only inside ana_vref_div; specs are on that cell
+  source:
+    by: agent:ana-ref

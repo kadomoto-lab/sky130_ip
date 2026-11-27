@@ -1,0 +1,193 @@
+version: 1
+notes: |
+  Bias distribution: a reference current IREF (nominal 10 uA) is sourced INTO the IREF pin (e.g. from ana_ibias_bmr
+  IOUT_P0). Low-voltage (wide-swing) cascode mirrors: NMOS W/L 8/2 with 8/0.5 cascodes, PMOS (pfet_01v8_lvt) 24/3 with
+  16/1.5 cascodes, both input diodes with the gate on the top of their cascode. Cascode gates come from weak diodes
+  (MNB 1.35/4, MPB 1.5/3 lvt) fed with IREF/2. Outputs: IOUT_N0 sinks 1x, IOUT_N1 sinks 2x (keep them >= 0.4 V),
+  IOUT_P0 sources 1x, IOUT_P1 sources 2x (keep them <= VDD - 0.5 V). Quiescent current ~3x IREF besides the outputs.
+  The headroom margins are set for 10 uA; IREF 5..15 uA keeps the devices saturated.
+  ACCURACY: the specs s1..s4 are the systematic error (0.04..1.4 %). Device mismatch adds a random error (40-run MC, tt
+  27 C): IOUT_N0 sigma 2.2 %, IOUT_N1 2.1 %, IOUT_P0 3.1 %, IOUT_P1 3.0 %, i.e. about +-7 % (N) / +-9 % (P) at 3 sigma
+  (specs s9 / s10, judged with mismatch). For better matching scale W and L of the mirror devices up together.
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  IREF:
+    kind: bias_in
+    side: W
+  IOUT_N0:
+    kind: signal_out
+    side: E
+  IOUT_N1:
+    kind: signal_out
+    side: E
+  IOUT_P0:
+    kind: signal_out
+    side: E
+  IOUT_P1:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: IOUT_N0 = IREF within 3 % at 0.9 V (IREF 10 uA)
+  spec:
+    measure: abs(-i0/10e-6-1)*100
+    testbench: tb_ana_ibias_mirror
+    max: 3
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s2
+  kind: spec
+  text: IOUT_N1 = 2 IREF within 3 %
+  spec:
+    measure: abs(-i1/20e-6-1)*100
+    testbench: tb_ana_ibias_mirror
+    max: 3
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s3
+  kind: spec
+  text: IOUT_P0 = IREF within 4 %
+  spec:
+    measure: abs(i0/10e-6-1)*100
+    testbench: tb_ana_ibias_mirror_p
+    max: 4
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s4
+  kind: spec
+  text: IOUT_P1 = 2 IREF within 4 %
+  spec:
+    measure: abs(ip1/20e-6-1)*100
+    testbench: tb_ana_ibias_mirror
+    max: 4
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s5
+  kind: spec
+  text: IOUT_N0 output resistance (0.6..1.4 V) at least 20 MOhm
+  spec:
+    measure: 0.8/(abs(ib-ia)+1e-13)
+    testbench: tb_ana_ibias_mirror
+    min: 20000000.0
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s6
+  kind: spec
+  text: IOUT_P0 output resistance (0.4..1.2 V) at least 20 MOhm
+  spec:
+    measure: 0.8/(abs(ib-ia)+1e-13)
+    testbench: tb_ana_ibias_mirror_p
+    min: 20000000.0
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s7
+  kind: spec
+  text: 'IOUT_N0 compliance: at 0.4 V within 2 % of its 0.9 V value'
+  spec:
+    measure: abs(ilo/i0-1)*100
+    testbench: tb_ana_ibias_mirror
+    max: 2
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s8
+  kind: spec
+  text: 'IOUT_P0 compliance: at 1.3 V within 2 % of its 0.9 V value'
+  spec:
+    measure: abs(ilo/i0-1)*100
+    testbench: tb_ana_ibias_mirror_p
+    max: 2
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s9
+  kind: spec
+  text: 'IOUT_N0 = IREF within 10 % with device mismatch (~4.5 sigma); judge with check_specs mismatch {runs: 40}
+    (sigma ~2.2 %)'
+  spec:
+    measure: abs(-i0/10e-6-1)*100
+    testbench: tb_ana_ibias_mirror
+    max: 10
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s10
+  kind: spec
+  text: 'IOUT_P0 = IREF within 12 % with device mismatch (~4 sigma); judge with mismatch {runs: 40} (sigma ~3.1
+    %)'
+  spec:
+    measure: abs(i0/10e-6-1)*100
+    testbench: tb_ana_ibias_mirror_p
+    max: 12
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref

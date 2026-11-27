@@ -1,0 +1,33 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_bgr.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VREF: vref}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: vref, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.dc temp -40 125 5
+
+      .meas dc vref27 FIND v(vref) AT=27
+
+      .meas dc vmax MAX v(vref)
+
+      .meas dc vmin MIN v(vref)
+
+      .meas dc vm40 FIND v(vref) AT=-40
+
+      .meas dc v125 FIND v(vref) AT=125
+
+      .meas dc vam40 FIND v(x1.va) AT=-40
+
+      .meas dc va125 FIND v(x1.va) AT=125'}

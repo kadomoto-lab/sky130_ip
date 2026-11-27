@@ -1,0 +1,125 @@
+version: 1
+notes: 'vrf-timing: ana_relax_osc frequency / duty vs VDD (EN = VDD)'
+ports: {}
+supplies: {}
+items:
+- id: f16
+  kind: spec
+  text: frequency at VDD 1.6 V
+  spec:
+    measure: 10/tp16
+    min: 1700000.0
+    max: 2300000.0
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: d16
+  kind: spec
+  text: duty at VDD 1.6 V
+  spec:
+    measure: (th16+tp16/10*(1-th16/abs(th16))/2)/(tp16/10)*100
+    min: 45
+    max: 55
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: f17
+  kind: spec
+  text: frequency at VDD 1.7 V
+  spec:
+    measure: 10/tp17
+    min: 1700000.0
+    max: 2300000.0
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: d17
+  kind: spec
+  text: duty at VDD 1.7 V
+  spec:
+    measure: (th17+tp17/10*(1-th17/abs(th17))/2)/(tp17/10)*100
+    min: 45
+    max: 55
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: f18
+  kind: spec
+  text: frequency at VDD 1.8 V
+  spec:
+    measure: 10/tp18
+    min: 1700000.0
+    max: 2300000.0
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: d18
+  kind: spec
+  text: duty at VDD 1.8 V
+  spec:
+    measure: (th18+tp18/10*(1-th18/abs(th18))/2)/(tp18/10)*100
+    min: 45
+    max: 55
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: f19
+  kind: spec
+  text: frequency at VDD 1.9 V
+  spec:
+    measure: 10/tp19
+    min: 1700000.0
+    max: 2300000.0
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: d19
+  kind: spec
+  text: duty at VDD 1.9 V
+  spec:
+    measure: (th19+tp19/10*(1-th19/abs(th19))/2)/(tp19/10)*100
+    min: 45
+    max: 55
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: f20
+  kind: spec
+  text: frequency at VDD 2.0 V
+  spec:
+    measure: 10/tp20
+    min: 1700000.0
+    max: 2300000.0
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: d20
+  kind: spec
+  text: duty at VDD 2.0 V
+  spec:
+    measure: (th20+tp20/10*(1-th20/abs(th20))/2)/(tp20/10)*100
+    min: 45
+    max: 55
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: kv
+  kind: spec
+  text: supply sensitivity |f2.0 - f1.6| / 0.4 V / f1.8 in %/V
+  spec:
+    measure: abs(tp16-tp20)/(tp16*tp20)/0.4*tp18*100
+    max: 10
+    testbench: tb_ana_relax_osc_vrf_vdd
+    missing: fail
+  source:
+    by: agent:vrf-timing

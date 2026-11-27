@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "libraries": {},
+  "pdk": "sky130A@8afc8346a57f",
+  "tools": {
+    "klayout": null,
+    "magic": "8.3.678",
+    "netgen": "Netgen 1.5.272",
+    "ngspice": "ngspice-47 : Circuit level simulation program",
+    "xschem": "XSCHEM V3.4.5"
+  }
+}

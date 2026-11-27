@@ -1,0 +1,65 @@
+version: 1
+notes: 'vrf-timing: ana_ring_osc start-up (VDD ramps with EN high, fast EN toggling)'
+ports: {}
+supplies: {}
+items:
+- id: fa
+  kind: spec
+  text: 'case a: frequency 450..600 ns (still oscillating)'
+  spec:
+    measure: 10/tpA
+    min: 200000000.0
+    testbench: tb_ana_ring_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: swa
+  kind: spec
+  text: 'case a: OUT swing 450..600 ns'
+  spec:
+    measure: mxA-mnA
+    min: 1.6
+    testbench: tb_ana_ring_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: fb
+  kind: spec
+  text: 'case b: frequency 450..600 ns (still oscillating)'
+  spec:
+    measure: 10/tpB
+    min: 200000000.0
+    testbench: tb_ana_ring_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: swb
+  kind: spec
+  text: 'case b: OUT swing 450..600 ns'
+  spec:
+    measure: mxB-mnB
+    min: 1.6
+    testbench: tb_ana_ring_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: fc
+  kind: spec
+  text: 'case c: frequency 450..600 ns (still oscillating)'
+  spec:
+    measure: 10/tpC
+    min: 200000000.0
+    testbench: tb_ana_ring_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: swc
+  kind: spec
+  text: 'case c: OUT swing 450..600 ns'
+  spec:
+    measure: mxC-mnC
+    min: 1.6
+    testbench: tb_ana_ring_osc_vrf_start
+    missing: fail
+  source:
+    by: agent:vrf-timing

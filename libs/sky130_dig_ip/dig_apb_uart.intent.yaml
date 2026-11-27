@@ -1,0 +1,53 @@
+version: 1
+notes: "dig_apb_uart: APB3 wrapper around dig_uart (8N1, 16x oversampling,\n8-entry TX and RX FIFOs).\n\nRegister map (byte\
+  \ offsets, 32-bit registers, pready = 1, pslverr = 0):\n  0x00 DATA    W  [7:0] push into TX FIFO (ignored when full)\n\
+  \               R  [7:0] pop from RX FIFO (0 and no pop when empty)\n  0x04 STATUS  R  [0] RX_NOT_EMPTY [1] RX_FULL [2]\
+  \ TX_EMPTY [3] TX_FULL\n                  [4] TX_IDLE (FIFO empty and shifter idle)\n               RW1C [5] FRAME_ERR [6]\
+  \ RX_OVERRUN\n  0x08 CTRL    RW [0] TX_EN [1] RX_EN                         reset 0x3\n  0x0C BAUDDIV RW [15:0] baud = f_clk\
+  \ / (16 * (BAUDDIV + 1))  reset 26\n                  (115.2 kBd at 50 MHz, +0.5 %)\n                  may be written any\
+  \ time; a write mid-frame only distorts the bit in progress\n  0x10 IRQ_EN  RW [0] RX_NOT_EMPTY [1] TX_EMPTY [2] ERROR (FRAME_ERR\
+  \ | RX_OVERRUN)\n  irq = |(IRQ_EN & {ERROR, TX_EMPTY, RX_NOT_EMPTY})  (level)\nTest: tb_dig_apb_uart. Uses dig_uart (DEPTH\
+  \ 8).\nSingle clock clk (rising edge), asynchronous active-low reset rst_n.\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  psel:
+    kind: signal_in
+    side: W
+  penable:
+    kind: signal_in
+    side: W
+  pwrite:
+    kind: signal_in
+    side: W
+  paddr:
+    kind: signal_in
+    side: W
+  pwdata:
+    kind: signal_in
+    side: W
+  prdata:
+    kind: signal_out
+    side: E
+  pready:
+    kind: signal_out
+    side: E
+  pslverr:
+    kind: signal_out
+    side: E
+  irq:
+    kind: signal_out
+    side: E
+  txd:
+    kind: signal_out
+    side: E
+  rxd:
+    kind: signal_in
+    side: W
+supplies:
+  VPWR: supply
+  VGND: ground

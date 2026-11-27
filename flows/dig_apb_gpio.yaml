@@ -1,0 +1,27 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_apb_gpio
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  die_area_um:
+  - 0.0
+  - 0.0
+  - 200.0
+  - 200.0
+variables:
+  FP_PDN_MULTILAYER: false
+  RT_MAX_LAYER: met4
+  FP_PDN_VPITCH: 40
+  FP_PDN_VOFFSET: 10
+  FP_PDN_VWIDTH: 1.6
+  PL_TARGET_DENSITY_PCT: 55
+  MAX_FANOUT_CONSTRAINT: 8
+  CTS_SINK_CLUSTERING_SIZE: 8
+  DESIGN_REPAIR_MAX_SLEW_PCT: 70
+  DESIGN_REPAIR_MAX_CAP_PCT: 30
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 70
+  GRT_DESIGN_REPAIR_MAX_CAP_PCT: 30

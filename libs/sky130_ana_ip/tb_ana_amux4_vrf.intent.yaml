@@ -1,0 +1,123 @@
+version: 1
+notes: 'vrf-logicsw: ana_amux4 break-before-make'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: peak current IN1 -> OUT -> IN0 at SEL 0->1
+  spec:
+    measure: ipk01
+    max: 0.0001
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran ipk01 MAX i(Vi0) FROM=9.9n TO=14n
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v2
+  kind: spec
+  text: charge into IN0 at SEL 0->1
+  spec:
+    measure: q01
+    max: 1.0e-14
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran q01 INTEG i(Vi0) FROM=9.9n TO=14n
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v3
+  kind: spec
+  text: peak current IN1 -> IN0 at SEL 1->0 (out of IN1 into OUT while IN0 on)
+  spec:
+    measure: ipk10
+    max: 1
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran ipk10 MAX i(Vi0) FROM=29.9n TO=34n
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v4
+  kind: spec
+  text: charge into IN0 at SEL 1->0 (minus is OUT discharge)
+  spec:
+    measure: q10
+    max: 1
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran q10 INTEG i(Vi0) FROM=29.9n TO=34n
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v5
+  kind: spec
+  text: charge out of IN1 at SEL 1->0 (shoot-through part)
+  spec:
+    measure: q1_10
+    min: -1.0e-14
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran q1_10 INTEG i(Vi1) FROM=29.9n TO=34n
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v6
+  kind: spec
+  text: 'en1 rises (0.9) before en0 falls: overlap of the nMOS gates at 0->1'
+  spec:
+    measure: tov01
+    max: 0
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas:
+    - .meas tran ta WHEN v(x1.en1)=0.9 RISE=1
+    - .meas tran tb WHEN v(x1.en0)=0.9 FALL=1
+    - .meas tran tov01 param='tb-ta'
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v7
+  kind: spec
+  text: 'pMOS overlap at 0->1: enb1 falls before enb0 rises'
+  spec:
+    measure: tovp01
+    max: 0
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas:
+    - .meas tran tc WHEN v(x1.enb1)=0.9 FALL=1
+    - .meas tran td WHEN v(x1.enb0)=0.9 RISE=1
+    - .meas tran tovp01 param='td-tc'
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v8
+  kind: spec
+  text: 'OUT charge from IN1 total at 0->1 (for reference: CL*1.8 = 1.8 pC)'
+  spec:
+    measure: -q1_01
+    max: 1
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran q1_01 INTEG i(Vi1) FROM=9.9n TO=14n
+    testbench: tb_ana_amux4_vrf
+  source:
+    by: agent:vrf-logicsw

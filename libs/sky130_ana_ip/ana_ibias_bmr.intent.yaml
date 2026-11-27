@@ -1,0 +1,179 @@
+version: 1
+notes: |
+  Self-biased beta-multiplier (constant-gm) current reference for 1.8 V. Core (all L = 4 um): PMOS 1:1 mirror (MP1/MP2) over an NMOS
+  1:4 pair (MN1 diode, MN2 x4 with source resistor R1, high_po 0.35 x 8 um ~ 9.3 kOhm). I = 2/(beta_n R^2)(1-1/sqrt(4))^2,
+  ~9 uA at tt/27 C; it rises with temperature (constant gm: mobility falls). Start-up: MS1 (weak, L = 20 um) pulls su high
+  while VBN is low, MS3 then pulls VBP down to start the core; a running core pulls su to VSS (MS3 off).
+  Outputs: IOUT_N0/1 sink ~1x the core current (connect to a load at >= 0.3 V), IOUT_P0/1 source ~1x (load at <= 1.4 V).
+  VBN / VBP are the gate biases (NMOS W/L = 8/4 and PMOS W/L = 8/4 x2 (mult=2) give 1x): mirror them in other blocks with
+  the same L. Supply current ~5x Iref with every output loaded. No enable.
+  SPREAD (the absolute current is set by R1, high_po): MOSFET corners tt/ss/ff and -40..125 C give 6.8..11.3 uA; the
+  PDK's resistor sections are not in Undine's corner list: with an explicit .lib on hh / ll / ss_hh .. ff_ll the range
+  is 5.4 uA (ff_hh, -40 C) .. 14.8 uA (ss_ll, 125 C), i.e. ~0.65..1.75x the nominal 8.5 uA. Device mismatch (40-run MC,
+  tt 27 C): IOUT_N0 sigma 0.42 uA (4.9 %), IOUT_P0 sigma 0.36 uA. Blocks biased from it (ana_ldo IBIAS, ana_ibias_mirror
+  IREF) must tolerate that range; it is a bias source, not a precision current.
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  VBN:
+    kind: signal_out
+    side: E
+  VBP:
+    kind: signal_out
+    side: E
+  IOUT_N0:
+    kind: signal_out
+    side: E
+  IOUT_N1:
+    kind: signal_out
+    side: E
+  IOUT_P0:
+    kind: signal_out
+    side: E
+  IOUT_P1:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: IOUT_N0 sink current 6..14 uA at VDD 1.8 V (tt/ss/ff, 27 C)
+  spec:
+    measure: -in0
+    testbench: tb_ana_ibias_bmr
+    min: 6.0e-06
+    max: 1.4e-05
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s2
+  kind: spec
+  text: IOUT_P0 source current 6..14 uA at VDD 1.8 V (tt/ss/ff, 27 C)
+  spec:
+    measure: ip0
+    testbench: tb_ana_ibias_bmr
+    min: 6.0e-06
+    max: 1.4e-05
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s3
+  kind: spec
+  text: IOUT_N0 within 4.5..18 uA over -40..125 C (tt/ss/ff)
+  spec:
+    measure: -in0
+    testbench: tb_ana_ibias_bmr
+    min: 4.5e-06
+    max: 1.8e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s4
+  kind: spec
+  text: IOUT_N0 change for VDD 1.6 -> 2.0 V under 5 % of its 1.8 V value
+  spec:
+    measure: abs(in0_hi-in0_lo)/abs(in0)*100
+    testbench: tb_ana_ibias_bmr
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s5
+  kind: spec
+  text: IOUT_P0 change for VDD 1.6 -> 2.0 V under 8 % of its 1.8 V value
+  spec:
+    measure: abs(ip0_hi-ip0_lo)/abs(ip0)*100
+    testbench: tb_ana_ibias_bmr
+    max: 8
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s6
+  kind: spec
+  text: 'starts up from a 10 us VDD ramp: IOUT_N0 sinks 6 uA from its 50k load within 30 us'
+  spec:
+    measure: tstart_n
+    testbench: tb_ana_ibias_bmr_start
+    max: 3.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s7
+  kind: spec
+  text: 'starts up from a 10 us VDD ramp: IOUT_P0 sources 6 uA into its 50k load within 30 us'
+  spec:
+    measure: tstart_p
+    testbench: tb_ana_ibias_bmr_start
+    max: 3.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s8
+  kind: spec
+  text: supply current at 1.8 V (every output loaded) under 70 uA
+  spec:
+    measure: -idd
+    testbench: tb_ana_ibias_bmr
+    max: 7.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s9
+  kind: spec
+  text: 'IOUT_N0 6..14 uA with device mismatch (27 C); judge with check_specs mismatch {runs: 40} at tt / ss / ff
+    (sigma ~4.9 %)'
+  spec:
+    measure: -in0
+    testbench: tb_ana_ibias_bmr
+    min: 6.0e-06
+    max: 1.4e-05
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref

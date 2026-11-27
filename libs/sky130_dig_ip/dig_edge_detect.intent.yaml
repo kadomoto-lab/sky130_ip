@@ -1,0 +1,17 @@
+version: 1
+notes: |
+  dig_edge_detect: per-bit rising / falling / any edge detector.
+  With SYNC = 1 the input is first synchronized by two flops (asynchronous
+  inputs); with SYNC = 0 din must already be synchronous to clk.
+  Outputs are one-cycle pulses, registered (one cycle after the edge is seen
+  at the detector input; SYNC adds two cycles).
+  RESET_VAL is the assumed input level during reset (history and synchronizer
+  flops reset to it): set the bits of inputs that idle high (active-low
+  buttons / lines) to 1, otherwise such an input gives a rise pulse after reset.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  din: {kind: signal_in, side: W}
+  rise: {kind: signal_out, side: E}
+  fall: {kind: signal_out, side: E}
+  any: {kind: signal_out, side: E}

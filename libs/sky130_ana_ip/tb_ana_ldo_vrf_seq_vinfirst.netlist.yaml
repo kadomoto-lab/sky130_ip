@@ -1,0 +1,35 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_ldo.sym
+    props: {}
+    pins: {VIN: vin, VSS: '0', VREF: vref, IBIAS: ibias, VSENSE: vout, VOUT: vout}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 0 0 20u 3.3)}
+    pins: {p: vin, m: '0'}
+  Vref:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 100u 0 110u 1.15)}
+    pins: {p: vref, m: '0'}
+  Ib:
+    symbol: devices/isource.sym
+    props: {value: PWL(0 0 100u 0 110u 5u)}
+    pins: {p: vin, m: ibias}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1n}
+    pins: {p: vout, m: nesr}
+  RESR:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1m}
+    pins: {P: nesr, M: '0'}
+  RL:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1.8Meg}
+    pins: {P: vout, M: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: .tran 20n 250u}

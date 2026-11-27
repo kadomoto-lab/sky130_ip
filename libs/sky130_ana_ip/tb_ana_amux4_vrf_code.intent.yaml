@@ -1,0 +1,51 @@
+version: 1
+notes: 'vrf-logicsw: ana_amux4 code 1 -> 2 with two SEL bits changing'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: peak |i| into IN0 / IN3 at code 1->2
+  spec:
+    measure: max(abs(a0), abs(b0), abs(a3), abs(b3))
+    max: 0.0001
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas:
+    - .meas tran a0 MAX i(Vi0) FROM=9.9n TO=14n
+    - .meas tran b0 MIN i(Vi0) FROM=9.9n TO=14n
+    - .meas tran a3 MAX i(Vi3) FROM=9.9n TO=14n
+    - .meas tran b3 MIN i(Vi3) FROM=9.9n TO=14n
+    testbench: tb_ana_amux4_vrf_code
+  source:
+    by: agent:vrf-logicsw
+- id: v2
+  kind: spec
+  text: peak current into IN1 (old channel) at 1->2
+  spec:
+    measure: pk1
+    max: 0.0001
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran pk1 MAX i(Vi1) FROM=9.9n TO=14n
+    testbench: tb_ana_amux4_vrf_code
+  source:
+    by: agent:vrf-logicsw
+- id: v3
+  kind: spec
+  text: charge into IN1 at 1->2
+  spec:
+    measure: qq1
+    max: 1.0e-14
+    analysis:
+      type: tran
+      step: 5p
+      stop: 50n
+    meas: .meas tran qq1 INTEG i(Vi1) FROM=9.9n TO=14n
+    testbench: tb_ana_amux4_vrf_code
+  source:
+    by: agent:vrf-logicsw

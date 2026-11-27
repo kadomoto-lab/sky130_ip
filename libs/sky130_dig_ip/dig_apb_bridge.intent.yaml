@@ -1,0 +1,73 @@
+version: 1
+notes: "dig_apb_bridge: valid/ready memory bus slave -> APB3 master with an address\ndecoder for up to NSLV (<= 8) APB slaves\
+  \ in 4 KiB windows.\n\nMemory bus (same format as dig_cpu_rv32i):\n  The master raises req with we / addr / wdata / be stable\
+  \ and holds them\n  until ready = 1. ready is a one-cycle pulse; the transfer completes at the\n  rising edge where req\
+  \ & ready, read data is valid on rdata in that cycle.\n  The master must drop req (or present the next request) after that\
+  \ edge.\nDecoding: slave i is selected when addr[31:15] == BASE[31:15] and\n  addr[14:12] == i (i < NSLV): slave i occupies\
+  \ BASE + i * 0x1000.\n  paddr = addr[11:0] (word aligned: paddr[1:0] = 0). Any other address\n  completes after one cycle\
+  \ with rdata = 0 and err = 1 (no APB cycle).\nAPB: SETUP (psel, penable = 0) then ACCESS (penable = 1) until pready of\n\
+  \  the selected slave; prdata / pslverr come from the selected slave.\n  err = pslverr for that transfer, sampled in the\
+  \ last ACCESS cycle (err\n  is only ever high together with ready). A transfer takes >= 3 clk cycles\n  (request seen, SETUP,\
+  \ ACCESS). APB3 has no byte strobes: pstrb carries be\n  (APB4-style, optional) and pwdata the bus wdata; slaves without\
+  \ pstrb see\n  a full-word write, so use 32-bit accesses for APB3 peripherals.\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  req:
+    kind: signal_in
+    side: W
+  we:
+    kind: signal_in
+    side: W
+  addr:
+    kind: signal_in
+    side: W
+  wdata:
+    kind: signal_in
+    side: W
+  be:
+    kind: signal_in
+    side: W
+  rdata:
+    kind: signal_out
+    side: W
+  ready:
+    kind: signal_out
+    side: W
+  err:
+    kind: signal_out
+    side: W
+  psel:
+    kind: signal_out
+    side: E
+  penable:
+    kind: signal_out
+    side: E
+  pwrite:
+    kind: signal_out
+    side: E
+  paddr:
+    kind: signal_out
+    side: E
+  pwdata:
+    kind: signal_out
+    side: E
+  pstrb:
+    kind: signal_out
+    side: E
+  prdata:
+    kind: signal_in
+    side: N
+  pready:
+    kind: signal_in
+    side: E
+  pslverr:
+    kind: signal_in
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

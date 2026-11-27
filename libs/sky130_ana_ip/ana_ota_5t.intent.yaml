@@ -1,0 +1,217 @@
+version: 1
+notes: 'Five-transistor OTA, nMOS input pair, pMOS current-mirror load, single-ended output.
+
+  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS current source / VDD); the tail is 2 x IBIAS (20 uA).
+  Supply 1.8 V. Intended for loads of ~1 pF (specs at 1 pF); larger loads lower the UGBW and raise the phase margin
+  (dominant output pole).
+
+  Input common-mode range 0.7 .. 1.4 V (all corners, -40..125 C): the follower loop gain stays >= 36 dB (>= 35 dB
+  at 1.4 V), i.e. follower gain error < ~1.8 %; the tail M5 is saturated from 0.75 V. Below 0.7 V the tail drops
+  into triode and the loop gain and bandwidth fall (~30 dB and ~7 MHz at 0.6 V, ss -40 C); do not use it below ~0.65
+  V.
+
+  Offset: systematic < 4 mV; random (Monte Carlo, tt, 40 runs) sigma 1.6 mV. CM gain <= -22 dB.
+
+  Specs s5..s11 use tb_ana_ota_5t_fl (real follower, loop gain T = OUT/ERR) and tb_ana_ota_5t_cmg.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  INP:
+    kind: signal_in
+    side: W
+  INN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Open-loop DC gain at least 40 dB (1 pF load, VCM 0.9 V)
+  spec:
+    measure: dc_gain_db
+    min: 40
+    testbench: tb_ana_ota_5t
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: Unity-gain bandwidth at least 15 MHz with 1 pF
+  spec:
+    measure: unity_gain_freq_hz
+    min: 15000000.0
+    testbench: tb_ana_ota_5t
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Phase margin at least 60 deg with 1 pF
+  spec:
+    measure: phase_margin_deg
+    min: 60
+    testbench: tb_ana_ota_5t
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Supply current (incl. the 10 uA IBIAS) at most 40 uA
+  spec:
+    measure: -idd
+    max: 4.0e-05
+    testbench: tb_ana_ota_5t
+    analysis:
+      type: tran
+      step: 1n
+      stop: 200n
+    meas: .meas tran idd AVG i(Vdd) FROM=100n TO=200n
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: 'CM range low end: follower loop gain T = OUT/ERR at least 36 dB at VCM 0.7 V (1 pF)'
+  spec:
+    measure: dc_gain_db
+    min: 36
+    testbench: tb_ana_ota_5t_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+    conditions:
+      tb_ana_ota_5t_fl/Vcm.value:
+      - '0.7'
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: 'CM range high end: follower loop gain at least 35 dB at VCM 1.4 V'
+  spec:
+    measure: dc_gain_db
+    min: 35
+    testbench: tb_ana_ota_5t_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+    conditions:
+      tb_ana_ota_5t_fl/Vcm.value:
+      - '1.4'
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: Tail M5 saturated (vds - vdsat >= 0) at VCM 0.75 V
+  spec:
+    measure: x1.xm5.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_ota_5t_fl
+    analysis:
+      type: op
+    conditions:
+      tb_ana_ota_5t_fl/Vcm.value:
+      - '0.75'
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: Input device M1 saturated with >= 0.1 V margin at VCM 1.4 V
+  spec:
+    measure: x1.xm1.vds_minus_vdsat
+    min: 0.1
+    testbench: tb_ana_ota_5t_fl
+    analysis:
+      type: op
+    conditions:
+      tb_ana_ota_5t_fl/Vcm.value:
+      - '1.4'
+  source:
+    by: agent:ana-sig
+- id: s9
+  kind: spec
+  text: Follower loop-gain unity frequency at least 15 MHz at VCM 0.7 V (1 pF)
+  spec:
+    measure: unity_gain_freq_hz
+    min: 15000000.0
+    testbench: tb_ana_ota_5t_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+    conditions:
+      tb_ana_ota_5t_fl/Vcm.value:
+      - '0.7'
+  source:
+    by: agent:ana-sig
+- id: s10
+  kind: spec
+  text: 'Follower input offset v(INN) - v(INP) within +-8 mV at VCM 0.9 V (systematic < 4 mV; run check_specs with
+    mismatch: sigma ~1.6 mV, so the limit is ~4 sigma from the mean)'
+  spec:
+    measure: v(INN) - v(VCMDC)
+    min: -0.008
+    max: 0.008
+    testbench: tb_ana_ota_5t_fl
+    analysis:
+      type: op
+  source:
+    by: agent:ana-sig
+- id: s11
+  kind: spec
+  text: Common-mode gain at 10 Hz at most -20 dB (VCM 0.9 V)
+  spec:
+    measure: acm
+    max: -20
+    testbench: tb_ana_ota_5t_cmg
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+    meas: .meas ac acm FIND vdb(OUT) AT=10
+  source:
+    by: agent:ana-sig

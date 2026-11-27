@@ -1,0 +1,62 @@
+version: 1
+notes: "dig_i2c_slave: I2C slave (7-bit address) that gives an I2C master access to\na register bank through the same register\
+  \ bus as dig_spi_slave.\n\nPins are open-drain style (pull low while *_o_en = 1). SCL and SDA go\nthrough 2-FF synchronizers\
+  \ and a glitch filter: a level change is accepted\nonly after it was stable for FILT clk (spikes shorter than that are\n\
+  ignored, e.g. FILT = 4 at 50 MHz rejects < 80 ns). The slave never\nstretches SCL (scl_o_en is always 0): read data is fetched\
+  \ during the ACK\nbit.\nSDA hold: the slave changes SDA (2..3 + FILT + 1 + HOLD) clk after SCL\nfalls, so it provides the\
+  \ internal hold time of UM10204 (>= 300 ns after\nSCL, to bridge a slow SCL fall). Choose (3 + FILT + HOLD) / f_clk >= 300\
+  \ ns\nand < tVD;DAT (0.9 us Fast-mode): the defaults FILT = 4, HOLD = 8 give\n300 ns at 50 MHz.\nRequirements: SCL high\
+  \ time >= FILT + 6 clk, SCL low time >= FILT + HOLD\n+ 6 clk (defaults: f_clk >= ~ 50 x f_SCL in Standard / Fast-mode).\n\
+  \nProtocol (register pointer, auto-increment, 7-bit pointer, wraps 7F -> 00):\n  write: S {dev_addr,0} A  PTR A  D0 A  D1\
+  \ A ... P   (D0 -> reg[PTR], D1 -> reg[PTR+1], ...)\n         a write with only PTR just sets the pointer.\n  read : S {dev_addr,1}\
+  \ A  D0 A  D1 A ... Dn N P    (D0 = reg[PTR], PTR+1, ...)\n         usually after setting PTR: S {addr,0} A PTR A Sr {addr,1}\
+  \ A D0 ...\n  A wrong device address is not acknowledged and the slave ignores the bus\n  until the next START. Bit 7 of\
+  \ PTR is ignored. The pointer is kept\n  between transactions.\n\nRegister bus (clk domain): reg_we pulses one clk with\
+  \ reg_addr / reg_wdata;\nreg_re pulses one clk with reg_addr and reg_rdata is captured on the next\nclk edge. One read is\
+  \ issued per transmitted byte (no prefetch past the\nlast byte acknowledged by the master).\naddressed = 1 from the address\
+  \ ACK until STOP / START; in a read it drops\nalready when the master NACKs a byte (end of the read).\nTest: tb_dig_i2c\
+  \ (with dig_i2c_master), tb_dig_i2c_apb_interop, tb_dig_i2c_fm_spike. Parameter FILT (default 4), HOLD (default 8).\nSingle\
+  \ clock clk (rising edge), asynchronous active-low reset rst_n.\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  dev_addr:
+    kind: signal_in
+    side: W
+  scl_i:
+    kind: signal_in
+    side: W
+  scl_o_en:
+    kind: signal_out
+    side: E
+  sda_i:
+    kind: signal_in
+    side: W
+  sda_o_en:
+    kind: signal_out
+    side: E
+  reg_addr:
+    kind: signal_out
+    side: E
+  reg_wdata:
+    kind: signal_out
+    side: E
+  reg_we:
+    kind: signal_out
+    side: E
+  reg_re:
+    kind: signal_out
+    side: E
+  reg_rdata:
+    kind: signal_in
+    side: W
+  addressed:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

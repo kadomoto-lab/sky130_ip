@@ -1,0 +1,76 @@
+{
+  "id": "cs-6672d5",
+  "project": "sky130_ip",
+  "title": "Harden dig_apb_wdt",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_apb_wdt",
+  "created": "2026-11-23T16:24:03+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-6672d5",
+  "baseline": "sky130_ip~cs-6672d5~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-6672d5",
+    "base": "79c86d2c79b1e82a175f9917ccd1782c326b99df",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "f5355d4a55f6644fc8332ae17ac111c604a4999f",
+    "ref": "refs/undine/changesets/sky130_ip/cs-6672d5",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_wdt",
+      "project": "sky130_ip~cs-6672d5",
+      "reused": false,
+      "job": "20261123-163104-001e"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_wdt",
+      "project": "sky130_ip~cs-6672d5",
+      "reused": false,
+      "job": "20261123-163104-002f"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T20:20:29+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_apb_wdt.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_apb_wdt.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nor3_1.oas"
+    ],
+    "tip": "f5355d4a55f6644fc8332ae17ac111c604a4999f"
+  },
+  "evidence": {
+    "path": "changesets/cs-6672d5/evidence",
+    "captured": "2026-11-23T20:20:27+0900",
+    "jobs": 7,
+    "bytes": 818638698
+  }
+}

@@ -1,0 +1,45 @@
+version: 1
+notes: 'vrf-timing: ana_vref_div buffer closed-loop response'
+ports: {}
+supplies: {}
+items:
+- id: pka
+  kind: spec
+  text: 'case a: closed-loop peaking (dB)'
+  spec:
+    measure: pkA-g10A
+    max: 1.5
+    testbench: tb_ana_vref_div_vrf_ac
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: bwa
+  kind: spec
+  text: 'case a: closed-loop -3 dB bandwidth'
+  spec:
+    measure: f3A
+    min: 100000.0
+    testbench: tb_ana_vref_div_vrf_ac
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: pkb
+  kind: spec
+  text: 'case b: closed-loop peaking (dB)'
+  spec:
+    measure: pkB-g10B
+    max: 1.5
+    testbench: tb_ana_vref_div_vrf_ac
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: bwb
+  kind: spec
+  text: 'case b: closed-loop -3 dB bandwidth'
+  spec:
+    measure: f3B
+    min: 100000.0
+    testbench: tb_ana_vref_div_vrf_ac
+    missing: fail
+  source:
+    by: agent:vrf-timing

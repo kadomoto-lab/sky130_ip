@@ -1,0 +1,427 @@
+version: 1
+notes: 'vrf-power verification specs for ana_por. Limits are the verifier''s.
+
+  '
+ports: {}
+items:
+- id: cyc_pw
+  kind: spec
+  text: 'power cycle (VDD 1.8 -> 0 in 100 ns, off 1u..1m, back in 50 ns): reset pulse after return (s)'
+  spec:
+    measure: trel2-1.2e-3
+    testbench: tb_ana_por_vrf_bo
+    min: 5.0e-06
+    analysis:
+      type: tran
+      step: 20n
+      stop: 1.5m
+    meas:
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran rend FIND v(rst_n) AT=1.49m
+    conditions:
+      tb_ana_por_vrf_bo/Vdd.value:
+      - PWL(0 0 10u 1.8 1198.9u 1.8 1199u 0 1200u 0 1200.05u 1.8)
+      - PWL(0 0 10u 1.8 1189.9u 1.8 1190u 0 1200u 0 1200.05u 1.8)
+      - PWL(0 0 10u 1.8 1099.9u 1.8 1100u 0 1200u 0 1200.05u 1.8)
+      - PWL(0 0 10u 1.8 899.9u 1.8 900u 0 1200u 0 1200.05u 1.8)
+      - PWL(0 0 10u 1.8 199.9u 1.8 200u 0 1200u 0 1200.05u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: p10_vrel
+  kind: spec
+  text: '10 ms ramp: VDD at release (V)'
+  spec:
+    measure: vrel
+    testbench: tb_ana_por_vrf_10ms
+    min: 1.3
+    max: 1.7
+    analysis:
+      type: tran
+      step: 1u
+      stop: 12m
+    meas:
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran vrel FIND v(vdd) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran rmx MAX v(rst_n) FROM=100u TO=6m
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran rend FIND v(rst_n) AT=11.9m
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: p10_rmx
+  kind: spec
+  text: '10 ms ramp: RST_N max before release (VDD < 1.08 V) (V)'
+  spec:
+    measure: rmx
+    testbench: tb_ana_por_vrf_10ms
+    max: 0.3
+    analysis:
+      type: tran
+      step: 1u
+      stop: 12m
+    meas:
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran vrel FIND v(vdd) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran rmx MAX v(rst_n) FROM=100u TO=6m
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran rend FIND v(rst_n) AT=11.9m
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: p10_n2
+  kind: spec
+  text: '10 ms ramp: a second release edge (must be absent)'
+  spec:
+    measure: trel2
+    testbench: tb_ana_por_vrf_10ms
+    max: 0
+    analysis:
+      type: tran
+      step: 1u
+      stop: 12m
+    meas:
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran vrel FIND v(vdd) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran rmx MAX v(rst_n) FROM=100u TO=6m
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran rend FIND v(rst_n) AT=11.9m
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: p10_end
+  kind: spec
+  text: '10 ms ramp: RST_N at the end (V)'
+  spec:
+    measure: rend
+    testbench: tb_ana_por_vrf_10ms
+    min: 1.7
+    analysis:
+      type: tran
+      step: 1u
+      stop: 12m
+    meas:
+    - .meas tran trel WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran vrel FIND v(vdd) WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran rmx MAX v(rst_n) FROM=100u TO=6m
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran rend FIND v(rst_n) AT=11.9m
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: g_r1
+  kind: spec
+  text: 'glitchy ramp: first release time (s; after the 50 us spike + delay: the spike must not release)'
+  spec:
+    measure: r1
+    testbench: tb_ana_por_vrf_glitch
+    min: 6.0e-05
+    analysis:
+      type: tran
+      step: 10n
+      stop: 700u
+    meas:
+    - .meas tran r1 WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran r2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran r3 WHEN v(rst_n)=0.9 RISE=3
+    - .meas tran f1 WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran f2 WHEN v(rst_n)=0.9 FALL=2
+    - .meas tran rmx50 MAX v(rst_n) FROM=40u TO=60u
+    - .meas tran min300 MIN v(rst_n) FROM=299u TO=330u
+    - .meas tran min400 MIN v(rst_n) FROM=399u TO=430u
+    - .meas tran rend FIND v(rst_n) AT=690u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: g_rmx50
+  kind: spec
+  text: 'glitchy ramp: RST_N max around the early spike (V)'
+  spec:
+    measure: rmx50
+    testbench: tb_ana_por_vrf_glitch
+    max: 0.5
+    analysis:
+      type: tran
+      step: 10n
+      stop: 700u
+    meas:
+    - .meas tran r1 WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran r2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran r3 WHEN v(rst_n)=0.9 RISE=3
+    - .meas tran f1 WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran f2 WHEN v(rst_n)=0.9 FALL=2
+    - .meas tran rmx50 MAX v(rst_n) FROM=40u TO=60u
+    - .meas tran min300 MIN v(rst_n) FROM=299u TO=330u
+    - .meas tran min400 MIN v(rst_n) FROM=399u TO=430u
+    - .meas tran rend FIND v(rst_n) AT=690u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: g_min300
+  kind: spec
+  text: '200 ns dip to 1.2 V: RST_N min (V; info)'
+  spec:
+    measure: min300
+    testbench: tb_ana_por_vrf_glitch
+    max: 2
+    analysis:
+      type: tran
+      step: 10n
+      stop: 700u
+    meas:
+    - .meas tran r1 WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran r2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran r3 WHEN v(rst_n)=0.9 RISE=3
+    - .meas tran f1 WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran f2 WHEN v(rst_n)=0.9 FALL=2
+    - .meas tran rmx50 MAX v(rst_n) FROM=40u TO=60u
+    - .meas tran min300 MIN v(rst_n) FROM=299u TO=330u
+    - .meas tran min400 MIN v(rst_n) FROM=399u TO=430u
+    - .meas tran rend FIND v(rst_n) AT=690u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: g_min400
+  kind: spec
+  text: '2 us dip to 0.9 V: RST_N min (V; should reset)'
+  spec:
+    measure: min400
+    testbench: tb_ana_por_vrf_glitch
+    max: 0.5
+    analysis:
+      type: tran
+      step: 10n
+      stop: 700u
+    meas:
+    - .meas tran r1 WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran r2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran r3 WHEN v(rst_n)=0.9 RISE=3
+    - .meas tran f1 WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran f2 WHEN v(rst_n)=0.9 FALL=2
+    - .meas tran rmx50 MAX v(rst_n) FROM=40u TO=60u
+    - .meas tran min300 MIN v(rst_n) FROM=299u TO=330u
+    - .meas tran min400 MIN v(rst_n) FROM=399u TO=430u
+    - .meas tran rend FIND v(rst_n) AT=690u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: g_end
+  kind: spec
+  text: 'glitchy ramp: RST_N at the end (V)'
+  spec:
+    measure: rend
+    testbench: tb_ana_por_vrf_glitch
+    min: 1.7
+    analysis:
+      type: tran
+      step: 10n
+      stop: 700u
+    meas:
+    - .meas tran r1 WHEN v(rst_n)=0.9 RISE=1
+    - .meas tran r2 WHEN v(rst_n)=0.9 RISE=2
+    - .meas tran r3 WHEN v(rst_n)=0.9 RISE=3
+    - .meas tran f1 WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran f2 WHEN v(rst_n)=0.9 FALL=2
+    - .meas tran rmx50 MAX v(rst_n) FROM=40u TO=60u
+    - .meas tran min300 MIN v(rst_n) FROM=299u TO=330u
+    - .meas tran min400 MIN v(rst_n) FROM=399u TO=430u
+    - .meas tran rend FIND v(rst_n) AT=690u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: bo_rmin
+  kind: spec
+  text: 'brown-out: RST_N minimum during the dip (V)'
+  spec:
+    measure: rmin
+    testbench: tb_ana_por_vrf_bo
+    max: 2
+    analysis:
+      type: tran
+      step: 20n
+      stop: 1.5m
+    meas:
+    - .meas tran rmin MIN v(rst_n) FROM=100u TO=1.2m
+    - .meas tran rend FIND v(rst_n) AT=1.49m
+    - .meas tran tfall WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran vfall FIND v(vdd) WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    conditions:
+      tb_ana_por_vrf_bo/Vdd.value:
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.4 160u 1.4 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.35 160u 1.35 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.3 160u 1.3 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.25 160u 1.25 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.2 160u 1.2 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.1 160u 1.1 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.9 160u 0.9 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.5 160u 0.5 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.0 160u 0.0 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 1.1m 1.0 1.2m 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.05u 0 101u 0 101.05u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.05u 0 110u 0 110.05u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: bo_end
+  kind: spec
+  text: 'brown-out: RST_N released again at the end (V)'
+  spec:
+    measure: rend
+    testbench: tb_ana_por_vrf_bo
+    min: 1.7
+    analysis:
+      type: tran
+      step: 20n
+      stop: 1.5m
+    meas:
+    - .meas tran rmin MIN v(rst_n) FROM=100u TO=1.2m
+    - .meas tran rend FIND v(rst_n) AT=1.49m
+    - .meas tran tfall WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran vfall FIND v(vdd) WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    conditions:
+      tb_ana_por_vrf_bo/Vdd.value:
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.4 160u 1.4 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.35 160u 1.35 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.3 160u 1.3 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.25 160u 1.25 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.2 160u 1.2 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.1 160u 1.1 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.9 160u 0.9 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.5 160u 0.5 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.0 160u 0.0 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 1.1m 1.0 1.2m 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.05u 0 101u 0 101.05u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.05u 0 110u 0 110.05u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: bo_vfall
+  kind: spec
+  text: 'brown-out: VDD when RST_N falls (V)'
+  spec:
+    measure: vfall
+    testbench: tb_ana_por_vrf_bo
+    max: 2
+    analysis:
+      type: tran
+      step: 20n
+      stop: 1.5m
+    meas:
+    - .meas tran rmin MIN v(rst_n) FROM=100u TO=1.2m
+    - .meas tran rend FIND v(rst_n) AT=1.49m
+    - .meas tran tfall WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran vfall FIND v(vdd) WHEN v(rst_n)=0.9 FALL=1
+    - .meas tran trel2 WHEN v(rst_n)=0.9 RISE=2
+    conditions:
+      tb_ana_por_vrf_bo/Vdd.value:
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.4 160u 1.4 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.35 160u 1.35 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.3 160u 1.3 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.25 160u 1.25 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.2 160u 1.2 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 1.1 160u 1.1 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.9 160u 0.9 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.5 160u 0.5 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 110u 0.0 160u 0.0 170u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 1.1m 1.0 1.2m 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.05u 0 101u 0 101.05u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.05u 0 110u 0 110.05u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power

@@ -1,0 +1,52 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -40 -90 40 -90 {}
+L 4 40 -90 40 90 {}
+L 4 40 90 -40 90 {}
+L 4 -40 90 -40 -90 {}
+L 4 -10 -90 -10 -110 {undine_pin=VDD}
+L 4 10 -90 10 -110 {undine_pin=VREFP}
+L 4 -40 -70 -60 -70 {undine_pin=D0}
+L 4 -40 -50 -60 -50 {undine_pin=D1}
+L 4 -40 -30 -60 -30 {undine_pin=D2}
+L 4 -40 -10 -60 -10 {undine_pin=D3}
+L 4 -40 10 -60 10 {undine_pin=D4}
+L 4 -40 30 -60 30 {undine_pin=D5}
+L 4 -40 50 -60 50 {undine_pin=D6}
+L 4 -40 70 -60 70 {undine_pin=D7}
+L 4 40 0 60 0 {undine_pin=OUT}
+L 4 -10 90 -10 110 {undine_pin=VREFN}
+L 4 10 90 10 110 {undine_pin=VSS}
+B 5 -12.5 -112.5 -7.5 -107.5 {name=VDD dir=inout}
+B 5 7.5 -112.5 12.5 -107.5 {name=VREFP dir=inout}
+B 5 -62.5 -72.5 -57.5 -67.5 {name=D0 dir=in}
+B 5 -62.5 -52.5 -57.5 -47.5 {name=D1 dir=in}
+B 5 -62.5 -32.5 -57.5 -27.5 {name=D2 dir=in}
+B 5 -62.5 -12.5 -57.5 -7.5 {name=D3 dir=in}
+B 5 -62.5 7.5 -57.5 12.5 {name=D4 dir=in}
+B 5 -62.5 27.5 -57.5 32.5 {name=D5 dir=in}
+B 5 -62.5 47.5 -57.5 52.5 {name=D6 dir=in}
+B 5 -62.5 67.5 -57.5 72.5 {name=D7 dir=in}
+B 5 57.5 -2.5 62.5 2.5 {name=OUT dir=out}
+B 5 -12.5 107.5 -7.5 112.5 {name=VREFN dir=inout}
+B 5 7.5 107.5 12.5 112.5 {name=VSS dir=inout}
+T {@symname} -40 -136 0 0 0.3 0.3 {}
+T {@name} -40 116 0 0 0.2 0.2 {}
+T {VDD} -4 -85 1 0 0.2 0.2 {undine_pin=VDD}
+T {VREFP} 16 -85 1 0 0.2 0.2 {undine_pin=VREFP}
+T {D0} -35 -76 0 0 0.2 0.2 {undine_pin=D0}
+T {D1} -35 -56 0 0 0.2 0.2 {undine_pin=D1}
+T {D2} -35 -36 0 0 0.2 0.2 {undine_pin=D2}
+T {D3} -35 -16 0 0 0.2 0.2 {undine_pin=D3}
+T {D4} -35 4 0 0 0.2 0.2 {undine_pin=D4}
+T {D5} -35 24 0 0 0.2 0.2 {undine_pin=D5}
+T {D6} -35 44 0 0 0.2 0.2 {undine_pin=D6}
+T {D7} -35 64 0 0 0.2 0.2 {undine_pin=D7}
+T {OUT} 35 -6 0 1 0.2 0.2 {undine_pin=OUT}
+T {VREFN} -16 85 3 0 0.2 0.2 {undine_pin=VREFN}
+T {VSS} 4 85 3 0 0.2 0.2 {undine_pin=VSS}

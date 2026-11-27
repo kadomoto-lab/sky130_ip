@@ -1,0 +1,77 @@
+{
+  "id": "cs-e65cba",
+  "project": "sky130_ip",
+  "title": "Harden dig_apb_gpio",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_apb_gpio",
+  "created": "2026-11-23T16:24:12+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-e65cba",
+  "baseline": "sky130_ip~cs-e65cba~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-e65cba",
+    "base": "2a9bde32928a3e0b7f8d35afc6c8e68fd2197e78",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "3e1881466c5114519dbf0530a5694d38b6ba4e7b",
+    "ref": "refs/undine/changesets/sky130_ip/cs-e65cba",
+    "commits": 5
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_gpio",
+      "project": "sky130_ip~cs-e65cba",
+      "reused": false,
+      "job": "20261123-164138-0004"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_gpio",
+      "project": "sky130_ip~cs-e65cba",
+      "reused": false,
+      "job": "20261123-164138-0012"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T20:20:31+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_apb_gpio.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_apb_gpio.intent.yaml",
+      "libs/sky130_dig_ip/dig_apb_gpio.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__and4_1.oas"
+    ],
+    "tip": "3e1881466c5114519dbf0530a5694d38b6ba4e7b"
+  },
+  "evidence": {
+    "path": "changesets/cs-e65cba/evidence",
+    "captured": "2026-11-23T20:20:29+0900",
+    "jobs": 10,
+    "bytes": 2185044696
+  }
+}

@@ -1,0 +1,207 @@
+version: 1
+notes: 'Current-steering charge pump, 20 uA (2 x IBIAS) up and down: cascoded pMOS source and nMOS sink (L = 2 um);
+  each current is switched either to OUT (UP = 1 sources into OUT, DN = 1 sinks from it) or to a replica node held
+  at VOUT by a unity-gain buffer (an ana_ota_5t instance, 10 uA, with ~0.8 pF), so the sources never stop and their
+  cascode nodes do not dump charge into OUT. Both 0: OUT floats.
+
+  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source). Supply 1.8 V, ~70 uA. Output compliance ~0.4
+  .. 1.4 V (current within ~2 %, UP / DN matched within ~3.5 %); the current stays >= 90 % of its 0.9 V value from
+  0.3 V (DN) to 1.5 V (UP) at all corners. Both off: leakage ~pA. Drive UP / DN from ana_pfd.
+
+  Locked-state net charge (simultaneous UP + DN pulse) is ~1..2 fC per pulse only for VOUT 0.5 .. 1.3 V (specs s6
+  / s7). Outside, one current source leaves saturation and the net charge grows: ~+6 fC per 0.5 ns pulse at 0.2
+  V, ~-4.4 fC (tt) / -5.4 fC (ss) at 1.6 V. Keep VCTRL in 0.5 .. 1.3 V when locked (the reference PLL locks at 0.83
+  .. 1.16 V).
+
+  Random UP / DN mismatch at 0.9 V (Monte Carlo, 40 runs per corner at 27 C, tb_ana_cp, i.e. two separate instances,
+  so a bit pessimistic): |dI / I| mean 1.7 / 2.3 / 1.7 %, sigma 1.4 / 1.4 / 1.5 %, worst 5.2 / 5.8 / 6.6 % at tt
+  / ss / ff (rms ~2.5 %); spec s9 <= 8 % (~3 sigma). Its effect on a locked PLL is small: the static phase error
+  is about (dI / I) x the ~0.5 ns reset pulse, i.e. tens of ps.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  UP:
+    kind: signal_in
+    side: W
+  DN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: UP current at VOUT = 0.9 V between 17 and 23 uA
+  spec:
+    measure: abs(iup)
+    min: 1.7e-05
+    max: 2.3e-05
+    testbench: tb_ana_cp
+    analysis:
+      type: dc
+      source: Vout
+      start: 0.2
+      stop: 1.6
+      step: 0.01
+    meas: .meas dc iup FIND i(Vo1) AT=0.9
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: DN current at VOUT = 0.9 V between 17 and 23 uA
+  spec:
+    measure: abs(idn)
+    min: 1.7e-05
+    max: 2.3e-05
+    testbench: tb_ana_cp
+    analysis:
+      type: dc
+      source: Vout
+      start: 0.2
+      stop: 1.6
+      step: 0.01
+    meas: .meas dc idn FIND i(Vo2) AT=0.9
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: UP / DN current mismatch within +-5 % for VOUT 0.4 .. 1.4 V (+-7 % at 125 C)
+  spec:
+    measure: max(abs(mm04), abs(mm06), abs(mm09), abs(mm12), abs(mm14))
+    max: 0.05
+    testbench: tb_ana_cp
+    analysis:
+      type: dc
+      source: Vout
+      start: 0.2
+      stop: 1.6
+      step: 0.01
+    meas:
+    - .meas dc mm04 FIND par('(abs(i(Vo1))-abs(i(Vo2)))/(abs(i(Vo1))+abs(i(Vo2)))*2') AT=0.4
+    - .meas dc mm06 FIND par('(abs(i(Vo1))-abs(i(Vo2)))/(abs(i(Vo1))+abs(i(Vo2)))*2') AT=0.6
+    - .meas dc mm09 FIND par('(abs(i(Vo1))-abs(i(Vo2)))/(abs(i(Vo1))+abs(i(Vo2)))*2') AT=0.9
+    - .meas dc mm12 FIND par('(abs(i(Vo1))-abs(i(Vo2)))/(abs(i(Vo1))+abs(i(Vo2)))*2') AT=1.2
+    - .meas dc mm14 FIND par('(abs(i(Vo1))-abs(i(Vo2)))/(abs(i(Vo1))+abs(i(Vo2)))*2') AT=1.4
+    temps:
+      -40: {}
+      27: {}
+      125:
+        max: 0.07
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: UP current at VOUT = 1.4 V at least 90 % of its value at 0.9 V (compliance)
+  spec:
+    measure: abs(iup14/iup)
+    min: 0.9
+    testbench: tb_ana_cp
+    analysis:
+      type: dc
+      source: Vout
+      start: 0.2
+      stop: 1.6
+      step: 0.01
+    meas:
+    - .meas dc iup FIND i(Vo1) AT=0.9
+    - .meas dc iup14 FIND i(Vo1) AT=1.4
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: DN current at VOUT = 0.4 V at least 90 % of its value at 0.9 V (compliance)
+  spec:
+    measure: abs(idn04/idn)
+    min: 0.9
+    testbench: tb_ana_cp
+    analysis:
+      type: dc
+      source: Vout
+      start: 0.2
+      stop: 1.6
+      step: 0.01
+    meas:
+    - .meas dc idn FIND i(Vo2) AT=0.9
+    - .meas dc idn04 FIND i(Vo2) AT=0.4
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: 'Net charge of a simultaneous 2 ns UP + DN pulse (locked state) below 5 fC (one pulse alone: 40 fC)'
+  spec:
+    measure: abs(qnet)
+    max: 5.0e-15
+    testbench: tb_ana_cp_tran
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran qnet INTEG i(Vo) FROM=9n TO=30n
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: Net charge of a simultaneous 2 ns UP + DN pulse below 5 fC at the ends of the locked range (VOUT = 0.5 V
+    and 1.3 V)
+  spec:
+    measure: abs(qnet)
+    max: 5.0e-15
+    testbench: tb_ana_cp_tran
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran qnet INTEG i(Vo) FROM=9n TO=30n
+    conditions:
+      tb_ana_cp_tran/Vo.value:
+      - '0.5'
+      - '1.3'
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: Output leakage with UP = DN = 0 (VOUT 0.9 V, 60 .. 105 ns, after the UP + DN pulse at 10 ns has settled)
+    below 1 nA (-40 .. 125 C)
+  spec:
+    measure: abs(ileak)
+    max: 1.0e-09
+    testbench: tb_ana_cp_tran
+    temps:
+    - -40
+    - 27
+    - 125
+    analysis:
+      type: tran
+      step: 10p
+      stop: 110n
+    meas: .meas tran ileak AVG i(Vo) FROM=60n TO=105n
+  source:
+    by: agent:ana-sig
+- id: s9
+  kind: spec
+  text: UP / DN current mismatch at VOUT = 0.9 V within +-8 % including random device mismatch (meant for check_specs
+    Monte Carlo runs; nominal is systematic only)
+  spec:
+    measure: abs(mm09)
+    max: 0.08
+    testbench: tb_ana_cp
+    analysis:
+      type: dc
+      source: Vout
+      start: 0.2
+      stop: 1.6
+      step: 0.01
+    meas: .meas dc mm09 FIND par('(abs(i(Vo1))-abs(i(Vo2)))/(abs(i(Vo1))+abs(i(Vo2)))*2') AT=0.9
+  source:
+    by: agent:ana-sig

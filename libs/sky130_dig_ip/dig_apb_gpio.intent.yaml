@@ -1,0 +1,52 @@
+version: 1
+notes: "dig_apb_gpio: 32-bit GPIO with APB3 slave.\nRegister map (offsets, 32-bit registers, zero wait states, pslverr = 0):\n\
+  \  0x00 OUT      R/W  output data\n  0x04 OE       R/W  output enable (1 = drive pad)\n  0x08 IN       RO   synchronized\
+  \ pad input\n  0x0C RISE_IE  R/W  rising-edge interrupt enable\n  0x10 FALL_IE  R/W  falling-edge interrupt enable\n  0x14\
+  \ IRQ      R/W1C pending edge interrupts (write 1 to clear)\n  0x18 OUT_SET  WO   OUT |=  wdata (reads 0)\n  0x1C OUT_CLR\
+  \  WO   OUT &= ~wdata (reads 0)\n  0x20 OUT_TGL  WO   OUT ^=  wdata (reads 0)\nirq = |(IRQ). Unmapped offsets read 0.\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  psel:
+    kind: signal_in
+    side: W
+  penable:
+    kind: signal_in
+    side: W
+  pwrite:
+    kind: signal_in
+    side: W
+  paddr:
+    kind: signal_in
+    side: W
+  pwdata:
+    kind: signal_in
+    side: W
+  prdata:
+    kind: signal_out
+    side: W
+  pready:
+    kind: signal_out
+    side: W
+  pslverr:
+    kind: signal_out
+    side: W
+  irq:
+    kind: signal_out
+    side: E
+  gpio_in:
+    kind: signal_in
+    side: E
+  gpio_out:
+    kind: signal_out
+    side: E
+  gpio_oe:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

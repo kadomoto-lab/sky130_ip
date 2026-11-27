@@ -1,0 +1,347 @@
+version: 1
+notes: 'vrf-amps verification specs for ana_vbuf (loose limits: read the values).'
+ports: {}
+items:
+- id: lg_a0
+  kind: spec
+  text: loop gain T = OUT/ERR at DC (dB)
+  spec:
+    measure: dc_gain_db
+    min: 0
+    testbench: tb_ana_vbuf_vrf_lg
+    output: OUT
+    input: ERR
+    analysis: &id001
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:vrf-amps
+- id: lg_fu
+  kind: spec
+  text: loop-gain unity frequency (Hz)
+  spec:
+    measure: unity_gain_freq_hz
+    min: 0
+    testbench: tb_ana_vbuf_vrf_lg
+    output: OUT
+    input: ERR
+    analysis: *id001
+  source:
+    by: agent:vrf-amps
+- id: lg_pm
+  kind: spec
+  text: loop-gain phase margin (deg)
+  spec:
+    measure: phase_margin_deg
+    min: 0
+    testbench: tb_ana_vbuf_vrf_lg
+    output: OUT
+    input: ERR
+    analysis: *id001
+  source:
+    by: agent:vrf-amps
+- id: cl_pk
+  kind: spec
+  text: closed-loop follower peaking (dB)
+  spec:
+    measure: pk
+    max: 100
+    testbench: tb_ana_vbuf_vrf_lg
+    analysis: *id001
+    meas: .meas ac pk MAX vdb(OUT)
+  source:
+    by: agent:vrf-amps
+- id: 'off'
+  kind: spec
+  text: follower offset v(INN) - v(INP) at VCM (V)
+  spec:
+    measure: voff
+    min: -1
+    max: 1
+    testbench: tb_ana_vbuf_vrf_off
+    analysis:
+      type: dc
+      source: Vcm
+      start: 0.89
+      stop: 0.91
+      step: 0.01
+    meas: .meas dc voff FIND par('v(OUT)-v(INP)') AT=0.9
+  source:
+    by: agent:vrf-amps
+- id: idd
+  kind: spec
+  text: supply current incl. IBIAS (A)
+  spec:
+    measure: -idd
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis:
+      type: tran
+      step: 1n
+      stop: 200n
+    meas: .meas tran idd AVG i(Vdd) FROM=100n TO=200n
+  source:
+    by: agent:vrf-amps
+- id: gm_xm1
+  kind: spec
+  text: xm1 gm (S)
+  spec:
+    measure: x1.xm1.gm
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: &id002
+      type: op
+  source:
+    by: agent:vrf-amps
+- id: sat_xm1
+  kind: spec
+  text: xm1 vds - vdsat (V)
+  spec:
+    measure: x1.xm1.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: gm_xm2
+  kind: spec
+  text: xm2 gm (S)
+  spec:
+    measure: x1.xm2.gm
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: sat_xm2
+  kind: spec
+  text: xm2 vds - vdsat (V)
+  spec:
+    measure: x1.xm2.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: gm_xm5
+  kind: spec
+  text: xm5 gm (S)
+  spec:
+    measure: x1.xm5.gm
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: sat_xm5
+  kind: spec
+  text: xm5 vds - vdsat (V)
+  spec:
+    measure: x1.xm5.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: gm_xm3
+  kind: spec
+  text: xm3 gm (S)
+  spec:
+    measure: x1.xm3.gm
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: sat_xm3
+  kind: spec
+  text: xm3 vds - vdsat (V)
+  spec:
+    measure: x1.xm3.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: gm_xm4
+  kind: spec
+  text: xm4 gm (S)
+  spec:
+    measure: x1.xm4.gm
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: sat_xm4
+  kind: spec
+  text: xm4 vds - vdsat (V)
+  spec:
+    measure: x1.xm4.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: gm_xm6
+  kind: spec
+  text: xm6 gm (S)
+  spec:
+    measure: x1.xm6.gm
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: sat_xm6
+  kind: spec
+  text: xm6 vds - vdsat (V)
+  spec:
+    measure: x1.xm6.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: gm_xm7
+  kind: spec
+  text: xm7 gm (S)
+  spec:
+    measure: x1.xm7.gm
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: sat_xm7
+  kind: spec
+  text: xm7 vds - vdsat (V)
+  spec:
+    measure: x1.xm7.vds_minus_vdsat
+    min: 0
+    testbench: tb_ana_vbuf_vrf_off
+    analysis: *id002
+  source:
+    by: agent:vrf-amps
+- id: aps
+  kind: spec
+  text: closed-loop supply gain at 10 Hz (dB) = -PSRR
+  spec:
+    measure: aps
+    max: 100
+    testbench: tb_ana_vbuf_vrf_ps
+    analysis: &id003
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+    meas: .meas ac aps FIND vdb(OUT) AT=10
+  source:
+    by: agent:vrf-amps
+- id: aps1m
+  kind: spec
+  text: closed-loop supply gain at 1 MHz (dB)
+  spec:
+    measure: aps1m
+    max: 100
+    testbench: tb_ana_vbuf_vrf_ps
+    analysis: *id003
+    meas: .meas ac aps1m FIND vdb(OUT) AT=1e6
+  source:
+    by: agent:vrf-amps
+- id: ov_up
+  kind: spec
+  text: small-step overshoot, rising (fraction of the step)
+  spec:
+    measure: (vmx - vfu)/0.05
+    max: 10
+    testbench: tb_ana_vbuf_vrf_tr
+    analysis:
+      type: tran
+      step: 0.5n
+      stop: 7u
+    meas:
+    - .meas tran vmx MAX v(OUT) FROM=0.5u TO=1.5u
+    - .meas tran vfu FIND v(OUT) AT=1.49u
+  source:
+    by: agent:vrf-amps
+- id: ov_dn
+  kind: spec
+  text: small-step overshoot, falling (fraction)
+  spec:
+    measure: (vfd - vmn)/0.05
+    max: 10
+    testbench: tb_ana_vbuf_vrf_tr
+    analysis:
+      type: tran
+      step: 0.5n
+      stop: 7u
+    meas:
+    - .meas tran vmn MIN v(OUT) FROM=1.5u TO=2.5u
+    - .meas tran vfd FIND v(OUT) AT=2.49u
+  source:
+    by: agent:vrf-amps
+- id: sr_up
+  kind: spec
+  text: slew rate rising 20..80 % (V/s)
+  spec:
+    measure: 0.6/tsr
+    min: 0
+    testbench: tb_ana_vbuf_vrf_tr
+    analysis:
+      type: tran
+      step: 0.5n
+      stop: 7u
+    meas: .meas tran tsr TRIG v(OUT) VAL=0.7 RISE=1 TD=2.9u TARG v(OUT) VAL=1.3 RISE=1 TD=2.9u
+  source:
+    by: agent:vrf-amps
+- id: sr_dn
+  kind: spec
+  text: slew rate falling 80..20 % (V/s)
+  spec:
+    measure: 0.6/tsf
+    min: 0
+    testbench: tb_ana_vbuf_vrf_tr
+    analysis:
+      type: tran
+      step: 0.5n
+      stop: 7u
+    meas: .meas tran tsf TRIG v(OUT) VAL=1.3 FALL=1 TD=4.9u TARG v(OUT) VAL=0.7 FALL=1 TD=4.9u
+  source:
+    by: agent:vrf-amps
+- id: lov_up
+  kind: spec
+  text: large-step overshoot rising (V)
+  spec:
+    measure: lvmx - lvfu
+    max: 10
+    testbench: tb_ana_vbuf_vrf_tr
+    analysis:
+      type: tran
+      step: 0.5n
+      stop: 7u
+    meas:
+    - .meas tran lvmx MAX v(OUT) FROM=3u TO=5u
+    - .meas tran lvfu FIND v(OUT) AT=4.99u
+  source:
+    by: agent:vrf-amps
+- id: lov_dn
+  kind: spec
+  text: large-step undershoot falling (V)
+  spec:
+    measure: lvfd - lvmn
+    max: 10
+    testbench: tb_ana_vbuf_vrf_tr
+    analysis:
+      type: tran
+      step: 0.5n
+      stop: 7u
+    meas:
+    - .meas tran lvmn MIN v(OUT) FROM=5u TO=7u
+    - .meas tran lvfd FIND v(OUT) AT=6.99u
+  source:
+    by: agent:vrf-amps

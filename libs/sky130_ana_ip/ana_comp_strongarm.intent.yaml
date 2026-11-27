@@ -1,0 +1,200 @@
+version: 1
+notes: 'Clocked StrongARM latch comparator (nMOS input pair, tail clocked by CLK) with an SR (NOR) latch on its
+  outputs. CLK = 0: reset (internal nodes precharged to VDD, the SR latch holds the last decision); CLK rising:
+  evaluate. OUTP = 1 when INP > INN at the rising edge, OUTN its complement; outputs valid from the decision time
+  after CLK rises until the next decision. No static bias current.
+
+  Input common mode 0.85 .. 1.2 V at a 100 MHz clock (4.95 ns evaluation), specified at both ends (decision time
+  at 1 mV <= 1.2 ns: s7 / s8; offset with mismatch: s9). (An earlier note said 0.6 .. 1.4 V: wrong.) Below the range
+  the evaluation current of the 8/0.3 um input pair is too small: at 0.7 V a decision takes up to ~5 ns at ss -40
+  C, and at 0.6 V the latch may not resolve within the 5 ns evaluation (OUTP / OUTN can then both sit near mid-rail).
+  Above it the decision is fast (<= 0.7 ns up to 1.7 V) but the offset sigma grows (input pair at large overdrive:
+  ~8 mV at 1.4 V). LVT inputs were tried: they reach CM 0.7 V but the offset sigma is worse (5.1 mV at 0.9 V, 10
+  mV at 1.4 V, 15 mV at 1.7 V), so the standard-Vt pair stays. Use at CM ~0.9 V (SAR: INN = VREF / 2). Supply 1.8
+  V.
+
+  Offset (Monte Carlo mismatch, tt 27 C, 40 runs): sigma ~4.2..4.6 mV at CM 0.9 V (+-15 mV = ~3.3 sigma), ~4.3 mV
+  at 0.85 V, ~5.3 mV at 1.2 V (limit +-20 mV at the CM limits, >= 3.7 sigma). Run s6 / s9 with check_specs mismatch
+  to check it.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  CLK:
+    kind: clock
+    side: W
+  INP:
+    kind: signal_in
+    side: W
+  INN:
+    kind: signal_in
+    side: W
+  OUTP:
+    kind: signal_out
+    side: E
+  OUTN:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Decision time (CLK rise to OUTP rise, 50 %) at |INP - INN| = 1 mV at most 1.2 ns
+  spec:
+    measure: tdr
+    max: 1.2e-09
+    testbench: tb_ana_comp_strongarm
+    analysis:
+      type: tran
+      step: 10p
+      stop: 60n
+    meas: .meas tran tdr TRIG v(CLK) VAL=0.9 TD=20n RISE=1 TARG v(OUTP) VAL=0.9 TD=20n RISE=1
+    missing: fail
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: Decision time (CLK rise to OUTP fall) at 1 mV at most 1.2 ns
+  spec:
+    measure: tdf
+    max: 1.2e-09
+    testbench: tb_ana_comp_strongarm
+    analysis:
+      type: tran
+      step: 10p
+      stop: 60n
+    meas: .meas tran tdf TRIG v(CLK) VAL=0.9 TD=30n RISE=1 TARG v(OUTP) VAL=0.9 TD=30n FALL=1
+    missing: fail
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Decision time (CLK rise to OUTP rise) at 10 mV at most 0.8 ns
+  spec:
+    measure: tdr
+    max: 8.0e-10
+    testbench: tb_ana_comp_strongarm
+    analysis:
+      type: tran
+      step: 10p
+      stop: 60n
+    meas: .meas tran tdr TRIG v(CLK) VAL=0.9 TD=20n RISE=1 TARG v(OUTP) VAL=0.9 TD=20n RISE=1
+    missing: fail
+    conditions:
+      tb_ana_comp_strongarm/Vdp.value:
+      - PULSE(0.005 -0.005 1e-08 20p 20p 9.98e-09 2e-08)
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Decision time (CLK rise to OUTP fall) at 10 mV at most 0.8 ns
+  spec:
+    measure: tdf
+    max: 8.0e-10
+    testbench: tb_ana_comp_strongarm
+    analysis:
+      type: tran
+      step: 10p
+      stop: 60n
+    meas: .meas tran tdf TRIG v(CLK) VAL=0.9 TD=30n RISE=1 TARG v(OUTP) VAL=0.9 TD=30n FALL=1
+    missing: fail
+    conditions:
+      tb_ana_comp_strongarm/Vdp.value:
+      - PULSE(0.005 -0.005 1e-08 20p 20p 9.98e-09 2e-08)
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: Power at 100 MHz clock (VCM 0.9 V, toggling decisions) at most 50 uW
+  spec:
+    measure: -idd*1.8
+    max: 5.0e-05
+    testbench: tb_ana_comp_strongarm
+    analysis:
+      type: tran
+      step: 10p
+      stop: 60n
+    meas: .meas tran idd AVG i(Vdd) FROM=20n TO=60n
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: 'Input-referred offset at VCM 0.9 V (slow ramp of INP - INN over +-30 mV, where the decision flips) within
+    +-15 mV (run with mismatch: sigma ~4.2..4.6 mV, ~3.3 sigma)'
+  spec:
+    measure: vos
+    min: -0.015
+    max: 0.015
+    testbench: tb_ana_comp_strongarm_os
+    analysis:
+      type: tran
+      step: 50p
+      stop: 4.1u
+    meas: .meas tran vos FIND par('v(INP)-v(INN)') WHEN v(OUTP)=0.9 RISE=1 TD=60n
+    missing: fail
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: Decision time (CLK rise to OUTP rise) at 1 mV at the CM limits 0.85 V and 1.2 V at most 1.2 ns
+  spec:
+    measure: tdr
+    max: 1.2e-09
+    testbench: tb_ana_comp_strongarm
+    analysis:
+      type: tran
+      step: 10p
+      stop: 60n
+    meas: .meas tran tdr TRIG v(CLK) VAL=0.9 TD=20n RISE=1 TARG v(OUTP) VAL=0.9 TD=20n RISE=1
+    missing: fail
+    conditions:
+      tb_ana_comp_strongarm/Vcm.value:
+      - '0.85'
+      - '1.2'
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: Decision time (CLK rise to OUTP fall) at 1 mV at the CM limits 0.85 V and 1.2 V at most 1.2 ns
+  spec:
+    measure: tdf
+    max: 1.2e-09
+    testbench: tb_ana_comp_strongarm
+    analysis:
+      type: tran
+      step: 10p
+      stop: 60n
+    meas: .meas tran tdf TRIG v(CLK) VAL=0.9 TD=30n RISE=1 TARG v(OUTP) VAL=0.9 TD=30n FALL=1
+    missing: fail
+    conditions:
+      tb_ana_comp_strongarm/Vcm.value:
+      - '0.85'
+      - '1.2'
+  source:
+    by: agent:ana-sig
+- id: s9
+  kind: spec
+  text: 'Input-referred offset at the CM limits 0.85 V and 1.2 V within +-20 mV (run with mismatch: sigma ~4.3 mV
+    at 0.85 V, ~5.3 mV at 1.2 V; wider than s6 because sigma grows with CM)'
+  spec:
+    measure: vos
+    min: -0.02
+    max: 0.02
+    testbench: tb_ana_comp_strongarm_os
+    analysis:
+      type: tran
+      step: 50p
+      stop: 4.1u
+    meas: .meas tran vos FIND par('v(INP)-v(INN)') WHEN v(OUTP)=0.9 RISE=1 TD=60n
+    missing: fail
+    conditions:
+      tb_ana_comp_strongarm_os/Vcm.value:
+      - '0.85'
+      - '1.2'
+  source:
+    by: agent:ana-sig

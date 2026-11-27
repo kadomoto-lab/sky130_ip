@@ -1,0 +1,2030 @@
+version: 1
+notes: 'vrf-power verification specs: ana_bgr, ana_ibias_bmr, ana_ibias_mirror (start-up, false operating points,
+  mismatch). Limits are the verifier''s.
+
+  '
+ports: {}
+items:
+- id: r_vend
+  kind: spec
+  text: 'bgr: VREF at 290 us after each VDD waveform (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_bgr_vrf_ramp
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: tran
+      step: 50n
+      stop: 300u
+    meas:
+    - .meas tran vend FIND v(vref) AT=290u
+    - .meas tran in0e FIND i(vmn0) AT=290u
+    - .meas tran vp0e FIND v(p0) AT=290u
+    - .meas tran vmx MAX v(vref) FROM=0 TO=300u
+    - .meas tran sub FIND v(x1.su) AT=290u
+    - .meas tran sum FIND v(x2.su) AT=290u
+    conditions:
+      tb_ana_bgr_vrf_ramp/Vdd.value:
+      - PWL(0 0 100n 1.8)
+      - PWL(0 0 10u 1.8)
+      - PWL(0 0 2u 0.6 150u 0.6 152u 1.8)
+      - PWL(0 0 2u 0.8 150u 0.8 152u 1.8)
+      - PWL(0 0 2u 1.0 150u 1.0 152u 1.8)
+      - PWL(0 0 2u 1.2 150u 1.2 152u 1.8)
+      - PWL(0 0 2u 1.4 150u 1.4 152u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 1.0 120u 1.0 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0.5 120u 0.5 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0 101u 0 101.1u 1.8)
+      - PWL(0 0 10u 1.8 50u 1.8 150u 0.7 150.1u 1.8)
+      - PWL(0 0 100n 2.0 50u 2.0 60u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: r_vmx
+  kind: spec
+  text: 'bgr: VREF maximum during the waveform (V; start-up overshoot, bounded by VDD)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_bgr_vrf_ramp
+    max: 2.0
+    analysis:
+      type: tran
+      step: 50n
+      stop: 300u
+    meas:
+    - .meas tran vend FIND v(vref) AT=290u
+    - .meas tran in0e FIND i(vmn0) AT=290u
+    - .meas tran vp0e FIND v(p0) AT=290u
+    - .meas tran vmx MAX v(vref) FROM=0 TO=300u
+    - .meas tran sub FIND v(x1.su) AT=290u
+    - .meas tran sum FIND v(x2.su) AT=290u
+    conditions:
+      tb_ana_bgr_vrf_ramp/Vdd.value:
+      - PWL(0 0 100n 1.8)
+      - PWL(0 0 10u 1.8)
+      - PWL(0 0 2u 0.6 150u 0.6 152u 1.8)
+      - PWL(0 0 2u 0.8 150u 0.8 152u 1.8)
+      - PWL(0 0 2u 1.0 150u 1.0 152u 1.8)
+      - PWL(0 0 2u 1.2 150u 1.2 152u 1.8)
+      - PWL(0 0 2u 1.4 150u 1.4 152u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 1.0 120u 1.0 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0.5 120u 0.5 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0 101u 0 101.1u 1.8)
+      - PWL(0 0 10u 1.8 50u 1.8 150u 0.7 150.1u 1.8)
+      - PWL(0 0 100n 2.0 50u 2.0 60u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: r_settle
+  kind: spec
+  text: 'bgr: settles (5 mV) after (s)'
+  spec:
+    measure: settle(v(vref), tol=5m, from=0)
+    testbench: tb_ana_bgr_vrf_ramp
+    max: 0.00028
+    analysis:
+      type: tran
+      step: 50n
+      stop: 300u
+    conditions:
+      tb_ana_bgr_vrf_ramp/Vdd.value:
+      - PWL(0 0 100n 1.8)
+      - PWL(0 0 10u 1.8)
+      - PWL(0 0 2u 0.6 150u 0.6 152u 1.8)
+      - PWL(0 0 2u 0.8 150u 0.8 152u 1.8)
+      - PWL(0 0 2u 1.0 150u 1.0 152u 1.8)
+      - PWL(0 0 2u 1.2 150u 1.2 152u 1.8)
+      - PWL(0 0 2u 1.4 150u 1.4 152u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 1.0 120u 1.0 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0.5 120u 0.5 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0 101u 0 101.1u 1.8)
+      - PWL(0 0 10u 1.8 50u 1.8 150u 0.7 150.1u 1.8)
+      - PWL(0 0 100n 2.0 50u 2.0 60u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: r_in0
+  kind: spec
+  text: 'bmr: IOUT_N0 at 290 us (A, into the pin)'
+  spec:
+    measure: in0e
+    testbench: tb_ana_bgr_vrf_ramp
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: tran
+      step: 50n
+      stop: 300u
+    meas:
+    - .meas tran vend FIND v(vref) AT=290u
+    - .meas tran in0e FIND i(vmn0) AT=290u
+    - .meas tran vp0e FIND v(p0) AT=290u
+    - .meas tran vmx MAX v(vref) FROM=0 TO=300u
+    - .meas tran sub FIND v(x1.su) AT=290u
+    - .meas tran sum FIND v(x2.su) AT=290u
+    conditions:
+      tb_ana_bgr_vrf_ramp/Vdd.value:
+      - PWL(0 0 100n 1.8)
+      - PWL(0 0 10u 1.8)
+      - PWL(0 0 2u 0.6 150u 0.6 152u 1.8)
+      - PWL(0 0 2u 0.8 150u 0.8 152u 1.8)
+      - PWL(0 0 2u 1.0 150u 1.0 152u 1.8)
+      - PWL(0 0 2u 1.2 150u 1.2 152u 1.8)
+      - PWL(0 0 2u 1.4 150u 1.4 152u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 1.0 120u 1.0 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0.5 120u 0.5 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0 101u 0 101.1u 1.8)
+      - PWL(0 0 10u 1.8 50u 1.8 150u 0.7 150.1u 1.8)
+      - PWL(0 0 100n 2.0 50u 2.0 60u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: r_vp0
+  kind: spec
+  text: 'bmr: IOUT_P0 load voltage at 290 us (V, 50k)'
+  spec:
+    measure: vp0e
+    testbench: tb_ana_bgr_vrf_ramp
+    min: 0.22
+    max: 0.9
+    analysis:
+      type: tran
+      step: 50n
+      stop: 300u
+    meas:
+    - .meas tran vend FIND v(vref) AT=290u
+    - .meas tran in0e FIND i(vmn0) AT=290u
+    - .meas tran vp0e FIND v(p0) AT=290u
+    - .meas tran vmx MAX v(vref) FROM=0 TO=300u
+    - .meas tran sub FIND v(x1.su) AT=290u
+    - .meas tran sum FIND v(x2.su) AT=290u
+    conditions:
+      tb_ana_bgr_vrf_ramp/Vdd.value:
+      - PWL(0 0 100n 1.8)
+      - PWL(0 0 10u 1.8)
+      - PWL(0 0 2u 0.6 150u 0.6 152u 1.8)
+      - PWL(0 0 2u 0.8 150u 0.8 152u 1.8)
+      - PWL(0 0 2u 1.0 150u 1.0 152u 1.8)
+      - PWL(0 0 2u 1.2 150u 1.2 152u 1.8)
+      - PWL(0 0 2u 1.4 150u 1.4 152u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 1.0 120u 1.0 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0.5 120u 0.5 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0 101u 0 101.1u 1.8)
+      - PWL(0 0 10u 1.8 50u 1.8 150u 0.7 150.1u 1.8)
+      - PWL(0 0 100n 2.0 50u 2.0 60u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: r_sub
+  kind: spec
+  text: bgr start-up node su after start-up (V; MS3 gate)
+  spec:
+    measure: sub
+    testbench: tb_ana_bgr_vrf_ramp
+    max: 0.3
+    analysis:
+      type: tran
+      step: 50n
+      stop: 300u
+    meas:
+    - .meas tran vend FIND v(vref) AT=290u
+    - .meas tran in0e FIND i(vmn0) AT=290u
+    - .meas tran vp0e FIND v(p0) AT=290u
+    - .meas tran vmx MAX v(vref) FROM=0 TO=300u
+    - .meas tran sub FIND v(x1.su) AT=290u
+    - .meas tran sum FIND v(x2.su) AT=290u
+    conditions:
+      tb_ana_bgr_vrf_ramp/Vdd.value:
+      - PWL(0 0 100n 1.8)
+      - PWL(0 0 10u 1.8)
+      - PWL(0 0 2u 0.6 150u 0.6 152u 1.8)
+      - PWL(0 0 2u 0.8 150u 0.8 152u 1.8)
+      - PWL(0 0 2u 1.0 150u 1.0 152u 1.8)
+      - PWL(0 0 2u 1.2 150u 1.2 152u 1.8)
+      - PWL(0 0 2u 1.4 150u 1.4 152u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 1.0 120u 1.0 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0.5 120u 0.5 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0 101u 0 101.1u 1.8)
+      - PWL(0 0 10u 1.8 50u 1.8 150u 0.7 150.1u 1.8)
+      - PWL(0 0 100n 2.0 50u 2.0 60u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: r_sum
+  kind: spec
+  text: bmr start-up node su after start-up (V; MS3 gate)
+  spec:
+    measure: sum
+    testbench: tb_ana_bgr_vrf_ramp
+    max: 0.3
+    analysis:
+      type: tran
+      step: 50n
+      stop: 300u
+    meas:
+    - .meas tran vend FIND v(vref) AT=290u
+    - .meas tran in0e FIND i(vmn0) AT=290u
+    - .meas tran vp0e FIND v(p0) AT=290u
+    - .meas tran vmx MAX v(vref) FROM=0 TO=300u
+    - .meas tran sub FIND v(x1.su) AT=290u
+    - .meas tran sum FIND v(x2.su) AT=290u
+    conditions:
+      tb_ana_bgr_vrf_ramp/Vdd.value:
+      - PWL(0 0 100n 1.8)
+      - PWL(0 0 10u 1.8)
+      - PWL(0 0 2u 0.6 150u 0.6 152u 1.8)
+      - PWL(0 0 2u 0.8 150u 0.8 152u 1.8)
+      - PWL(0 0 2u 1.0 150u 1.0 152u 1.8)
+      - PWL(0 0 2u 1.2 150u 1.2 152u 1.8)
+      - PWL(0 0 2u 1.4 150u 1.4 152u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 1.0 120u 1.0 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0.5 120u 0.5 120.1u 1.8)
+      - PWL(0 0 10u 1.8 100u 1.8 100.1u 0 101u 0 101.1u 1.8)
+      - PWL(0 0 10u 1.8 50u 1.8 150u 0.7 150.1u 1.8)
+      - PWL(0 0 100n 2.0 50u 2.0 60u 1.8)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: s_vend
+  kind: spec
+  text: 'bgr: VREF after a 1 ms VDD ramp (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_bgr_vrf_slow
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: tran
+      step: 0.5u
+      stop: 1.5m
+    meas:
+    - .meas tran vend FIND v(vref) AT=1.45m
+    - .meas tran in0e FIND i(vmn0) AT=1.45m
+    - .meas tran vp0e FIND v(p0) AT=1.45m
+    - .meas tran vel FIND v(vref) AT=1.45m
+    - .meas tran tbg WHEN v(vref)=1.10 RISE=1
+    - .meas tran vddbg FIND v(vdd) WHEN v(vref)=1.10 RISE=1
+    - .meas tran tbm WHEN i(vmn0)=6u RISE=1
+    - .meas tran vddbm FIND v(vdd) WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: s_vddbg
+  kind: spec
+  text: 'bgr: VDD when VREF passes 1.10 V on a 1 ms ramp (V)'
+  spec:
+    measure: vddbg
+    testbench: tb_ana_bgr_vrf_slow
+    max: 1.6
+    analysis:
+      type: tran
+      step: 0.5u
+      stop: 1.5m
+    meas:
+    - .meas tran vend FIND v(vref) AT=1.45m
+    - .meas tran in0e FIND i(vmn0) AT=1.45m
+    - .meas tran vp0e FIND v(p0) AT=1.45m
+    - .meas tran vel FIND v(vref) AT=1.45m
+    - .meas tran tbg WHEN v(vref)=1.10 RISE=1
+    - .meas tran vddbg FIND v(vdd) WHEN v(vref)=1.10 RISE=1
+    - .meas tran tbm WHEN i(vmn0)=6u RISE=1
+    - .meas tran vddbm FIND v(vdd) WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: s_in0
+  kind: spec
+  text: 'bmr: IOUT_N0 after a 1 ms ramp (A)'
+  spec:
+    measure: in0e
+    testbench: tb_ana_bgr_vrf_slow
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: tran
+      step: 0.5u
+      stop: 1.5m
+    meas:
+    - .meas tran vend FIND v(vref) AT=1.45m
+    - .meas tran in0e FIND i(vmn0) AT=1.45m
+    - .meas tran vp0e FIND v(p0) AT=1.45m
+    - .meas tran vel FIND v(vref) AT=1.45m
+    - .meas tran tbg WHEN v(vref)=1.10 RISE=1
+    - .meas tran vddbg FIND v(vdd) WHEN v(vref)=1.10 RISE=1
+    - .meas tran tbm WHEN i(vmn0)=6u RISE=1
+    - .meas tran vddbm FIND v(vdd) WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: s_vddbm
+  kind: spec
+  text: 'bmr: VDD when IOUT_N0 reaches 6 uA on a 1 ms ramp (V)'
+  spec:
+    measure: vddbm
+    testbench: tb_ana_bgr_vrf_slow
+    max: 1.6
+    analysis:
+      type: tran
+      step: 0.5u
+      stop: 1.5m
+    meas:
+    - .meas tran vend FIND v(vref) AT=1.45m
+    - .meas tran in0e FIND i(vmn0) AT=1.45m
+    - .meas tran vp0e FIND v(p0) AT=1.45m
+    - .meas tran vel FIND v(vref) AT=1.45m
+    - .meas tran tbg WHEN v(vref)=1.10 RISE=1
+    - .meas tran vddbg FIND v(vdd) WHEN v(vref)=1.10 RISE=1
+    - .meas tran tbm WHEN i(vmn0)=6u RISE=1
+    - .meas tran vddbm FIND v(vdd) WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: s_vddbg_t
+  kind: spec
+  text: 'bgr: VDD when VREF passes 1.10 V on a 1 ms ramp, 0..100 C (V)'
+  spec:
+    measure: vddbg
+    testbench: tb_ana_bgr_vrf_slow
+    max: 1.6
+    analysis:
+      type: tran
+      step: 0.5u
+      stop: 1.5m
+    meas:
+    - .meas tran vend FIND v(vref) AT=1.45m
+    - .meas tran in0e FIND i(vmn0) AT=1.45m
+    - .meas tran vp0e FIND v(p0) AT=1.45m
+    - .meas tran vel FIND v(vref) AT=1.45m
+    - .meas tran tbg WHEN v(vref)=1.10 RISE=1
+    - .meas tran vddbg FIND v(vdd) WHEN v(vref)=1.10 RISE=1
+    - .meas tran tbm WHEN i(vmn0)=6u RISE=1
+    - .meas tran vddbm FIND v(vdd) WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - 0
+    - 10
+    - 20
+    - 35
+    - 50
+    - 75
+    - 100
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: s10_vddbg
+  kind: spec
+  text: 'bgr: VDD when VREF passes 1.10 V on a 10 ms ramp (V)'
+  spec:
+    measure: vddbg
+    testbench: tb_ana_bgr_vrf_slow
+    max: 1.6
+    analysis:
+      type: tran
+      step: 5u
+      stop: 12m
+    meas:
+    - .meas tran vend FIND v(vref) AT=1.45m
+    - .meas tran in0e FIND i(vmn0) AT=1.45m
+    - .meas tran vp0e FIND v(p0) AT=1.45m
+    - .meas tran vel FIND v(vref) AT=1.45m
+    - .meas tran tbg WHEN v(vref)=1.10 RISE=1
+    - .meas tran vddbg FIND v(vdd) WHEN v(vref)=1.10 RISE=1
+    - .meas tran tbm WHEN i(vmn0)=6u RISE=1
+    - .meas tran vddbm FIND v(vdd) WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+    conditions:
+      tb_ana_bgr_vrf_slow/Vdd.value:
+      - PWL(0 0 10m 1.8 12m 1.8)
+  source:
+    by: agent:vrf-power
+- id: s10_vddbm
+  kind: spec
+  text: 'bmr: VDD when IOUT_N0 reaches 6 uA on a 10 ms ramp (V)'
+  spec:
+    measure: vddbm
+    testbench: tb_ana_bgr_vrf_slow
+    max: 1.6
+    analysis:
+      type: tran
+      step: 5u
+      stop: 12m
+    meas:
+    - .meas tran vend FIND v(vref) AT=1.45m
+    - .meas tran in0e FIND i(vmn0) AT=1.45m
+    - .meas tran vp0e FIND v(p0) AT=1.45m
+    - .meas tran vel FIND v(vref) AT=1.45m
+    - .meas tran tbg WHEN v(vref)=1.10 RISE=1
+    - .meas tran vddbg FIND v(vdd) WHEN v(vref)=1.10 RISE=1
+    - .meas tran tbm WHEN i(vmn0)=6u RISE=1
+    - .meas tran vddbm FIND v(vdd) WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+    conditions:
+      tb_ana_bgr_vrf_slow/Vdd.value:
+      - PWL(0 0 10m 1.8 12m 1.8)
+  source:
+    by: agent:vrf-power
+- id: sh_vref
+  kind: spec
+  text: 'bgr: VREF after a 1.8 V/ms ramp stopped at VH, held 5 ms (V)'
+  spec:
+    measure: vh
+    testbench: tb_ana_bgr_vrf_slow
+    min: 1.0
+    analysis:
+      type: tran
+      step: 2u
+      stop: 6m
+    meas:
+    - .meas tran vh FIND v(vref) AT=5.9m
+    - .meas tran ih FIND i(vmn0) AT=5.9m
+    corners:
+      ff: {}
+    temps:
+    - 10
+    - 20
+    - 27
+    conditions:
+      tb_ana_bgr_vrf_slow/Vdd.value:
+      - PWL(0 0 0.7222m 1.3 6m 1.3)
+      - PWL(0 0 0.7778m 1.4 6m 1.4)
+      - PWL(0 0 0.8056m 1.45 6m 1.45)
+      - PWL(0 0 0.8333m 1.5 6m 1.5)
+      - PWL(0 0 0.8611m 1.55 6m 1.55)
+      - PWL(0 0 0.8889m 1.6 6m 1.6)
+      - PWL(0 0 0.9167m 1.65 6m 1.65)
+  source:
+    by: agent:vrf-power
+- id: du_v18
+  kind: spec
+  text: 'DC sweep up: VREF at 1.8 V'
+  spec:
+    measure: v18
+    testbench: tb_ana_bgr_vrf_dc
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 0
+      stop: 2.0
+      step: 0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: dd_v18
+  kind: spec
+  text: 'DC sweep down: VREF at 1.8 V'
+  spec:
+    measure: v18
+    testbench: tb_ana_bgr_vrf_dc
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 2.0
+      stop: 0
+      step: -0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: du_v16
+  kind: spec
+  text: 'DC sweep up: VREF at 1.6 V'
+  spec:
+    measure: v16
+    testbench: tb_ana_bgr_vrf_dc
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 0
+      stop: 2.0
+      step: 0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: dd_v16
+  kind: spec
+  text: 'DC sweep down: VREF at 1.6 V'
+  spec:
+    measure: v16
+    testbench: tb_ana_bgr_vrf_dc
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 2.0
+      stop: 0
+      step: -0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: du_i18
+  kind: spec
+  text: 'DC sweep up: bmr IOUT_N0 at 1.8 V'
+  spec:
+    measure: i18
+    testbench: tb_ana_bgr_vrf_dc
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 0
+      stop: 2.0
+      step: 0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: dd_i18
+  kind: spec
+  text: 'DC sweep down: bmr IOUT_N0 at 1.8 V'
+  spec:
+    measure: i18
+    testbench: tb_ana_bgr_vrf_dc
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 2.0
+      stop: 0
+      step: -0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: dd_i16
+  kind: spec
+  text: 'DC sweep down: bmr IOUT_N0 at 1.6 V'
+  spec:
+    measure: i16
+    testbench: tb_ana_bgr_vrf_dc
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 2.0
+      stop: 0
+      step: -0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: du_vbg
+  kind: spec
+  text: 'DC sweep up: VDD where VREF passes 1.1 V'
+  spec:
+    measure: vbg_on
+    testbench: tb_ana_bgr_vrf_dc
+    max: 1.6
+    analysis:
+      type: dc
+      source: Vdd
+      start: 0
+      stop: 2.0
+      step: 0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: du_vbm
+  kind: spec
+  text: 'DC sweep up: VDD where IOUT_N0 passes 6 uA'
+  spec:
+    measure: vbm_on
+    testbench: tb_ana_bgr_vrf_dc
+    max: 1.6
+    analysis:
+      type: dc
+      source: Vdd
+      start: 0
+      stop: 2.0
+      step: 0.01
+    meas:
+    - .meas dc v16 FIND v(vref) AT=1.6
+    - .meas dc v18 FIND v(vref) AT=1.8
+    - .meas dc v20 FIND v(vref) AT=2.0
+    - .meas dc i18 FIND i(vmn0) AT=1.8
+    - .meas dc i16 FIND i(vmn0) AT=1.6
+    - .meas dc vbg_on WHEN v(vref)=1.1 RISE=1
+    - .meas dc vbm_on WHEN i(vmn0)=6u RISE=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: ns_vref
+  kind: spec
+  text: '.op from the all-off nodeset: VREF'
+  spec:
+    measure: v(vref)
+    testbench: tb_ana_bgr_vrf_ns
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: ns_ibm
+  kind: spec
+  text: '.op from the all-off nodeset: bmr IOUT_N0'
+  spec:
+    measure: (1.8-v(n0))/50e3
+    testbench: tb_ana_bgr_vrf_ns
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: nsh_vref
+  kind: spec
+  text: '.op from the all-on nodeset: VREF'
+  spec:
+    measure: v(vref)
+    testbench: tb_ana_bgr_vrf_nsh
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: nsh_ibm
+  kind: spec
+  text: '.op from the all-on nodeset: bmr IOUT_N0'
+  spec:
+    measure: (1.8-v(n0))/50e3
+    testbench: tb_ana_bgr_vrf_nsh
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: nsl_vref
+  kind: spec
+  text: '.op from the stalled-ramp nodeset (va > vb, start-up disabled): VREF'
+  spec:
+    measure: v(vref)
+    testbench: tb_ana_bgr_vrf_nsl
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 0
+    - 20
+    - 27
+    - 50
+    - 125
+    conditions:
+      tb_ana_bgr_vrf_nsl/Vdd.value:
+      - '1.5'
+      - '1.6'
+      - '1.7'
+      - '1.8'
+      - '1.9'
+  source:
+    by: agent:vrf-power
+- id: mc_vref
+  kind: spec
+  text: VREF at 1.8 V (mismatch MC; window centred on the 1.15 V design value)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_op
+    min: 1.12
+    max: 1.18
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mc_in0
+  kind: spec
+  text: bmr IOUT_N0 at 1.8 V (A, mismatch MC)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_op
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mc_ip0
+  kind: spec
+  text: bmr IOUT_P0 at 1.8 V (A, mismatch MC)
+  spec:
+    measure: ip0
+    testbench: tb_ana_bgr_vrf_op
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mc_va_vb
+  kind: spec
+  text: bgr amplifier input difference va - vb at 1.8 V (V, mismatch MC)
+  spec:
+    measure: dab
+    testbench: tb_ana_bgr_vrf_op
+    min: -0.1
+    max: 0.1
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_vbe3
+  kind: spec
+  text: bgr internal vbe3 at 1.8 V (V, MC decomposition)
+  spec:
+    measure: vbe3
+    testbench: tb_ana_bgr_vrf_op
+    min: -2
+    max: 2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_ir2
+  kind: spec
+  text: bgr internal ir2 at 1.8 V (V, MC decomposition)
+  spec:
+    measure: ir2
+    testbench: tb_ana_bgr_vrf_op
+    min: -2
+    max: 2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_ir1
+  kind: spec
+  text: bgr internal ir1 at 1.8 V (V, MC decomposition)
+  spec:
+    measure: ir1
+    testbench: tb_ana_bgr_vrf_op
+    min: -2
+    max: 2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_dvbe
+  kind: spec
+  text: bgr internal dvbe at 1.8 V (V, MC decomposition)
+  spec:
+    measure: dvbe
+    testbench: tb_ana_bgr_vrf_op
+    min: -2
+    max: 2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_irxa
+  kind: spec
+  text: bgr internal irxa at 1.8 V (V, MC decomposition)
+  spec:
+    measure: irxa
+    testbench: tb_ana_bgr_vrf_op
+    min: -2
+    max: 2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_irxb
+  kind: spec
+  text: bgr internal irxb at 1.8 V (V, MC decomposition)
+  spec:
+    measure: irxb
+    testbench: tb_ana_bgr_vrf_op
+    min: -2
+    max: 2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_ivg
+  kind: spec
+  text: bgr internal ivg at 1.8 V (V, MC decomposition)
+  spec:
+    measure: ivg
+    testbench: tb_ana_bgr_vrf_op
+    min: -2
+    max: 2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: rmm_a
+  kind: spec
+  text: 'xhigh_po_1p41 L 8.5 pair: ratio - 1 (%)'
+  spec:
+    measure: (v1/v0-1)*100
+    testbench: tb_ana_bgr_vrf_rmm
+    min: -50
+    max: 50
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc v0 FIND v(r0) AT=1.8
+    - .meas dc v1 FIND v(r1) AT=1.8
+    - .meas dc v2 FIND v(r2) AT=1.8
+    - .meas dc v3 FIND v(r3) AT=1.8
+    - .meas dc v4 FIND v(r4) AT=1.8
+    - .meas dc v5 FIND v(r5) AT=1.8
+    - .meas dc q0 FIND v(e0) AT=1.8
+    - .meas dc q1 FIND v(e1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: rmm_b
+  kind: spec
+  text: 'xhigh_po_1p41 L 40 pair: ratio - 1 (%)'
+  spec:
+    measure: (v3/v2-1)*100
+    testbench: tb_ana_bgr_vrf_rmm
+    min: -50
+    max: 50
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc v0 FIND v(r0) AT=1.8
+    - .meas dc v1 FIND v(r1) AT=1.8
+    - .meas dc v2 FIND v(r2) AT=1.8
+    - .meas dc v3 FIND v(r3) AT=1.8
+    - .meas dc v4 FIND v(r4) AT=1.8
+    - .meas dc v5 FIND v(r5) AT=1.8
+    - .meas dc q0 FIND v(e0) AT=1.8
+    - .meas dc q1 FIND v(e1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: rmm_c
+  kind: spec
+  text: 'xhigh_po_1p41 L 70 pair: ratio - 1 (%)'
+  spec:
+    measure: (v5/v4-1)*100
+    testbench: tb_ana_bgr_vrf_rmm
+    min: -50
+    max: 50
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc v0 FIND v(r0) AT=1.8
+    - .meas dc v1 FIND v(r1) AT=1.8
+    - .meas dc v2 FIND v(r2) AT=1.8
+    - .meas dc v3 FIND v(r3) AT=1.8
+    - .meas dc v4 FIND v(r4) AT=1.8
+    - .meas dc v5 FIND v(r5) AT=1.8
+    - .meas dc q0 FIND v(e0) AT=1.8
+    - .meas dc q1 FIND v(e1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: rmm_r0
+  kind: spec
+  text: xhigh_po_1p41 L 8.5 resistance (ohm)
+  spec:
+    measure: v0/4.4u
+    testbench: tb_ana_bgr_vrf_rmm
+    min: 0
+    max: 1000000000.0
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc v0 FIND v(r0) AT=1.8
+    - .meas dc v1 FIND v(r1) AT=1.8
+    - .meas dc v2 FIND v(r2) AT=1.8
+    - .meas dc v3 FIND v(r3) AT=1.8
+    - .meas dc v4 FIND v(r4) AT=1.8
+    - .meas dc v5 FIND v(r5) AT=1.8
+    - .meas dc q0 FIND v(e0) AT=1.8
+    - .meas dc q1 FIND v(e1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: rmm_q
+  kind: spec
+  text: 'pnp pair: Vbe difference (V)'
+  spec:
+    measure: q1-q0
+    testbench: tb_ana_bgr_vrf_rmm
+    min: -1
+    max: 1
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc v0 FIND v(r0) AT=1.8
+    - .meas dc v1 FIND v(r1) AT=1.8
+    - .meas dc v2 FIND v(r2) AT=1.8
+    - .meas dc v3 FIND v(r3) AT=1.8
+    - .meas dc v4 FIND v(r4) AT=1.8
+    - .meas dc v5 FIND v(r5) AT=1.8
+    - .meas dc q0 FIND v(e0) AT=1.8
+    - .meas dc q1 FIND v(e1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mcx_mp21
+  kind: spec
+  text: bgr MP2 / MP1 current ratio - 1 (%, op, MC)
+  spec:
+    measure: (x1.xmp2.id/x1.xmp1.id-1)*100
+    testbench: tb_ana_bgr_vrf_op
+    min: -50
+    max: 50
+    analysis:
+      type: op
+  source:
+    by: agent:vrf-power
+- id: mcx_mp31
+  kind: spec
+  text: bgr MP3 / MP1 current ratio - 1 (%, op, MC)
+  spec:
+    measure: (x1.xmp3.id/x1.xmp1.id-1)*100
+    testbench: tb_ana_bgr_vrf_op
+    min: -50
+    max: 50
+    analysis:
+      type: op
+  source:
+    by: agent:vrf-power
+- id: mcx_vrop
+  kind: spec
+  text: VREF (op, MC)
+  spec:
+    measure: v(vref)
+    testbench: tb_ana_bgr_vrf_op
+    min: 1.12
+    max: 1.18
+    analysis:
+      type: op
+  source:
+    by: agent:vrf-power
+- id: rc_vref_tt
+  kind: spec
+  text: vref at 1.8 V, model section tt (explicit .lib)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_rc_tt
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_vref_hh
+  kind: spec
+  text: vref at 1.8 V, model section hh (explicit .lib)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_rc_hh
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_vref_ll
+  kind: spec
+  text: vref at 1.8 V, model section ll (explicit .lib)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_rc_ll
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_vref_ss_hh
+  kind: spec
+  text: vref at 1.8 V, model section ss_hh (explicit .lib)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_rc_ss_hh
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_vref_ss_ll
+  kind: spec
+  text: vref at 1.8 V, model section ss_ll (explicit .lib)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_rc_ss_ll
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_vref_ff_hh
+  kind: spec
+  text: vref at 1.8 V, model section ff_hh (explicit .lib)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_rc_ff_hh
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_vref_ff_ll
+  kind: spec
+  text: vref at 1.8 V, model section ff_ll (explicit .lib)
+  spec:
+    measure: vr
+    testbench: tb_ana_bgr_vrf_rc_ff_ll
+    min: 1.13
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_in0_tt
+  kind: spec
+  text: in0 at 1.8 V, model section tt (explicit .lib)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_rc_tt
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_in0_hh
+  kind: spec
+  text: in0 at 1.8 V, model section hh (explicit .lib)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_rc_hh
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_in0_ll
+  kind: spec
+  text: in0 at 1.8 V, model section ll (explicit .lib)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_rc_ll
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_in0_ss_hh
+  kind: spec
+  text: in0 at 1.8 V, model section ss_hh (explicit .lib)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_rc_ss_hh
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_in0_ss_ll
+  kind: spec
+  text: in0 at 1.8 V, model section ss_ll (explicit .lib)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_rc_ss_ll
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_in0_ff_hh
+  kind: spec
+  text: in0 at 1.8 V, model section ff_hh (explicit .lib)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_rc_ff_hh
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: rc_in0_ff_ll
+  kind: spec
+  text: in0 at 1.8 V, model section ff_ll (explicit .lib)
+  spec:
+    measure: -in0
+    testbench: tb_ana_bgr_vrf_rc_ff_ll
+    min: 4.5e-06
+    max: 1.8e-05
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc vr FIND v(vref) AT=1.8
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc dab FIND par('v(x1.va)-v(x1.vb)') AT=1.8
+    - .meas dc vbe3 FIND v(x1.e3) AT=1.8
+    - .meas dc ir2 FIND par('v(vref)-v(x1.e3)') AT=1.8
+    - .meas dc ir1 FIND par('v(x1.nb)-v(x1.eb)') AT=1.8
+    - .meas dc dvbe FIND par('v(x1.ea)-v(x1.eb)') AT=1.8
+    - .meas dc irxa FIND par('v(x1.va)-v(x1.ea)') AT=1.8
+    - .meas dc irxb FIND par('v(x1.vb)-v(x1.nb)') AT=1.8
+    - .meas dc ivg FIND v(x1.vg) AT=1.8
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: su_id_bgr
+  kind: spec
+  text: bgr start-up MS3 drain current after start-up (A)
+  spec:
+    measure: x1.xms3.id
+    testbench: tb_ana_bgr_vrf_op
+    max: 1.0e-09
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: su_id_bgr1
+  kind: spec
+  text: bgr start-up MS1 current after start-up (A, static waste)
+  spec:
+    measure: x1.xms1.id
+    testbench: tb_ana_bgr_vrf_op
+    max: 1.0e-06
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: su_id_bmr
+  kind: spec
+  text: bmr start-up MS3 drain current after start-up (A)
+  spec:
+    measure: x2.xms3.id
+    testbench: tb_ana_bgr_vrf_op
+    max: 1.0e-09
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: su_id_bmr1
+  kind: spec
+  text: bmr start-up MS1 current after start-up (A, static waste)
+  spec:
+    measure: x2.xms1.id
+    testbench: tb_ana_bgr_vrf_op
+    max: 1.0e-06
+    analysis:
+      type: op
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: mm_n0
+  kind: spec
+  text: mirror N0 / IREF - 1 (%)
+  spec:
+    measure: (-in0/10u-1)*100
+    testbench: tb_ana_ibias_mirror_vrf_mc
+    min: -10
+    max: 10
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc in1 FIND i(vn1) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc ip1 FIND i(vp1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mm_n1
+  kind: spec
+  text: mirror N1 / 2 IREF - 1 (%)
+  spec:
+    measure: (-in1/20u-1)*100
+    testbench: tb_ana_ibias_mirror_vrf_mc
+    min: -10
+    max: 10
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc in1 FIND i(vn1) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc ip1 FIND i(vp1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mm_p0
+  kind: spec
+  text: mirror P0 / IREF - 1 (%)
+  spec:
+    measure: (ip0/10u-1)*100
+    testbench: tb_ana_ibias_mirror_vrf_mc
+    min: -12
+    max: 12
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc in1 FIND i(vn1) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc ip1 FIND i(vp1) AT=1.8
+  source:
+    by: agent:vrf-power
+- id: mm_p1
+  kind: spec
+  text: mirror P1 / 2 IREF - 1 (%)
+  spec:
+    measure: (ip1/20u-1)*100
+    testbench: tb_ana_ibias_mirror_vrf_mc
+    min: -12
+    max: 12
+    analysis:
+      type: dc
+      source: Vdd
+      start: 1.79
+      stop: 1.81
+      step: 0.01
+    meas:
+    - .meas dc in0 FIND i(vn0) AT=1.8
+    - .meas dc in1 FIND i(vn1) AT=1.8
+    - .meas dc ip0 FIND i(vp0) AT=1.8
+    - .meas dc ip1 FIND i(vp1) AT=1.8
+  source:
+    by: agent:vrf-power

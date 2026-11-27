@@ -1,0 +1,37 @@
+version: 1
+notes: 'vrf-timing: ana_relax_osc frequency at the model library corner tt (R / MIM spread)'
+ports: {}
+supplies: {}
+items:
+- id: f
+  kind: spec
+  text: frequency (R / C corner as the condition)
+  spec:
+    measure: 10/tper
+    min: 1800000.0
+    max: 2200000.0
+    testbench: tb_ana_relax_osc_vrf_rc
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: d
+  kind: spec
+  text: duty
+  spec:
+    measure: thi/tp1*100
+    min: 45
+    max: 55
+    testbench: tb_ana_relax_osc_vrf_rc
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: rm
+  kind: spec
+  text: 'sanity: |v(rm)| under 2 V'
+  spec:
+    measure: max(rmx, -rmn)
+    max: 2
+    testbench: tb_ana_relax_osc_vrf_rc
+    missing: fail
+  source:
+    by: agent:vrf-timing

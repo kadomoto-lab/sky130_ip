@@ -1,0 +1,54 @@
+version: 1
+notes: "dig_cpu_rv32i: small multi-cycle RV32I core with one unified memory port.\n\nISA: full RV32I (all integer instructions,\
+  \ byte / half / word loads and\nstores, FENCE / FENCE.I as no-ops), plus a minimal machine mode:\n  CSRRW/S/C(I) on mstatus\
+  \ (MIE bit 3, MPIE bit 7; MPP reads 11), misa (RO),\n  mie (MEIE bit 11), mtvec (direct mode, bits [1:0] ignored), mscratch,\n\
+  \  mepc, mcause, mtval, mip (MEIP bit 11 = irq, RO), mhartid (RO 0).\n  Other CSR numbers read 0 and ignore writes.\n  ECALL\
+  \ (mcause 11), EBREAK (3), illegal instruction (2, mtval = instr),\n  misaligned load (4) / store (6) / jump or branch target\
+  \ (0) (mtval = addr)\n  trap to mtvec with mepc = the faulting instruction. MRET returns to mepc\n  and restores MIE from\
+  \ MPIE. WFI is a no-op.\n  Interrupt: irq (level, machine external interrupt) is taken between\n  instructions when mstatus.MIE\
+  \ = 1 and mie.MEIE = 1. It is checked in EXEC\n  before the fetched instruction executes, with the CSR state left by the\n\
+  \  previous instruction (a csrw/csrc mstatus/mie or an MRET takes effect for\n  the very next instruction): that instruction\
+  \ is discarded, mepc = its\n  address, mcause = 0x8000000B, mtval = 0.\n\nTiming (one state per clk; W = wait cycles of\
+  \ the memory):\n  FETCH (1 + W) -> EXEC (1) [-> MEM (1 + W) -> 1 idle cycle, loads / stores]\n  ALU / branch / jump: 2 +\
+  \ W cycles, load / store: 4 + 2W cycles.\n\nMemory bus (valid / ready):\n  mem_req = 1 with mem_we / mem_addr / mem_wdata\
+  \ / mem_be stable until\n  mem_ready = 1. The transfer completes at the rising edge where\n  mem_req & mem_ready; read data\
+  \ is taken from mem_rdata in that cycle.\n  mem_ready may be high in the same cycle as mem_req (zero wait states) or\n \
+  \ any number of cycles later. In the cycle after a completed transfer\n  mem_req is low (no back-to-back requests).\n  mem_addr\
+  \ is word aligned (mem_addr[1:0] = 0); mem_be selects the byte\n  lanes (fetch and reads: 1111 for words, the addressed\
+  \ lanes for byte / half\n  loads; stores: the written lanes, with the data replicated on all lanes:\n  sb -> {4{byte}},\
+  \ sh -> {2{half}}).\n\nVerified by tb_dig_cpu_rv32i: self-checking program from scripts/rv32i_test (test.S + ctest.c, regenerate\
+  \ the testbench with gen_tb.py).\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  mem_req:
+    kind: signal_out
+    side: E
+  mem_we:
+    kind: signal_out
+    side: E
+  mem_addr:
+    kind: signal_out
+    side: E
+  mem_wdata:
+    kind: signal_out
+    side: E
+  mem_be:
+    kind: signal_out
+    side: E
+  mem_rdata:
+    kind: signal_in
+    side: W
+  mem_ready:
+    kind: signal_in
+    side: W
+  irq:
+    kind: signal_in
+    side: W
+supplies:
+  VPWR: supply
+  VGND: ground

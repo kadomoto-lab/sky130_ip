@@ -1,0 +1,41 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vi0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: IN0, m: '0'}
+  Vi1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: IN1, m: '0'}
+  Vi2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: IN2, m: '0'}
+  Vi3:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: IN3, m: '0'}
+  Vs0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 10n 100p 100p 15n 40n)}
+    pins: {p: SEL0, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: OUT, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_amux4.sym
+    props: {}
+    pins: {VDD: VDD, IN0: IN0, IN1: IN1, IN2: IN2, IN3: IN3, SEL0: SEL0, SEL1: '0', EN: VDD, OUT: OUT, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 40n
+
+      .save all'}

@@ -1,0 +1,75 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  Ir0:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: r0}
+  R0:
+    symbol: sky130_fd_pr/res_xhigh_po_1p41.sym
+    props: {L: '8.5', model: res_xhigh_po_1p41, mult: '1', spiceprefix: X}
+    pins: {M: '0', P: r0, B: '0'}
+  Ir1:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: r1}
+  R1:
+    symbol: sky130_fd_pr/res_xhigh_po_1p41.sym
+    props: {L: '8.5', model: res_xhigh_po_1p41, mult: '1', spiceprefix: X}
+    pins: {M: '0', P: r1, B: '0'}
+  Ir2:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: r2}
+  R2:
+    symbol: sky130_fd_pr/res_xhigh_po_1p41.sym
+    props: {L: '40', model: res_xhigh_po_1p41, mult: '1', spiceprefix: X}
+    pins: {M: '0', P: r2, B: '0'}
+  Ir3:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: r3}
+  R3:
+    symbol: sky130_fd_pr/res_xhigh_po_1p41.sym
+    props: {L: '40', model: res_xhigh_po_1p41, mult: '1', spiceprefix: X}
+    pins: {M: '0', P: r3, B: '0'}
+  Ir4:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: r4}
+  R4:
+    symbol: sky130_fd_pr/res_xhigh_po_1p41.sym
+    props: {L: '70', model: res_xhigh_po_1p41, mult: '1', spiceprefix: X}
+    pins: {M: '0', P: r4, B: '0'}
+  Ir5:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: r5}
+  R5:
+    symbol: sky130_fd_pr/res_xhigh_po_1p41.sym
+    props: {L: '70', model: res_xhigh_po_1p41, mult: '1', spiceprefix: X}
+    pins: {M: '0', P: r5, B: '0'}
+  Iq0:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: e0}
+  Q0:
+    symbol: sky130_fd_pr/pnp_05v5.sym
+    props: {m: '1', model: pnp_05v5_W3p40L3p40, spiceprefix: X}
+    pins: {collector: '0', base: '0', emitter: e0}
+  Iq1:
+    symbol: devices/isource.sym
+    props: {value: 4.4u}
+    pins: {p: vdd, m: e1}
+  Q1:
+    symbol: sky130_fd_pr/pnp_05v5.sym
+    props: {m: '1', model: pnp_05v5_W3p40L3p40, spiceprefix: X}
+    pins: {collector: '0', base: '0', emitter: e1}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: .op}

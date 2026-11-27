@@ -1,0 +1,225 @@
+version: 1
+notes: 'vrf-logicsw: ana_sh full-scale acquisition'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: held OUT - 1.5 V (acquired 0.5 -> 1.5, read at 5.9 us)
+  spec:
+    measure: e1
+    min: -0.01
+    max: 0.01
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran e1 FIND par('v(OUT)-1.5') AT=5.9u
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v2
+  kind: spec
+  text: held OUT - 0.5 V (acquired 1.5 -> 0.5, read at 11.9 us)
+  spec:
+    measure: e2
+    min: -0.01
+    max: 0.01
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran e2 FIND par('v(OUT)-0.5') AT=11.9u
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v3
+  kind: spec
+  text: hold node - 1.5 V at the SAMPLE fall (2nd)
+  spec:
+    measure: h1
+    min: -0.001
+    max: 0.001
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran h1 FIND par('v(x1.hold)-1.5') WHEN v(SAMPLE)=0.9 FALL=2
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v4
+  kind: spec
+  text: hold node - 0.5 V at the SAMPLE fall (3rd)
+  spec:
+    measure: h2
+    min: -0.001
+    max: 0.001
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran h2 FIND par('v(x1.hold)-0.5') WHEN v(SAMPLE)=0.9 FALL=3
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v5
+  kind: spec
+  text: OUT - 1.5 V at the SAMPLE fall (buffer tracking)
+  spec:
+    measure: o1
+    min: -0.003
+    max: 0.003
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran o1 FIND par('v(OUT)-1.5') WHEN v(SAMPLE)=0.9 FALL=2
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v6
+  kind: spec
+  text: OUT - 0.5 V at the SAMPLE fall (3rd)
+  spec:
+    measure: o2
+    min: -0.003
+    max: 0.003
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran o2 FIND par('v(OUT)-0.5') WHEN v(SAMPLE)=0.9 FALL=3
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v7
+  kind: spec
+  text: droop holding 1.5 V with VIN 0.5 V (6.4 -> 8.9 us)
+  spec:
+    measure: d1
+    min: -0.002
+    max: 0.002
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas:
+    - .meas tran d1a FIND v(OUT) AT=6.4u
+    - .meas tran d1b FIND v(OUT) AT=8.9u
+    - .meas tran d1 param='d1b-d1a'
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v8
+  kind: spec
+  text: droop holding 0.5 V with VIN 1.5 V (12.4 -> 14.9 us)
+  spec:
+    measure: d2
+    min: -0.002
+    max: 0.002
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas:
+    - .meas tran d2a FIND v(OUT) AT=12.4u
+    - .meas tran d2b FIND v(OUT) AT=14.9u
+    - .meas tran d2 param='d2b-d2a'
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v9
+  kind: spec
+  text: acquisition error of the hold node, just before SAMPLE falls (acquired 1.5 V)
+  spec:
+    measure: hb1-1.5
+    min: -0.001
+    max: 0.001
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran hb1 FIND v(x1.hold) WHEN v(SAMPLE)=1.79 FALL=2
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v10
+  kind: spec
+  text: acquisition error of the hold node, just before SAMPLE falls (acquired 0.5 V)
+  spec:
+    measure: hb2-0.5
+    min: -0.001
+    max: 0.001
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran hb2 FIND v(x1.hold) WHEN v(SAMPLE)=1.79 FALL=3
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v11
+  kind: spec
+  text: pedestal on the hold node at 1.5 V (hold at 5.9 us minus just before SAMPLE falls)
+  spec:
+    measure: ha1-hb1
+    min: -0.01
+    max: 0.01
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas:
+    - .meas tran hb1 FIND v(x1.hold) WHEN v(SAMPLE)=1.79 FALL=2
+    - .meas tran ha1 FIND v(x1.hold) AT=5.9u
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v12
+  kind: spec
+  text: pedestal on the hold node at 0.5 V
+  spec:
+    measure: ha2-hb2
+    min: -0.01
+    max: 0.01
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas:
+    - .meas tran hb2 FIND v(x1.hold) WHEN v(SAMPLE)=1.79 FALL=3
+    - .meas tran ha2 FIND v(x1.hold) AT=11.9u
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v13
+  kind: spec
+  text: 'buffer error in hold at 1.5 V: OUT - hold at 5.9 us'
+  spec:
+    measure: bo1
+    min: -0.01
+    max: 0.01
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran bo1 FIND par('v(OUT)-v(x1.hold)') AT=5.9u
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v14
+  kind: spec
+  text: 'buffer error in hold at 0.5 V: OUT - hold at 11.9 us'
+  spec:
+    measure: bo2
+    min: -0.01
+    max: 0.01
+    analysis:
+      type: tran
+      step: 2n
+      stop: 15u
+    meas: .meas tran bo2 FIND par('v(OUT)-v(x1.hold)') AT=11.9u
+    testbench: tb_ana_sh_vrf
+  source:
+    by: agent:vrf-logicsw

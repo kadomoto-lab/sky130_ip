@@ -1,0 +1,36 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_cpu_rv32i
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  core_util: 35.0
+variables:
+  FP_PDN_MULTILAYER: false
+  RT_MAX_LAYER: met4
+  PL_TARGET_DENSITY_PCT: 45
+  EXTRA_EXCLUDED_CELLS:
+  - sky130_fd_sc_hd__clkdlybuf4s15_1
+  - sky130_fd_sc_hd__clkdlybuf4s15_2
+  - sky130_fd_sc_hd__clkdlybuf4s18_1
+  - sky130_fd_sc_hd__clkdlybuf4s18_2
+  - sky130_fd_sc_hd__clkdlybuf4s25_1
+  - sky130_fd_sc_hd__clkdlybuf4s25_2
+  - sky130_fd_sc_hd__clkdlybuf4s50_1
+  - sky130_fd_sc_hd__clkdlybuf4s50_2
+  - sky130_fd_sc_hd__dlygate4sd1_1
+  - sky130_fd_sc_hd__dlygate4sd2_1
+  - sky130_fd_sc_hd__dlygate4sd3_1
+  - sky130_fd_sc_hd__dlymetal6s2s_1
+  - sky130_fd_sc_hd__dlymetal6s4s_1
+  - sky130_fd_sc_hd__dlymetal6s6s_1
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  RUN_POST_GRT_RESIZER_TIMING: true
+  DESIGN_REPAIR_MAX_WIRE_LENGTH: 200
+  GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH: 200
+  DESIGN_REPAIR_MAX_SLEW_PCT: 55
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 45
+  DESIGN_REPAIR_MAX_CAP_PCT: 40
+  GRT_DESIGN_REPAIR_MAX_CAP_PCT: 30

@@ -1,0 +1,21 @@
+version: 1
+notes: |
+  dig_pulse_sync: single-cycle pulse clock-domain crossing (toggle based).
+  A one-cycle pulse on src_pulse toggles a flag in the source domain; the flag
+  is synchronized with two flops into the destination domain and an edge on it
+  gives a one-cycle dst_pulse. Pulses must be spaced by at least
+  ~3 destination clock cycles + 1 source cycle; src_busy is high while a
+  pulse is still in flight (back-to-back pulses while busy are lost only if
+  they come closer than that; src_busy lets the sender check).
+  Reset both domains together (src_rst_n and dst_rst_n asserted at the same
+  time, e.g. one reset through a dig_reset_sync per domain): resetting only the
+  source while its toggle flag is 1 gives a spurious dst_pulse, resetting only
+  the destination can lose or add one pulse.
+ports:
+  src_clk: {kind: clock, side: W}
+  src_rst_n: {kind: signal_in, side: W}
+  src_pulse: {kind: signal_in, side: W}
+  src_busy: {kind: signal_out, side: E}
+  dst_clk: {kind: clock, side: W}
+  dst_rst_n: {kind: signal_in, side: W}
+  dst_pulse: {kind: signal_out, side: E}

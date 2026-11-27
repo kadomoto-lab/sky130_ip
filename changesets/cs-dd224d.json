@@ -1,0 +1,85 @@
+{
+  "id": "cs-dd224d",
+  "project": "sky130_ip",
+  "title": "Harden dig_apb_regbank",
+  "reason": "LibreLane hardening of dig_apb_regbank (50 MHz)",
+  "actor": "agent:undine-cli/harden-dig_apb_regbank",
+  "created": "2026-11-23T16:24:41+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-dd224d",
+  "baseline": "sky130_ip~cs-dd224d~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-dd224d",
+    "base": "20cf918b36d77836bb9fd51e0fed8975bc80af48",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 117,
+      "zz_pilot": 19
+    },
+    "tip": "4ec033850c68252bb956352675f4be93caaebd47",
+    "ref": "refs/undine/changesets/sky130_ip/cs-dd224d",
+    "commits": 4
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_regbank",
+      "project": "sky130_ip~cs-dd224d",
+      "reused": false,
+      "job": "20261123-165152-0007"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_regbank",
+      "project": "sky130_ip~cs-dd224d",
+      "reused": false,
+      "job": "20261123-165152-001f"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T17:03:32+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_apb_regbank.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_apb_regbank.intent.yaml",
+      "libs/sky130_dig_ip/dig_apb_regbank.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__bufinv_16.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__inv_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand2_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nor4b_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o31ai_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__or3_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__or4_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__or4b_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__or4bb_1.oas"
+    ],
+    "tip": "4ec033850c68252bb956352675f4be93caaebd47"
+  },
+  "evidence": {
+    "path": "changesets/cs-dd224d/evidence",
+    "captured": "2026-11-23T17:03:29+0900",
+    "jobs": 15,
+    "bytes": 2527611981
+  }
+}

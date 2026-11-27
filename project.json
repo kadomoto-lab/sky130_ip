@@ -1,0 +1,10 @@
+{
+  "name": "sky130_ip",
+  "format": 3,
+  "pdk": "sky130A@8afc8346a57f",
+  "libraries": {
+    "sky130_ana_ip": "libs/sky130_ana_ip",
+    "sky130_dig_ip": "libs/sky130_dig_ip"
+  },
+  "created": "2026-11-23T14:24:00+0900"
+}

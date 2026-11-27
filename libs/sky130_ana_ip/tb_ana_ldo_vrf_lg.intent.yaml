@@ -1,0 +1,1016 @@
+version: 1
+notes: 'vrf-power verification specs for ana_ldo (stability vs CL / ESR / load, PSRR, dropout, overload, sequencing).
+  Limits are the verifier''s.
+
+  '
+ports: {}
+items:
+- id: lg_pm
+  kind: spec
+  text: loop PM vs CL 100p..10n, ESR 0/1 ohm, IL 0/1/10 mA (deg)
+  spec:
+    measure: phase_margin_deg
+    testbench: tb_ana_ldo_vrf_lg
+    min: 45
+    output: vout
+    input: vs
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 10
+      fstop: 1G
+    conditions:
+      tb_ana_ldo_vrf_lg/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_lg/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_lg/IL.value:
+      - '0'
+      - 1m
+      - 10m
+  source:
+    by: agent:vrf-power
+- id: lg_gm
+  kind: spec
+  text: loop GM (dB)
+  spec:
+    measure: gain_margin_db
+    testbench: tb_ana_ldo_vrf_lg
+    min: 6
+    output: vout
+    input: vs
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 10
+      fstop: 1G
+    conditions:
+      tb_ana_ldo_vrf_lg/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_lg/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_lg/IL.value:
+      - '0'
+      - 1m
+      - 10m
+  source:
+    by: agent:vrf-power
+- id: lg_ugf
+  kind: spec
+  text: loop UGF (Hz)
+  spec:
+    measure: unity_gain_freq_hz
+    testbench: tb_ana_ldo_vrf_lg
+    min: 0
+    output: vout
+    input: vs
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 10
+      fstop: 1G
+    conditions:
+      tb_ana_ldo_vrf_lg/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_lg/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_lg/IL.value:
+      - '0'
+      - 1m
+      - 10m
+  source:
+    by: agent:vrf-power
+- id: st_under
+  kind: spec
+  text: 'load step up, 100 ns edge: undershoot (mV; ana_ldo specs 1 us edges)'
+  spec:
+    measure: (vpre-vmin)*1000
+    testbench: tb_ana_ldo_vrf_step
+    max: 350
+    analysis:
+      type: tran
+      step: 5n
+      stop: 100u
+    meas:
+    - .meas tran vpre FIND v(vout) AT=19u
+    - .meas tran vmin MIN v(vout) FROM=19u TO=59u
+    - .meas tran vmid FIND v(vout) AT=59u
+    - .meas tran vmax MAX v(vout) FROM=59u TO=100u
+    - .meas tran vend FIND v(vout) AT=99u
+    - .meas tran vpk2 MAX v(vout) FROM=20.6u TO=59u
+    conditions:
+      tb_ana_ldo_vrf_step/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_step/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_step/IL.value:
+      - PWL(0 0 20u 0 20.1u 10m 60u 10m 60.1u 0)
+      - PWL(0 0 20u 0 20.1u 1m 60u 1m 60.1u 0)
+      - PWL(0 1m 20u 1m 20.1u 10m 60u 10m 60.1u 1m)
+  source:
+    by: agent:vrf-power
+- id: st_over
+  kind: spec
+  text: 'load step down, 100 ns edge: overshoot (mV)'
+  spec:
+    measure: (vmax-vmid)*1000
+    testbench: tb_ana_ldo_vrf_step
+    max: 250
+    analysis:
+      type: tran
+      step: 5n
+      stop: 100u
+    meas:
+    - .meas tran vpre FIND v(vout) AT=19u
+    - .meas tran vmin MIN v(vout) FROM=19u TO=59u
+    - .meas tran vmid FIND v(vout) AT=59u
+    - .meas tran vmax MAX v(vout) FROM=59u TO=100u
+    - .meas tran vend FIND v(vout) AT=99u
+    - .meas tran vpk2 MAX v(vout) FROM=20.6u TO=59u
+    conditions:
+      tb_ana_ldo_vrf_step/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_step/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_step/IL.value:
+      - PWL(0 0 20u 0 20.1u 10m 60u 10m 60.1u 0)
+      - PWL(0 0 20u 0 20.1u 1m 60u 1m 60.1u 0)
+      - PWL(0 1m 20u 1m 20.1u 10m 60u 10m 60.1u 1m)
+  source:
+    by: agent:vrf-power
+- id: st_ring
+  kind: spec
+  text: 'load step up: rebound above the final value after the dip (mV, ringing)'
+  spec:
+    measure: (vpk2-vmid)*1000
+    testbench: tb_ana_ldo_vrf_step
+    max: 30
+    analysis:
+      type: tran
+      step: 5n
+      stop: 100u
+    meas:
+    - .meas tran vpre FIND v(vout) AT=19u
+    - .meas tran vmin MIN v(vout) FROM=19u TO=59u
+    - .meas tran vmid FIND v(vout) AT=59u
+    - .meas tran vmax MAX v(vout) FROM=59u TO=100u
+    - .meas tran vend FIND v(vout) AT=99u
+    - .meas tran vpk2 MAX v(vout) FROM=20.6u TO=59u
+    conditions:
+      tb_ana_ldo_vrf_step/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_step/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_step/IL.value:
+      - PWL(0 0 20u 0 20.1u 10m 60u 10m 60.1u 0)
+      - PWL(0 0 20u 0 20.1u 1m 60u 1m 60.1u 0)
+      - PWL(0 1m 20u 1m 20.1u 10m 60u 10m 60.1u 1m)
+  source:
+    by: agent:vrf-power
+- id: st_settle
+  kind: spec
+  text: 'load step up: settles to 2 mV within (s after the edge)'
+  spec:
+    measure: settle(v(vout), tol=2m, from=20u, to=59u)
+    testbench: tb_ana_ldo_vrf_step
+    max: 2.0e-05
+    analysis:
+      type: tran
+      step: 5n
+      stop: 100u
+    conditions:
+      tb_ana_ldo_vrf_step/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_step/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_step/IL.value:
+      - PWL(0 0 20u 0 20.1u 10m 60u 10m 60.1u 0)
+      - PWL(0 0 20u 0 20.1u 1m 60u 1m 60.1u 0)
+      - PWL(0 1m 20u 1m 20.1u 10m 60u 10m 60.1u 1m)
+  source:
+    by: agent:vrf-power
+- id: st_vmax
+  kind: spec
+  text: 'load step, 100 ns edges: VOUT max (V; brief, < 0.2 us; <= 1.98 V with 1 us edges, ana_ldo s7b)'
+  spec:
+    measure: vmax
+    testbench: tb_ana_ldo_vrf_step
+    max: 2.05
+    analysis:
+      type: tran
+      step: 5n
+      stop: 100u
+    meas:
+    - .meas tran vpre FIND v(vout) AT=19u
+    - .meas tran vmin MIN v(vout) FROM=19u TO=59u
+    - .meas tran vmid FIND v(vout) AT=59u
+    - .meas tran vmax MAX v(vout) FROM=59u TO=100u
+    - .meas tran vend FIND v(vout) AT=99u
+    - .meas tran vpk2 MAX v(vout) FROM=20.6u TO=59u
+    conditions:
+      tb_ana_ldo_vrf_step/CL.value:
+      - 470p
+      - 1n
+      - 2.2n
+      tb_ana_ldo_vrf_step/RESR.value:
+      - 1m
+      - '1'
+      tb_ana_ldo_vrf_step/IL.value:
+      - PWL(0 0 20u 0 20.1u 10m 60u 10m 60.1u 0)
+      - PWL(0 0 20u 0 20.1u 1m 60u 1m 60.1u 0)
+      - PWL(0 1m 20u 1m 20.1u 10m 60u 10m 60.1u 1m)
+  source:
+    by: agent:vrf-power
+- id: ps_10
+  kind: spec
+  text: supply gain VIN -> VOUT at 10Hz (dB, = -PSRR; limits = documented figures)
+  spec:
+    measure: ps10
+    testbench: tb_ana_ldo_vrf_psrr
+    max: -40
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 100Meg
+    meas:
+    - .meas ac ps10 FIND vdb(vout) AT=10
+    - .meas ac ps1k FIND vdb(vout) AT=1000.0
+    - .meas ac ps10k FIND vdb(vout) AT=10000.0
+    - .meas ac ps100k FIND vdb(vout) AT=100000.0
+    - .meas ac ps1m FIND vdb(vout) AT=1000000.0
+    - .meas ac ps10m FIND vdb(vout) AT=10000000.0
+    - .meas ac psmax MAX vdb(vout)
+    conditions:
+      tb_ana_ldo_vrf_psrr/IL.value:
+      - '0'
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:vrf-power
+- id: ps_1k
+  kind: spec
+  text: supply gain VIN -> VOUT at 1kHz (dB, = -PSRR; limits = documented figures)
+  spec:
+    measure: ps1k
+    testbench: tb_ana_ldo_vrf_psrr
+    max: -40
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 100Meg
+    meas:
+    - .meas ac ps10 FIND vdb(vout) AT=10
+    - .meas ac ps1k FIND vdb(vout) AT=1000.0
+    - .meas ac ps10k FIND vdb(vout) AT=10000.0
+    - .meas ac ps100k FIND vdb(vout) AT=100000.0
+    - .meas ac ps1m FIND vdb(vout) AT=1000000.0
+    - .meas ac ps10m FIND vdb(vout) AT=10000000.0
+    - .meas ac psmax MAX vdb(vout)
+    conditions:
+      tb_ana_ldo_vrf_psrr/IL.value:
+      - '0'
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:vrf-power
+- id: ps_10k
+  kind: spec
+  text: supply gain VIN -> VOUT at 10kHz (dB, = -PSRR; limits = documented figures)
+  spec:
+    measure: ps10k
+    testbench: tb_ana_ldo_vrf_psrr
+    max: -25
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 100Meg
+    meas:
+    - .meas ac ps10 FIND vdb(vout) AT=10
+    - .meas ac ps1k FIND vdb(vout) AT=1000.0
+    - .meas ac ps10k FIND vdb(vout) AT=10000.0
+    - .meas ac ps100k FIND vdb(vout) AT=100000.0
+    - .meas ac ps1m FIND vdb(vout) AT=1000000.0
+    - .meas ac ps10m FIND vdb(vout) AT=10000000.0
+    - .meas ac psmax MAX vdb(vout)
+    conditions:
+      tb_ana_ldo_vrf_psrr/IL.value:
+      - '0'
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:vrf-power
+- id: ps_100k
+  kind: spec
+  text: supply gain VIN -> VOUT at 100kHz (dB, = -PSRR; limits = documented figures)
+  spec:
+    measure: ps100k
+    testbench: tb_ana_ldo_vrf_psrr
+    max: -10
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 100Meg
+    meas:
+    - .meas ac ps10 FIND vdb(vout) AT=10
+    - .meas ac ps1k FIND vdb(vout) AT=1000.0
+    - .meas ac ps10k FIND vdb(vout) AT=10000.0
+    - .meas ac ps100k FIND vdb(vout) AT=100000.0
+    - .meas ac ps1m FIND vdb(vout) AT=1000000.0
+    - .meas ac ps10m FIND vdb(vout) AT=10000000.0
+    - .meas ac psmax MAX vdb(vout)
+    conditions:
+      tb_ana_ldo_vrf_psrr/IL.value:
+      - '0'
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:vrf-power
+- id: ps_1m
+  kind: spec
+  text: supply gain VIN -> VOUT at 1mHz (dB, = -PSRR; limits = documented figures)
+  spec:
+    measure: ps1m
+    testbench: tb_ana_ldo_vrf_psrr
+    max: 0
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 100Meg
+    meas:
+    - .meas ac ps10 FIND vdb(vout) AT=10
+    - .meas ac ps1k FIND vdb(vout) AT=1000.0
+    - .meas ac ps10k FIND vdb(vout) AT=10000.0
+    - .meas ac ps100k FIND vdb(vout) AT=100000.0
+    - .meas ac ps1m FIND vdb(vout) AT=1000000.0
+    - .meas ac ps10m FIND vdb(vout) AT=10000000.0
+    - .meas ac psmax MAX vdb(vout)
+    conditions:
+      tb_ana_ldo_vrf_psrr/IL.value:
+      - '0'
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:vrf-power
+- id: ps_10m
+  kind: spec
+  text: supply gain VIN -> VOUT at 10mHz (dB, = -PSRR; limits = documented figures)
+  spec:
+    measure: ps10m
+    testbench: tb_ana_ldo_vrf_psrr
+    max: 2
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 100Meg
+    meas:
+    - .meas ac ps10 FIND vdb(vout) AT=10
+    - .meas ac ps1k FIND vdb(vout) AT=1000.0
+    - .meas ac ps10k FIND vdb(vout) AT=10000.0
+    - .meas ac ps100k FIND vdb(vout) AT=100000.0
+    - .meas ac ps1m FIND vdb(vout) AT=1000000.0
+    - .meas ac ps10m FIND vdb(vout) AT=10000000.0
+    - .meas ac psmax MAX vdb(vout)
+    conditions:
+      tb_ana_ldo_vrf_psrr/IL.value:
+      - '0'
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:vrf-power
+- id: ps_max
+  kind: spec
+  text: supply gain maximum over 1 Hz..100 MHz (dB; peaks ~+1.4 dB at 10 mA, documented)
+  spec:
+    measure: psmax
+    testbench: tb_ana_ldo_vrf_psrr
+    max: 2
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 100Meg
+    meas:
+    - .meas ac ps10 FIND vdb(vout) AT=10
+    - .meas ac ps1k FIND vdb(vout) AT=1000.0
+    - .meas ac ps10k FIND vdb(vout) AT=10000.0
+    - .meas ac ps100k FIND vdb(vout) AT=100000.0
+    - .meas ac ps1m FIND vdb(vout) AT=1000000.0
+    - .meas ac ps10m FIND vdb(vout) AT=10000000.0
+    - .meas ac psmax MAX vdb(vout)
+    conditions:
+      tb_ana_ldo_vrf_psrr/IL.value:
+      - '0'
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:vrf-power
+- id: dr
+  kind: spec
+  text: 'dropout: VIN - 1.782 V where VOUT is 1 % low (V)'
+  spec:
+    measure: vin1p-1.782
+    testbench: tb_ana_ldo_vrf_drop
+    max: 1.2
+    analysis:
+      type: dc
+      source: Vin
+      start: 1.8
+      stop: 3.6
+      step: 0.005
+    meas:
+    - .meas dc vnom FIND v(vout) AT=3.3
+    - .meas dc vin1p WHEN v(vout)=1.782 RISE=1
+    conditions:
+      tb_ana_ldo_vrf_drop/IL.value:
+      - 1m
+      - 10m
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:vrf-power
+- id: il_v50
+  kind: spec
+  text: VOUT at 10 mA load (V; at 50 mA the current limit, 29..48 mA, has taken over)
+  spec:
+    measure: v10
+    testbench: tb_ana_ldo_vrf_ilim
+    min: 1.78
+    max: 1.82
+    analysis:
+      type: dc
+      source: IL
+      start: 0
+      stop: 0.4
+      step: 0.001
+    meas:
+    - .meas dc v10 FIND v(vout) AT=10m
+    - .meas dc v50 FIND v(vout) AT=50m
+    - .meas dc v100 FIND v(vout) AT=100m
+    - .meas dc i1p WHEN v(vout)=1.782 FALL=1
+    - .meas dc i17 WHEN v(vout)=1.7 FALL=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: il_1p
+  kind: spec
+  text: load current where VOUT falls 1 % (A)
+  spec:
+    measure: i1p
+    testbench: tb_ana_ldo_vrf_ilim
+    min: 0.01
+    analysis:
+      type: dc
+      source: IL
+      start: 0
+      stop: 0.4
+      step: 0.001
+    meas:
+    - .meas dc v10 FIND v(vout) AT=10m
+    - .meas dc v50 FIND v(vout) AT=50m
+    - .meas dc v100 FIND v(vout) AT=100m
+    - .meas dc i1p WHEN v(vout)=1.782 FALL=1
+    - .meas dc i17 WHEN v(vout)=1.7 FALL=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: il_17
+  kind: spec
+  text: load current where VOUT falls to 1.7 V (A)
+  spec:
+    measure: i17
+    testbench: tb_ana_ldo_vrf_ilim
+    min: 0.01
+    analysis:
+      type: dc
+      source: IL
+      start: 0
+      stop: 0.4
+      step: 0.001
+    meas:
+    - .meas dc v10 FIND v(vout) AT=10m
+    - .meas dc v50 FIND v(vout) AT=50m
+    - .meas dc v100 FIND v(vout) AT=100m
+    - .meas dc i1p WHEN v(vout)=1.782 FALL=1
+    - .meas dc i17 WHEN v(vout)=1.7 FALL=1
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sc
+  kind: spec
+  text: short-circuit current at VIN 3.6 V (A, no current limit)
+  spec:
+    measure: isc
+    testbench: tb_ana_ldo_vrf_sc
+    max: 0.1
+    analysis:
+      type: dc
+      source: Vin
+      start: 3.59
+      stop: 3.61
+      step: 0.01
+    meas:
+    - .meas dc isc FIND i(vsc) AT=3.6
+    - .meas dc iin FIND i(vin) AT=3.6
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: leak
+  kind: spec
+  text: 'unbiased (IBIAS = VREF = 0): current the LDO sources into VOUT held at 1.8 V (divider fed by Vs), VIN 3.6
+    V (A)'
+  spec:
+    measure: ilk
+    testbench: tb_ana_ldo_vrf_leak
+    max: 1.0e-06
+    analysis:
+      type: dc
+      source: Vin
+      start: 3.59
+      stop: 3.61
+      step: 0.01
+    meas:
+    - .meas dc ilk FIND i(vo) AT=3.6
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sq_vinrate
+  kind: spec
+  text: 'VIN ramp 0 -> 3.3 V (100 ns / 1 / 10 / 100 us) with VREF / IBIAS up: VOUT max'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_fastvin
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    conditions:
+      tb_ana_ldo_vrf_seq_fastvin/Vin.value:
+      - PWL(0 0 0 0 100n 3.3)
+      - PWL(0 0 0 0 1u 3.3)
+      - PWL(0 0 0 0 10u 3.3)
+      - PWL(0 0 0 0 100u 3.3)
+      tb_ana_ldo_vrf_seq_fastvin/RL.value:
+      - 1.8Meg
+      - 1.8k
+  source:
+    by: agent:vrf-power
+- id: sq_vinfirst
+  kind: spec
+  text: 'sequence vinfirst: VOUT maximum (V, 1.8 Meg load, 1 nF)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_vinfirst
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sqe_vinfirst
+  kind: spec
+  text: 'sequence vinfirst: VOUT at 245 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_ldo_vrf_seq_vinfirst
+    min: 1.75
+    max: 1.85
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sq_reffirst
+  kind: spec
+  text: 'sequence reffirst: VOUT maximum (V, 1.8 Meg load, 1 nF)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_reffirst
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sqe_reffirst
+  kind: spec
+  text: 'sequence reffirst: VOUT at 245 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_ldo_vrf_seq_reffirst
+    min: 1.75
+    max: 1.85
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sq_together
+  kind: spec
+  text: 'sequence together: VOUT maximum (V, 1.8 Meg load, 1 nF)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_together
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sqe_together
+  kind: spec
+  text: 'sequence together: VOUT at 245 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_ldo_vrf_seq_together
+    min: 1.75
+    max: 1.85
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sq_refloss
+  kind: spec
+  text: 'sequence refloss: VOUT maximum (V, 1.8 Meg load, 1 nF)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_refloss
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sqe_refloss
+  kind: spec
+  text: 'sequence refloss: VOUT at 245 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_ldo_vrf_seq_refloss
+    max: 1.85
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sq_ibfirst
+  kind: spec
+  text: 'sequence ibfirst: VOUT maximum (V, 1.8 Meg load, 1 nF)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_ibfirst
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sqe_ibfirst
+  kind: spec
+  text: 'sequence ibfirst: VOUT at 245 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_ldo_vrf_seq_ibfirst
+    min: 1.75
+    max: 1.85
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sq_vreffirst
+  kind: spec
+  text: 'sequence vreffirst: VOUT maximum (V, 1.8 Meg load, 1 nF)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_vreffirst
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sqe_vreffirst
+  kind: spec
+  text: 'sequence vreffirst: VOUT at 245 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_ldo_vrf_seq_vreffirst
+    min: 1.75
+    max: 1.85
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sq_fastvin
+  kind: spec
+  text: 'sequence fastvin: VOUT maximum (V, 1.8 Meg load, 1 nF)'
+  spec:
+    measure: vmx
+    testbench: tb_ana_ldo_vrf_seq_fastvin
+    max: 1.98
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power
+- id: sqe_fastvin
+  kind: spec
+  text: 'sequence fastvin: VOUT at 245 us (V)'
+  spec:
+    measure: vend
+    testbench: tb_ana_ldo_vrf_seq_fastvin
+    min: 1.75
+    max: 1.85
+    analysis:
+      type: tran
+      step: 20n
+      stop: 250u
+    meas:
+    - .meas tran vmx MAX v(vout)
+    - .meas tran vend FIND v(vout) AT=245u
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:vrf-power

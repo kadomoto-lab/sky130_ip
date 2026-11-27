@@ -1,0 +1,60 @@
+version: 1
+notes: 'vrf-timing: ana_vref_div tap accuracy and buffer offset (mismatch MC)'
+ports: {}
+supplies: {}
+items:
+- id: e75
+  kind: spec
+  text: OUT75 error (%)
+  spec:
+    measure: (a/0.9-1)*100
+    min: -0.5
+    max: 0.5
+    testbench: tb_ana_vref_div_vrf_dc
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: e50
+  kind: spec
+  text: OUT50 error (%)
+  spec:
+    measure: (b/0.6-1)*100
+    min: -0.5
+    max: 0.5
+    testbench: tb_ana_vref_div_vrf_dc
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: e25
+  kind: spec
+  text: OUT25 error (%)
+  spec:
+    measure: (c/0.3-1)*100
+    min: -0.5
+    max: 0.5
+    testbench: tb_ana_vref_div_vrf_dc
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: r50
+  kind: spec
+  text: OUT50 / ladder top ratio error (resistors only, %)
+  spec:
+    measure: (b/top/0.5-1)*100
+    min: -0.5
+    max: 0.5
+    testbench: tb_ana_vref_div_vrf_dc
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: vos
+  kind: spec
+  text: buffer offset top - VREF (mV)
+  spec:
+    measure: (top-1.2)*1000
+    min: -5
+    max: 5
+    testbench: tb_ana_vref_div_vrf_dc
+    missing: fail
+  source:
+    by: agent:vrf-timing

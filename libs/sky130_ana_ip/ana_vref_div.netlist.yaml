@@ -1,0 +1,59 @@
+version: 1
+ports:
+- {name: VDD, type: iopin}
+- {name: VSS, type: iopin}
+- {name: VREF, type: ipin}
+- {name: OUT75, type: opin}
+- {name: OUT50, type: opin}
+- {name: OUT25, type: opin}
+instances:
+  RB:
+    symbol: sky130_fd_pr/res_xhigh_po_0p35.sym
+    props: {L: '50', model: res_xhigh_po_0p35, mult: '1', spiceprefix: X}
+    pins: {M: ibn, P: VDD, B: VSS}
+  MNB:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '2', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: ibn, G: ibn, S: VSS, B: VSS}
+  XA:
+    symbol: sky130_ana_ip/ana_bgr_amp.sym
+    props: {}
+    pins: {VDD: VDD, VSS: VSS, INP: top, INN: VREF, IBN: ibn, OUT: o1}
+  M6:
+    symbol: sky130_fd_pr/pfet_01v8_lvt.sym
+    props: {L: '1', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8_lvt,
+      mult: '2', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: top, G: o1, S: VDD, B: VDD}
+  M7:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '2', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '2', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: top, G: ibn, S: VSS, B: VSS}
+  RZ:
+    symbol: sky130_fd_pr/res_xhigh_po_0p35.sym
+    props: {L: '6', model: res_xhigh_po_0p35, mult: '1', spiceprefix: X}
+    pins: {M: cz, P: top, B: VSS}
+  CC:
+    symbol: sky130_fd_pr/cap_mim_m3_1.sym
+    props: {L: '32', MF: '1', W: '32', model: cap_mim_m3_1, spiceprefix: X}
+    pins: {c0: cz, c1: o1}
+  R4:
+    symbol: sky130_fd_pr/res_xhigh_po_5p73.sym
+    props: {L: '330', model: res_xhigh_po_5p73, mult: '1', spiceprefix: X}
+    pins: {M: OUT75, P: top, B: VSS}
+  R3:
+    symbol: sky130_fd_pr/res_xhigh_po_5p73.sym
+    props: {L: '330', model: res_xhigh_po_5p73, mult: '1', spiceprefix: X}
+    pins: {M: OUT50, P: OUT75, B: VSS}
+  R2:
+    symbol: sky130_fd_pr/res_xhigh_po_5p73.sym
+    props: {L: '330', model: res_xhigh_po_5p73, mult: '1', spiceprefix: X}
+    pins: {M: OUT25, P: OUT50, B: VSS}
+  R1:
+    symbol: sky130_fd_pr/res_xhigh_po_5p73.sym
+    props: {L: '330', model: res_xhigh_po_5p73, mult: '1', spiceprefix: X}
+    pins: {M: VSS, P: OUT25, B: VSS}

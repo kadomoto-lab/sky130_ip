@@ -1,0 +1,26 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_apb_bridge
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  die_area_um:
+  - 0.0
+  - 0.0
+  - 250.0
+  - 150.0
+variables:
+  RT_MAX_LAYER: met4
+  FP_PDN_MULTILAYER: false
+  FP_PDN_VPITCH: 25
+  FP_PDN_VOFFSET: 5
+  FP_PDN_VWIDTH: 1.6
+  PL_TARGET_DENSITY_PCT: 45
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  DESIGN_REPAIR_MAX_SLEW_PCT: 40
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 30
+  DESIGN_REPAIR_MAX_WIRE_LENGTH: 120
+  RSZ_CORNERS:
+  - max_ss_100C_1v60

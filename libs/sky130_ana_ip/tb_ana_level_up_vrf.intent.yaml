@@ -1,0 +1,126 @@
+version: 1
+notes: 'vrf-logicsw: ana_level_up stress (VDDH 3.63 V) and low-VDD function'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: IN rise -> OUT rise (VDDH/2)
+  spec:
+    measure: tr
+    max: 1.0e-09
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tr TRIG v(P01) VAL=0.5 RISE=2 TARG v(ONRM) VAL=0.5 RISE=2
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v2
+  kind: spec
+  text: IN fall -> OUT fall
+  spec:
+    measure: tf
+    max: 1.0e-09
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    missing: fail
+    meas: .meas tran tf TRIG v(P01) VAL=0.5 FALL=2 TARG v(ONRM) VAL=0.5 FALL=2
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v3
+  kind: spec
+  text: OUT high minus VDDH
+  spec:
+    measure: voh
+    min: -0.05
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran voh FIND par('v(OUT)-v(VDDH)') AT=34n
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v4
+  kind: spec
+  text: OUT low
+  spec:
+    measure: vol
+    max: 0.05
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran vol FIND v(OUT) AT=39n
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v5
+  kind: spec
+  text: max node voltage on the 1.8 V devices (IN, inb, inbuf, VDD)
+  spec:
+    measure: max(mx_in, mx_inb, mx_inbuf, mx_vdd)
+    max: 1.95
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas:
+    - .meas tran mx_in MAX v(IN)
+    - .meas tran mx_inb MAX v(x1.inb)
+    - .meas tran mx_inbuf MAX v(x1.inbuf)
+    - .meas tran mx_vdd MAX v(VDD)
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v6
+  kind: spec
+  text: min node voltage on the 1.8 V devices
+  spec:
+    measure: min(mn_in, mn_inb, mn_inbuf)
+    min: -0.15
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas:
+    - .meas tran mn_in MIN v(IN)
+    - .meas tran mn_inb MIN v(x1.inb)
+    - .meas tran mn_inbuf MIN v(x1.inbuf)
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v7
+  kind: spec
+  text: VDDH static current, IN high
+  spec:
+    measure: -ih
+    max: 1.0e-08
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran ih AVG i(Vddh) FROM=31n TO=34n
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw
+- id: v8
+  kind: spec
+  text: VDDH static current, IN low
+  spec:
+    measure: -il
+    max: 1.0e-08
+    analysis:
+      type: tran
+      step: 10p
+      stop: 40n
+    meas: .meas tran il AVG i(Vddh) FROM=21n TO=24n
+    testbench: tb_ana_level_up_vrf
+  source:
+    by: agent:vrf-logicsw

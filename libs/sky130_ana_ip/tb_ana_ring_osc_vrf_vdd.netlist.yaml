@@ -1,0 +1,97 @@
+version: 1
+ports: []
+instances:
+  Vd16:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.6'}
+    pins: {p: VD16, m: '0'}
+  CL16:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: O16, m: '0'}
+  x16:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VD16, VSS: '0', EN: VD16, OUT: O16}
+  Vd17:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.7'}
+    pins: {p: VD17, m: '0'}
+  CL17:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: O17, m: '0'}
+  x17:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VD17, VSS: '0', EN: VD17, OUT: O17}
+  Vd18:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VD18, m: '0'}
+  CL18:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: O18, m: '0'}
+  x18:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VD18, VSS: '0', EN: VD18, OUT: O18}
+  Vd19:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.9'}
+    pins: {p: VD19, m: '0'}
+  CL19:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: O19, m: '0'}
+  x19:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VD19, VSS: '0', EN: VD19, OUT: O19}
+  Vd20:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '2.0'}
+    pins: {p: VD20, m: '0'}
+  CL20:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 50f}
+    pins: {p: O20, m: '0'}
+  x20:
+    symbol: sky130_ana_ip/ana_ring_osc.sym
+    props: {}
+    pins: {VDD: VD20, VSS: '0', EN: VD20, OUT: O20}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 260n
+
+      .meas tran tp16 TRIG v(O16) VAL=0.8 RISE=1 TD=150n TARG v(O16) VAL=0.8 RISE=11 TD=150n
+
+      .meas tran th16 TRIG v(O16) VAL=0.8 RISE=1 TD=150n TARG v(O16) VAL=0.8 FALL=1 TD=150n
+
+      .meas tran id16 AVG i(Vd16) FROM=150n TO=250n
+
+      .meas tran tp17 TRIG v(O17) VAL=0.85 RISE=1 TD=150n TARG v(O17) VAL=0.85 RISE=11 TD=150n
+
+      .meas tran th17 TRIG v(O17) VAL=0.85 RISE=1 TD=150n TARG v(O17) VAL=0.85 FALL=1 TD=150n
+
+      .meas tran id17 AVG i(Vd17) FROM=150n TO=250n
+
+      .meas tran tp18 TRIG v(O18) VAL=0.9 RISE=1 TD=150n TARG v(O18) VAL=0.9 RISE=11 TD=150n
+
+      .meas tran th18 TRIG v(O18) VAL=0.9 RISE=1 TD=150n TARG v(O18) VAL=0.9 FALL=1 TD=150n
+
+      .meas tran id18 AVG i(Vd18) FROM=150n TO=250n
+
+      .meas tran tp19 TRIG v(O19) VAL=0.95 RISE=1 TD=150n TARG v(O19) VAL=0.95 RISE=11 TD=150n
+
+      .meas tran th19 TRIG v(O19) VAL=0.95 RISE=1 TD=150n TARG v(O19) VAL=0.95 FALL=1 TD=150n
+
+      .meas tran id19 AVG i(Vd19) FROM=150n TO=250n
+
+      .meas tran tp20 TRIG v(O20) VAL=1 RISE=1 TD=150n TARG v(O20) VAL=1 RISE=11 TD=150n
+
+      .meas tran th20 TRIG v(O20) VAL=1 RISE=1 TD=150n TARG v(O20) VAL=1 FALL=1 TD=150n
+
+      .meas tran id20 AVG i(Vd20) FROM=150n TO=250n'}

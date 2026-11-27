@@ -1,0 +1,233 @@
+version: 1
+notes: |
+  Reference fractions: OUT75 / OUT50 / OUT25 = 3/4, 1/2, 1/4 of VREF (VREF 0.8..1.3 V, VDD 1.6..2.0 V). VREF drives only
+  the gate of a unity-gain buffer (ana_bgr_amp, ~8 uA tail, plus a PMOS common-source output stage, Miller 2 pF with
+  nulling resistor; bias from VDD through RB), so it can sit on a high-impedance reference such as ana_bgr. The buffer
+  output (node top) drives a ladder of 4 equal xhigh_po_5p73 units (L = 330 um, ~115 kOhm each, ~2.6 uA at 1.2 V).
+  The taps are NOT buffered: output resistance ~86 kOhm (OUT25 / OUT75) and ~115 kOhm (OUT50); use them for gates,
+  comparator inputs, or add a buffer. Supply current ~23 uA.
+  ACCURACY: nominal ratio errors are <= 0.2 percent (corners x temps). With device mismatch (Monte Carlo, 100 runs, tt) the
+  ladder units (5.73 um wide, ~1900 um^2 each: 0.08 percent sigma per unit in the PDK model) and the buffer offset
+  (~1.3 mV sigma, i.e. 0.11 percent of VREF on every tap) give: OUT75 / OUT50 / OUT25 error sigma 0.11 / 0.11 / 0.12 percent (worst of 100 runs 0.39 percent), the ladder ratio alone 0.04 percent, buffer offset sigma 1.3 mV (worst 4.3 mV): 3 sigma ~0.35 percent, within the 0.5 percent spec (s11, judged with mismatch).
+  An earlier version used 0.35 x 20 um units (1.3 percent sigma each: OUT25 sigma 1.1 percent). Lay the four units out
+  interleaved / common-centroid with dummies, same orientation.
+  DYNAMICS: the buffer is stable with 0.2..10 pF per tap (closed-loop peaking <= 0.4 dB); after a 0.2 V VREF step its
+  output overshoots 0.3 mV at most (spec s10). The taps settle with the ladder RC: 0.1 percent in ~0.3 us with
+  0.2 pF per tap, but ~10..12 us with 10 pF per tap (time constant ~1.6 us).
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  VREF:
+    kind: signal_in
+    side: W
+  OUT75:
+    kind: signal_out
+    side: E
+  OUT50:
+    kind: signal_out
+    side: E
+  OUT25:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: OUT50 = VREF/2 within 0.5 % (VREF 1.2 V, nominal)
+  spec:
+    measure: abs(a50/0.6-1)*100
+    testbench: tb_ana_vref_div
+    max: 0.5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s2
+  kind: spec
+  text: OUT75 = 3 VREF/4 within 0.5 % (nominal)
+  spec:
+    measure: abs(a75/0.9-1)*100
+    testbench: tb_ana_vref_div
+    max: 0.5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s3
+  kind: spec
+  text: OUT25 = VREF/4 within 0.5 % (nominal)
+  spec:
+    measure: abs(a25/0.3-1)*100
+    testbench: tb_ana_vref_div
+    max: 0.5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s4
+  kind: spec
+  text: 'VREF 0.8 V: OUT75 / OUT25 within 0.5 % of 0.6 / 0.2 V'
+  spec:
+    measure: max(abs(b75/0.6-1), abs(b25/0.2-1))*100
+    testbench: tb_ana_vref_div
+    max: 0.5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s5
+  kind: spec
+  text: 'VREF 1.3 V: OUT75 / OUT25 within 0.5 % of 0.975 / 0.325 V'
+  spec:
+    measure: max(abs(c75/0.975-1), abs(c25/0.325-1))*100
+    testbench: tb_ana_vref_div
+    max: 0.5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s6
+  kind: spec
+  text: OUT50 output resistance under 130 kOhm
+  spec:
+    measure: (vhi-vlo)/2e-6
+    testbench: tb_ana_vref_div_rout
+    max: 130000.0
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s7
+  kind: spec
+  text: VREF input current under 1 nA
+  spec:
+    measure: abs(iref)
+    testbench: tb_ana_vref_div
+    max: 1.0e-09
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s8
+  kind: spec
+  text: supply current under 40 uA
+  spec:
+    measure: -idd
+    testbench: tb_ana_vref_div
+    max: 4.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s9
+  kind: spec
+  text: OUT50 settles to 0.1 % within 10 us of a 1.0 -> 1.2 V VREF step (0.2 pF per tap)
+  spec:
+    measure: settle(v(o50), tol=0.6m, from=10.01u)
+    testbench: tb_ana_vref_div_step
+    max: 1.0e-05
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s10
+  kind: spec
+  text: 'buffer stable: buffer output (top) overshoot after the 0.2 V VREF step (1.0 -> 1.2 V, 0.2 pF per tap) under
+    20 mV (10 % of the step)'
+  spec:
+    measure: (tmx-tfin)*1000
+    testbench: tb_ana_vref_div_step
+    max: 20
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref
+- id: s11
+  kind: spec
+  text: 'worst tap error |OUT75/0.9|, |OUT50/0.6|, |OUT25/0.3| - 1 under 0.5 % INCLUDING MISMATCH: judge with check_specs
+    mismatch {runs: 100} at tt, yield 100 % (worst of 100 runs 0.39 percent)'
+  spec:
+    measure: max(abs(a75/0.9-1), abs(a50/0.6-1), abs(a25/0.3-1))*100
+    testbench: tb_ana_vref_div
+    max: 0.5
+    corners:
+    - tt
+    - ss
+    - ff
+  source:
+    by: agent:ana-ref
+- id: s12
+  kind: spec
+  text: 'buffer offset |top - VREF| under 5 mV (judge with mismatch {runs: 100}: sigma ~1.3 mV)'
+  spec:
+    measure: abs(top-1.2)*1000
+    testbench: tb_ana_vref_div
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+  source:
+    by: agent:ana-ref

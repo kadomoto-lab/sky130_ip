@@ -1,0 +1,10 @@
+*.oas diff=undine-layout
+*.gds diff=undine-layout
+*.sch merge=undine
+*.sym merge=undine
+*.oas merge=undine
+*.netlist.yaml merge=undine
+*.intent.yaml merge=undine
+history/*.jsonl merge=undine
+project.json merge=undine
+undine.lock merge=undine

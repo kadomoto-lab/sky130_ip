@@ -1,0 +1,49 @@
+version: 1
+notes: 'vrf-timing: ana_rosc_cmp offset at the two oscillator thresholds'
+ports: {}
+supplies: {}
+items:
+- id: osH
+  kind: spec
+  text: offset at INN 1.08 V (mean of up / down trips)
+  spec:
+    measure: (vuH+vdH)/2
+    min: -0.03
+    max: 0.03
+    testbench: tb_ana_rosc_cmp_vrf_os
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: hyH
+  kind: spec
+  text: trip difference up - down at INN 1.08 V
+  spec:
+    measure: vuH-vdH
+    min: -0.005
+    max: 0.005
+    testbench: tb_ana_rosc_cmp_vrf_os
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: osL
+  kind: spec
+  text: offset at INN 0.72 V (mean of up / down trips)
+  spec:
+    measure: (vuL+vdL)/2
+    min: -0.03
+    max: 0.03
+    testbench: tb_ana_rosc_cmp_vrf_os
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: hyL
+  kind: spec
+  text: trip difference up - down at INN 0.72 V
+  spec:
+    measure: vuL-vdL
+    min: -0.005
+    max: 0.005
+    testbench: tb_ana_rosc_cmp_vrf_os
+    missing: fail
+  source:
+    by: agent:vrf-timing

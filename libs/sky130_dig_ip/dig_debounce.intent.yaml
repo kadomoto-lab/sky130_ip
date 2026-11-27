@@ -1,0 +1,16 @@
+version: 1
+notes: |
+  dig_debounce: switch / button debouncer.
+  din (asynchronous) is synchronized with two flops, then dout follows it only
+  after the synchronized input has been stable for COUNT consecutive samples.
+  Samples are taken on clock cycles with tick = 1 (tie tick to 1 to sample
+  every clk; drive it from dig_clk_div.tick for millisecond debounce times).
+  rise / fall are one-cycle pulses when dout changes.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  tick: {kind: signal_in, side: W}
+  din: {kind: signal_in, side: W}
+  dout: {kind: signal_out, side: E}
+  rise: {kind: signal_out, side: E}
+  fall: {kind: signal_out, side: E}

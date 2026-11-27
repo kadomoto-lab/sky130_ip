@@ -1,0 +1,21 @@
+version: 1
+notes: 'vrf-logicsw: ana_comp_strongarm offset vs CM'
+ports: {}
+supplies: {}
+items:
+- id: v1
+  kind: spec
+  text: 'offset: INP-INN where OUTP first goes high (ramp -25 .. +25 mV)'
+  spec:
+    measure: vos
+    min: -0.015
+    max: 0.015
+    missing: fail
+    analysis:
+      type: tran
+      step: 50p
+      stop: 4.1u
+    meas: .meas tran vos FIND par('v(INP)-v(INN)') WHEN v(OUTP)=0.9 RISE=1 TD=60n
+    testbench: tb_ana_comp_strongarm_vrf_os
+  source:
+    by: agent:vrf-logicsw

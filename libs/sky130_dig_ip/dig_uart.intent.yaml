@@ -1,0 +1,44 @@
+version: 1
+notes: |
+  dig_uart: 8N1 UART core with 16x oversampling and TX / RX FIFOs
+  (dig_comms_fifo, DEPTH entries each).
+
+    baud = f_clk / (16 * (baud_div + 1)); baud_div >= 1 recommended.
+    e.g. 50 MHz: baud_div = 26 -> 115741 Bd (+0.5 %), 325 -> 9585 Bd.
+    baud_div may change at any time: the prescaler ends its current tick as
+    soon as its count is >= baud_div, so lowering it mid-frame only distorts
+    the bit in progress (no 2^16-clk stall). Change it while idle for clean frames.
+  TX: while tx_en = 1 and the TX FIFO is not empty, frames are sent back to
+    back (start bit, 8 data bits LSB first, 1 stop bit). txd idles high.
+  RX: rxd is synchronized (2 FF). A falling edge starts a frame; the start
+    bit is re-checked at its middle (8 ticks; a glitch returns to idle), data
+    and stop bits are sampled at their middle (every 16 ticks). A valid frame
+    is pushed into the RX FIFO (overrun sets when it is full; the byte is
+    lost). A 0 stop bit sets frame_err and the byte is discarded; the
+    receiver then waits for rxd high (break) before looking for a new start.
+  FIFO interface: tx_push writes tx_wdata (ignored when tx_full); rx_rdata
+    shows the oldest byte while rx_empty = 0, rx_pop removes it.
+  frame_err / overrun are sticky; clear them with frame_err_clr / overrun_clr.
+  Test: tb_dig_uart. Uses two dig_comms_fifo. Parameter DEPTH (default 8, power of 2).
+  Single clock clk (rising edge), asynchronous active-low reset rst_n.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  baud_div: {kind: signal_in, side: W}
+  tx_en: {kind: signal_in, side: W}
+  rx_en: {kind: signal_in, side: W}
+  tx_wdata: {kind: signal_in, side: W}
+  tx_push: {kind: signal_in, side: W}
+  tx_full: {kind: signal_out, side: E}
+  tx_empty: {kind: signal_out, side: E}
+  tx_idle: {kind: signal_out, side: E}
+  rx_rdata: {kind: signal_out, side: E}
+  rx_pop: {kind: signal_in, side: W}
+  rx_empty: {kind: signal_out, side: E}
+  rx_full: {kind: signal_out, side: E}
+  frame_err: {kind: signal_out, side: E}
+  overrun: {kind: signal_out, side: E}
+  frame_err_clr: {kind: signal_in, side: W}
+  overrun_clr: {kind: signal_in, side: W}
+  txd: {kind: signal_out, side: E}
+  rxd: {kind: signal_in, side: W}

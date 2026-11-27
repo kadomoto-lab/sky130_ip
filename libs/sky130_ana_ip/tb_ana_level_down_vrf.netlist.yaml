@@ -1,0 +1,37 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vinh:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '3.63'}
+    pins: {p: VINH, m: '0'}
+  Vp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1 5n 100p 100p 10n 20n)}
+    pins: {p: P01, m: '0'}
+  Bin:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(P01)*v(VINH), VAR: V}
+    pins: {p: IN, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: OUT, m: '0'}
+  Bon:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(OUT)/v(VDD), VAR: V}
+    pins: {p: ONRM, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_level_down.sym
+    props: {}
+    pins: {VDD: VDD, IN: IN, OUT: OUT, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 40n
+
+      .save all'}

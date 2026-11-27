@@ -1,0 +1,40 @@
+version: 1
+notes: |
+  dig_apb_i2c_master: APB3 wrapper around dig_i2c_master.
+
+  Register map (byte offsets, 32-bit registers, pready = 1, pslverr = 0):
+    0x00 PRESCALE RW [15:0] quarter SCL period - 1 (f_SCL ~ f_clk/(4*(PRESCALE+1)))
+                    reset 124 (~99 kHz at 50 MHz); Fast-mode needs
+                    (PRESCALE+1)/f_clk >= 0.65 us (tLOW = 2 quarters >= 1.3 us),
+                    e.g. 32 -> ~360 kHz at 50 MHz (400 kHz is not reachable in spec)
+    0x04 CTRL     RW [0] EN (commands accepted) [1] IRQ_EN
+    0x08 CMD      W  [0] STA [1] STO [2] WR [3] RD [4] NACK (ACK value sent after RD)
+                     starts the command when EN = 1 and BUSY = 0 (else ignored);
+                     also clears DONE. Reads 0.
+    0x0C TXDATA   RW [7:0] byte sent by a WR command
+    0x10 RXDATA   R  [7:0] byte received by the last RD command
+    0x14 STATUS   R  [0] BUSY [1] RX_NACK (ACK bit read after the last WR: 1 = NACK)
+                  RW1C [2] ARB_LOST [3] DONE (command finished)
+    irq = IRQ_EN & (DONE | ARB_LOST)  (level)
+  A CMD accepted in the clk in which the previous command finishes leaves DONE
+  clear (it belongs to the new command); ARB_LOST of the finished command is
+  still set (sticky, W1C only). Parameter FILT: input glitch filter of the
+  core (clk), FILT / f_clk >= 50 ns for Fast-mode.
+  Test: tb_dig_apb_i2c_master, tb_dig_i2c_apb_interop, tb_dig_apb_i2c_cmd_race (with dig_i2c_slave). Parameter FILT (default 4).
+  Single clock clk (rising edge), asynchronous active-low reset rst_n.
+ports:
+  clk: {kind: clock, side: W}
+  rst_n: {kind: signal_in, side: W}
+  psel: {kind: signal_in, side: W}
+  penable: {kind: signal_in, side: W}
+  pwrite: {kind: signal_in, side: W}
+  paddr: {kind: signal_in, side: W}
+  pwdata: {kind: signal_in, side: W}
+  prdata: {kind: signal_out, side: E}
+  pready: {kind: signal_out, side: E}
+  pslverr: {kind: signal_out, side: E}
+  irq: {kind: signal_out, side: E}
+  scl_i: {kind: signal_in, side: W}
+  scl_o_en: {kind: signal_out, side: E}
+  sda_i: {kind: signal_in, side: W}
+  sda_o_en: {kind: signal_out, side: E}

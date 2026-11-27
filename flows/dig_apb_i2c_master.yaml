@@ -1,0 +1,28 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_apb_i2c_master
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  die_area_um:
+  - 0.0
+  - 0.0
+  - 120.0
+  - 120.0
+variables:
+  RT_MAX_LAYER: met4
+  FP_PDN_MULTILAYER: false
+  FP_PDN_VPITCH: 25
+  FP_PDN_VOFFSET: 5
+  FP_PDN_VWIDTH: 1.6
+  PL_TARGET_DENSITY_PCT: 55
+  RSZ_CORNERS:
+  - nom_tt_025C_1v80
+  - nom_ss_100C_1v60
+  - max_ss_100C_1v60
+  - nom_ff_n40C_1v95
+  DESIGN_REPAIR_MAX_SLEW_PCT: 50
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 40

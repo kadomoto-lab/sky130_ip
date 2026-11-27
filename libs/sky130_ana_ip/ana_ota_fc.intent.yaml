@@ -1,0 +1,217 @@
+version: 1
+notes: 'Folded-cascode OTA with an LVT pMOS input pair (input range includes ground), nMOS folding sinks with nMOS
+  cascodes, low-voltage cascode pMOS mirror load; single-ended output.
+
+  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source); the cascode biases are generated inside. Tail
+  30 uA, folding sinks 25 uA, output branches 10 uA each; supply 1.8 V. Specs at CL = 2 pF.
+
+  Input CM range: -0.1 V .. 0.8 V (all corners, -40..125 C): the loop gain (OUT/ERR, output held at 0.9 V) stays
+  >= 55 dB and the input pair stays saturated at -0.1 V (s7..s9). Output swing ~0.35 .. 1.45 V.
+
+  Rev. 3 (after the vrf-amps review): input pair W64 L2 (was W16 L0.5), folding sinks and their bias mirror at L2
+  (was L1), pMOS mirror W16 L2 (was W8 L1): the random offset sigma fell from 12.1 mV to 3.1 mV (Monte Carlo, tt,
+  40 runs; the small LVT pMOS pair dominated); systematic offset < 0.3 mV. The pair''s n-well stays on VDD: its
+  body effect raises |Vt|, which helps the low end of the CM range (M1 saturated while VCM + |Vt| > the folding
+  node); at the high end (0.8 V, ss -40 C) the tail source is at the edge of saturation, the loop gain still >=
+  60 dB.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  INP:
+    kind: signal_in
+    side: W
+  INN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: Open-loop DC gain at least 60 dB (2 pF, VCM 0.5 V, OUT 0.9 V)
+  spec:
+    measure: dc_gain_db
+    min: 60
+    testbench: tb_ana_ota_fc
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: Unity-gain bandwidth at least 10 MHz with 2 pF
+  spec:
+    measure: unity_gain_freq_hz
+    min: 10000000.0
+    testbench: tb_ana_ota_fc
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Phase margin at least 60 deg with 2 pF
+  spec:
+    measure: phase_margin_deg
+    min: 60
+    testbench: tb_ana_ota_fc
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: DC gain at least 55 dB with the inputs at ground (VCM 0 V, OUT 0.9 V)
+  spec:
+    measure: dc_gain_db
+    min: 55
+    testbench: tb_ana_ota_fc_vcm0
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: Supply current (incl. the 10 uA IBIAS) at most 100 uA
+  spec:
+    measure: -idd
+    max: 0.0001
+    testbench: tb_ana_ota_fc
+    analysis:
+      type: tran
+      step: 1n
+      stop: 200n
+    meas: .meas tran idd AVG i(Vdd) FROM=100n TO=200n
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: DC gain at least 55 dB at the top of the input range (VCM 0.8 V, OUT 0.9 V)
+  spec:
+    measure: dc_gain_db
+    min: 55
+    testbench: tb_ana_ota_fc_vcm08
+    output: OUT
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: 'CM range low end: loop gain T = OUT/ERR (unity feedback, OUT held at 0.9 V by a DC level shift) at least
+    55 dB at VCM -0.1 V'
+  spec:
+    measure: dc_gain_db
+    min: 55
+    testbench: tb_ana_ota_fc_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+    conditions:
+      tb_ana_ota_fc_fl/Vcm.value:
+      - '-0.1'
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: Input pair M1 saturated with >= 30 mV margin at VCM -0.1 V
+  spec:
+    measure: x1.xm1.vds_minus_vdsat
+    min: 0.03
+    testbench: tb_ana_ota_fc_fl
+    analysis:
+      type: op
+    conditions:
+      tb_ana_ota_fc_fl/Vcm.value:
+      - '-0.1'
+  source:
+    by: agent:ana-sig
+- id: s9
+  kind: spec
+  text: 'CM range high end: loop gain at least 55 dB at VCM 0.8 V'
+  spec:
+    measure: dc_gain_db
+    min: 55
+    testbench: tb_ana_ota_fc_fl
+    output: OUT
+    input: ERR
+    analysis:
+      type: ac
+      sweep: dec
+      points: 50
+      fstart: 1
+      fstop: 1G
+    conditions:
+      tb_ana_ota_fc_fl/Vcm.value:
+      - '0.8'
+  source:
+    by: agent:ana-sig
+- id: s10
+  kind: spec
+  text: 'Input offset v(INN) - v(INP) within +-12 mV at VCM 0.5 V (systematic < 0.3 mV; run check_specs with mismatch:
+    sigma ~3.1 mV, so the limit is ~3.7 sigma)'
+  spec:
+    measure: v(INN) - v(VCMDC)
+    min: -0.012
+    max: 0.012
+    testbench: tb_ana_ota_fc_fl
+    analysis:
+      type: op
+  source:
+    by: agent:ana-sig
+- id: s11
+  kind: spec
+  text: Common-mode gain at 10 Hz at most -10 dB (VCM 0.5 V)
+  spec:
+    measure: acm
+    max: -10
+    testbench: tb_ana_ota_fc_cmg
+    analysis:
+      type: ac
+      sweep: dec
+      points: 20
+      fstart: 1
+      fstop: 1G
+    meas: .meas ac acm FIND vdb(OUT) AT=10
+  source:
+    by: agent:ana-sig

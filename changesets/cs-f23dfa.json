@@ -1,0 +1,85 @@
+{
+  "id": "cs-f23dfa",
+  "project": "sky130_ip",
+  "title": "Harden dig_apb_uart",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_apb_uart",
+  "created": "2026-11-23T16:24:07+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-f23dfa",
+  "baseline": "sky130_ip~cs-f23dfa~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-f23dfa",
+    "base": "09cba757e18152cd617827e116fcba723a0f40c7",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "ce03ff170c3ddc395af202147c2796b8d847ec10",
+    "ref": "refs/undine/changesets/sky130_ip/cs-f23dfa",
+    "commits": 2
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_uart",
+      "project": "sky130_ip~cs-f23dfa",
+      "reused": false,
+      "job": "20261123-164632-0001"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_uart",
+      "project": "sky130_ip~cs-f23dfa",
+      "reused": false,
+      "job": "20261123-164632-001f"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T16:57:46+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_apb_uart.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_apb_uart.intent.yaml",
+      "libs/sky130_dig_ip/dig_apb_uart.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a2111oi_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a211oi_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a21bo_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__a311o_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__clkinv_4.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nand3_1.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__nor4_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o22ai_2.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__o32ai_2.oas"
+    ],
+    "tip": "ce03ff170c3ddc395af202147c2796b8d847ec10"
+  },
+  "evidence": {
+    "path": "changesets/cs-f23dfa/evidence",
+    "captured": "2026-11-23T16:57:43+0900",
+    "jobs": 13,
+    "bytes": 2383971599
+  }
+}

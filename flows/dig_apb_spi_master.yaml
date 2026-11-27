@@ -1,0 +1,22 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_apb_spi_master
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  core_util: 40.0
+variables:
+  FP_PDN_MULTILAYER: false
+  RT_MAX_LAYER: met4
+  PL_TARGET_DENSITY_PCT: 50
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  DESIGN_REPAIR_MAX_SLEW_PCT: 50
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 50
+  MAX_FANOUT_CONSTRAINT: 8
+  CTS_SINK_CLUSTERING_SIZE: 8
+  RSZ_CORNERS:
+  - nom_ss_100C_1v60
+  - max_ss_100C_1v60
+  - min_ss_100C_1v60

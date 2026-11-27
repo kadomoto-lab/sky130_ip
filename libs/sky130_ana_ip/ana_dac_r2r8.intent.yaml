@@ -1,0 +1,157 @@
+version: 1
+notes: '8-bit R-2R voltage DAC: unit resistor res_xhigh_po_2p85 L = 137 um (~96 kOhm; 2R = two units in series),
+  each 2R leg switched between VREFP (D = 1) and VREFN (D = 0) by a CMOS inverter-type switch (pMOS 8/0.15 to VREFP,
+  nMOS 4/0.15 to VREFN) behind a local buffer of D<k> (1.8 V logic); the 2R termination has an always-on dummy nMOS
+  switch so every 2R leg sees the same switch resistance.
+
+  OUT = VREFN + (VREFP - VREFN) * code / 256, unbuffered: output impedance = R ~ 96 kOhm (code independent); buffer
+  it (ana_vbuf) or load it only with a capacitance. VREFP <= VDD, VREFN >= VSS (VREFN near VSS: the leg nMOS switches
+  pass VREFN; VREFP near VDD: the pMOS pass VREFP). Reference current up to ~ (VREFP - VREFN) / (3 R) ~ 6 uA at
+  1.8 V. No bias.
+
+  Matching sets the resistor size: the model''s poly body mismatch is 3.47 %um / sqrt(W L) (it is in the Monte Carlo,
+  MC_MM_SWITCH), so a unit of 2.85 x 137 um has sigma ~0.18 %. Monte Carlo (tt, 40 runs): INL mean 0.16 / max 0.30
+  LSB (yield 95 % for +-0.25), DNL mean 0.19 / max 0.49 LSB (yield 80 % for +-0.25; monotonic in every run). The
+  former 0.35 x 16 um unit (sigma 1.5 %) gave DNL ~1.4 LSB (non-monotonic). Run s1 / s2 with check_specs mismatch
+  to see the yield. Area ~25 x 390 um^2.
+
+  Known limitation, major-carry glitch: the units'' poly-to-substrate capacitance (~55 fF each) delays the lower
+  bits through the ladder, while the MSB leg reaches OUT directly. 0x7F <-> 0x80 into 100 fF overshoots by ~0.23
+  V (33 LSB) and settles to 0.5 LSB in ~150 ns; into 1 pF ~70 mV; with 10 pF on OUT (an RC deglitch, tau ~1 us)
+  < 1 LSB. Load OUT with >= 10 pF (or sample it after ~200 ns) where glitches matter.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VREFP:
+    kind: bias_in
+    side: N
+  D0:
+    kind: signal_in
+    side: W
+  D1:
+    kind: signal_in
+    side: W
+  D2:
+    kind: signal_in
+    side: W
+  D3:
+    kind: signal_in
+    side: W
+  D4:
+    kind: signal_in
+    side: W
+  D5:
+    kind: signal_in
+    side: W
+  D6:
+    kind: signal_in
+    side: W
+  D7:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VREFN:
+    kind: bias_in
+    side: S
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: INL (endpoint fit, DC sweep of all 256 codes) within +-0.25 LSB
+  spec:
+    measure: inl
+    max: 0.25
+    testbench: tb_ana_dac_r2r8
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: DNL (all 256 codes) within +-0.25 LSB
+  spec:
+    measure: dnl
+    max: 0.25
+    testbench: tb_ana_dac_r2r8
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Full-scale (code 255) within 2 LSB of VREFN + 255/256 (VREFP - VREFN)
+  spec:
+    measure: abs(fserr)
+    max: 2.0
+    testbench: tb_ana_dac_r2r8
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Output impedance (code 0x80) between 70 and 120 kOhm
+  spec:
+    measure: (v1-v0)/1e-6
+    min: 70000.0
+    max: 120000.0
+    testbench: tb_ana_dac_r2r8_zout
+    analysis:
+      type: dc
+      source: Iout
+      start: 0
+      stop: 1.0e-06
+      step: 1.0e-06
+    meas:
+    - .meas dc v0 FIND v(OUT) AT=0
+    - .meas dc v1 FIND v(OUT) AT=1e-6
+  source:
+    by: agent:ana-sig
+- id: s5
+  kind: spec
+  text: Settling of the half-scale step 0x00 -> 0x80 into 1 pF to 0.5 LSB (3.5 mV) within 1.5 us
+  spec:
+    measure: settle(v(OUT), tol=3.5m, from=1u, to=3u)
+    max: 1.5e-06
+    testbench: tb_ana_dac_r2r8_settle
+    analysis:
+      type: tran
+      step: 2n
+      stop: 3u
+  source:
+    by: agent:ana-sig
+- id: s6
+  kind: spec
+  text: 'Major-carry glitch (0x7F <-> 0x80, 100 ps data edges, 100 fF on OUT): excursion of OUT beyond the start
+    / final levels at most 0.26 V (37 LSB) in both directions. Known limitation of the unbuffered R-2R with matched
+    (large) resistors: the MSB leg reaches OUT before the lower bits; see s8 for a 10 pF deglitch load.'
+  spec:
+    measure: max(v7f-vminu, vmaxd-v80, vmaxu-v80, v7f-vmind)
+    max: 0.26
+    testbench: tb_ana_dac_r2r8_carry
+  source:
+    by: agent:ana-sig
+- id: s7
+  kind: spec
+  text: Major-carry step 0x7F -> 0x80 into 100 fF settles to 0.5 LSB (3.5 mV) within 200 ns
+  spec:
+    measure: settle(v(OUT), tol=3.5m, from=1u, to=3u)
+    max: 2.0e-07
+    testbench: tb_ana_dac_r2r8_carry
+  source:
+    by: agent:ana-sig
+- id: s8
+  kind: spec
+  text: 'Major-carry glitch with a 10 pF deglitch capacitor on OUT (tau ~1 us): excursion beyond the start / final
+    levels within 1 LSB (7 mV)'
+  spec:
+    measure: max(v7f-vminu, vmaxd-v80, vmaxu-v80, v7f-vmind)
+    max: 0.007
+    testbench: tb_ana_dac_r2r8_carry
+    conditions:
+      tb_ana_dac_r2r8_carry/CL.value:
+      - 10p
+  source:
+    by: agent:ana-sig

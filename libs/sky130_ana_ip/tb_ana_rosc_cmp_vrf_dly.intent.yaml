@@ -1,0 +1,35 @@
+version: 1
+notes: 'vrf-timing: ana_rosc_cmp delay at the oscillator''s ramp'
+ports: {}
+supplies: {}
+items:
+- id: tdr
+  kind: spec
+  text: delay, rising ramp through 0.6 VDD
+  spec:
+    measure: tdr
+    max: 2.0e-08
+    testbench: tb_ana_rosc_cmp_vrf_dly
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: tdf
+  kind: spec
+  text: delay, falling ramp through 0.4 VDD
+  spec:
+    measure: tdf
+    max: 2.0e-08
+    testbench: tb_ana_rosc_cmp_vrf_dly
+    missing: fail
+  source:
+    by: agent:vrf-timing
+- id: tds
+  kind: spec
+  text: delay, step 1.03 -> 1.09 V (INN 1.08 V), from INP = INN
+  spec:
+    measure: tds
+    max: 5.0e-08
+    testbench: tb_ana_rosc_cmp_vrf_dly
+    missing: fail
+  source:
+    by: agent:vrf-timing

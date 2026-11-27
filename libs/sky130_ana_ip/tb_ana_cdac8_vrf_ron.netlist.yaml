@@ -1,0 +1,118 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vrp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VREFP, m: '0'}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: VIN, m: '0'}
+  Vsmp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: SAMPLE, m: '0'}
+  Vd7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: D7, m: '0'}
+  Btop:
+    symbol: devices/bsource.sym
+    props: {FUNC: v(VIN)+1m, VAR: V}
+    pins: {p: TOPX, m: '0'}
+  Vm:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: TOPX, m: TOP}
+  xdac:
+    symbol: sky130_ana_ip/ana_cdac8.sym
+    props: {}
+    pins: {VDD: VDD, VREFP: VREFP, VIN: VIN, SAMPLE: SAMPLE, D0: '0', D1: '0', D2: '0', D3: '0', D4: '0', D5: '0', D6: '0',
+      D7: D7, TOP: TOP, VREFN: '0', VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* sample-switch Ron = 1 mV / i(Vm) at VIN = 0 .. 1.8 V (step 0.1 V)
+
+      .dc Vin 0 1.8 0.05
+
+      .meas dc i0 FIND i(Vm) AT=0
+
+      .meas dc i1 FIND i(Vm) AT=0.1
+
+      .meas dc i2 FIND i(Vm) AT=0.2
+
+      .meas dc i3 FIND i(Vm) AT=0.3
+
+      .meas dc i4 FIND i(Vm) AT=0.4
+
+      .meas dc i5 FIND i(Vm) AT=0.5
+
+      .meas dc i6 FIND i(Vm) AT=0.6
+
+      .meas dc i7 FIND i(Vm) AT=0.7
+
+      .meas dc i8 FIND i(Vm) AT=0.8
+
+      .meas dc i9 FIND i(Vm) AT=0.9
+
+      .meas dc i10 FIND i(Vm) AT=1
+
+      .meas dc i11 FIND i(Vm) AT=1.1
+
+      .meas dc i12 FIND i(Vm) AT=1.2
+
+      .meas dc i13 FIND i(Vm) AT=1.3
+
+      .meas dc i14 FIND i(Vm) AT=1.4
+
+      .meas dc i15 FIND i(Vm) AT=1.5
+
+      .meas dc i16 FIND i(Vm) AT=1.6
+
+      .meas dc i17 FIND i(Vm) AT=1.7
+
+      .meas dc i18 FIND i(Vm) AT=1.8
+
+      .meas dc r0 param=''1m/i0''
+
+      .meas dc r1 param=''1m/i1''
+
+      .meas dc r2 param=''1m/i2''
+
+      .meas dc r3 param=''1m/i3''
+
+      .meas dc r4 param=''1m/i4''
+
+      .meas dc r5 param=''1m/i5''
+
+      .meas dc r6 param=''1m/i6''
+
+      .meas dc r7 param=''1m/i7''
+
+      .meas dc r8 param=''1m/i8''
+
+      .meas dc r9 param=''1m/i9''
+
+      .meas dc r10 param=''1m/i10''
+
+      .meas dc r11 param=''1m/i11''
+
+      .meas dc r12 param=''1m/i12''
+
+      .meas dc r13 param=''1m/i13''
+
+      .meas dc r14 param=''1m/i14''
+
+      .meas dc r15 param=''1m/i15''
+
+      .meas dc r16 param=''1m/i16''
+
+      .meas dc r17 param=''1m/i17''
+
+      .meas dc r18 param=''1m/i18'''}

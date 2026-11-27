@@ -1,0 +1,114 @@
+version: 1
+notes: 'Sample-and-hold: an ana_tgate switch (SAMPLE = 1 tracks, 0 holds) onto a ~2 pF MIM hold capacitor, buffered
+  by ana_vbuf (drives 10 kOhm || 10 pF). Bias: IBIAS takes 10 uA sunk into the cell (for ana_vbuf). Supply 1.8 V.
+  Input / output range 0.5 .. 1.5 V (verified with full-scale steps: held error <= 1.2 mV at both ends; ana_vbuf''s
+  own spec range starts at 0.6 V). Track time >= ~1 us for 1 mV accuracy at OUT (the buffer settles slower than
+  the switch / capacitor). Droop from the switch leakage (uV / us).
+
+  Charge-injection dummies: a half-size LVT nMOS (3/0.15 um) and pMOS (10/0.5 um) with source = drain = hold, switched
+  in antiphase to the tgate''s devices (own inverters), cancel the switch''s channel charge and gate feedthrough.
+  Pedestal < 1 mV over 0.5 .. 1.5 V, tt/ss/ff, -40..125 C (s2, s4: limit +-2 mV). Without them (earlier version)
+  it was signal dependent: -1..-6 mV at 0.5 V, +10..+17 mV at 1.5 V (a ~2 % gain error), from the 20 um pMOS.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VIN:
+    kind: signal_in
+    side: W
+  SAMPLE:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: 'Tracking: OUT within 3 mV of VIN (1.2 V) at the end of a 2 us track phase (10 k || 10 pF)'
+  spec:
+    measure: abs(etrk)
+    max: 0.003
+    testbench: tb_ana_sh
+    analysis:
+      type: tran
+      step: 2n
+      stop: 6u
+    meas: .meas tran etrk FIND par('v(OUT)-v(VIN)') AT=2.99u
+  source:
+    by: agent:ana-sig
+- id: s2
+  kind: spec
+  text: 'Hold step at VIN 1.2 V (pedestal: OUT 200 ns after SAMPLE falls minus OUT before) within +-2 mV'
+  spec:
+    measure: vped
+    min: -0.002
+    max: 0.002
+    testbench: tb_ana_sh
+    analysis:
+      type: tran
+      step: 2n
+      stop: 6u
+    temps:
+    - -40
+    - 27
+    - 125
+    meas:
+    - .meas tran vb4 FIND v(OUT) AT=2.99u
+    - .meas tran vaf FIND v(OUT) AT=3.2u
+    - .meas tran vped param='vaf-vb4'
+  source:
+    by: agent:ana-sig
+- id: s3
+  kind: spec
+  text: Droop over 2 us of hold (input moved to 0.6 V meanwhile) at most 2 mV
+  spec:
+    measure: abs(vdr)
+    max: 0.002
+    testbench: tb_ana_sh
+    analysis:
+      type: tran
+      step: 2n
+      stop: 6u
+    meas:
+    - .meas tran vh1 FIND v(OUT) AT=3.2u
+    - .meas tran vh2 FIND v(OUT) AT=5.2u
+    - .meas tran vdr param='vh2-vh1'
+  source:
+    by: agent:ana-sig
+- id: s4
+  kind: spec
+  text: Pedestal at the ends of the input range (VIN = 0.5 V and 1.5 V; OUT 200 ns after SAMPLE falls minus OUT
+    before) within +-2 mV
+  spec:
+    measure: vped
+    min: -0.002
+    max: 0.002
+    testbench: tb_ana_sh_ped
+    analysis:
+      type: tran
+      step: 2n
+      stop: 4u
+    conditions:
+      tb_ana_sh_ped/Vin.value:
+      - '0.5'
+      - '1.5'
+    temps:
+    - -40
+    - 27
+    - 125
+    meas:
+    - .meas tran vb4 FIND v(OUT) AT=2.99u
+    - .meas tran vaf FIND v(OUT) AT=3.2u
+    - .meas tran vped param='vaf-vb4'
+  source:
+    by: agent:ana-sig

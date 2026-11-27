@@ -1,0 +1,177 @@
+{
+  "id": "cs-a6fef9",
+  "project": "sky130_ip",
+  "title": "Pilot: inverter layout",
+  "reason": "try the layout flow before laying out the IP",
+  "actor": "agent:undine-cli/pilot",
+  "created": "2026-11-23T16:16:54+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-a6fef9",
+  "baseline": "sky130_ip~cs-a6fef9~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-a6fef9",
+    "base": "6e57afc012588fed8cb659c6408cf2722e8b3e7a",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 91
+    },
+    "tip": "e32b1e11e46b3a64339c5da2feb01bdd3c895cd4",
+    "ref": "refs/undine/changesets/sky130_ip/cs-a6fef9",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "lvs",
+      "checker": "klayout",
+      "lib": "zz_pilot",
+      "cell": "pinv",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-001f"
+    },
+    {
+      "side": "work",
+      "kind": "erc",
+      "checker": "klayout",
+      "lib": "zz_pilot",
+      "cell": "pinv",
+      "project": "sky130_ip~cs-a6fef9",
+      "job": "20261123-161745-001f",
+      "reused": false
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "zz_pilot",
+      "cell": "pinv",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-0023"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "zz_pilot",
+      "cell": "pinv",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-0030"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p0_l0p15_6ab373",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-004f"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p0_l0p15_6ab373",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-0057"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p0_l0p15_6ab373_tie",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-0067"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__nfet_01v8_w1p0_l0p15_6ab373_tie",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-0079"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__pfet_01v8_w2p0_l0p15_bac32a",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-0088"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__pfet_01v8_w2p0_l0p15_bac32a",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-009a"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__pfet_01v8_w2p0_l0p15_bac32a_tie",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-00bc"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "zz_pilot",
+      "cell": "sky130_fd_pr__pfet_01v8_w2p0_l0p15_bac32a_tie",
+      "project": "sky130_ip~cs-a6fef9",
+      "reused": false,
+      "job": "20261123-161745-00ce"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T16:18:13+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "history/zz_pilot.jsonl",
+      "libs/zz_pilot/pinv.oas",
+      "libs/zz_pilot/sky130_fd_pr__nfet_01v8_w1p0_l0p15_6ab373.oas",
+      "libs/zz_pilot/sky130_fd_pr__nfet_01v8_w1p0_l0p15_6ab373_tie.oas",
+      "libs/zz_pilot/sky130_fd_pr__pfet_01v8_w2p0_l0p15_bac32a.oas",
+      "libs/zz_pilot/sky130_fd_pr__pfet_01v8_w2p0_l0p15_bac32a_tie.oas"
+    ],
+    "tip": "e32b1e11e46b3a64339c5da2feb01bdd3c895cd4"
+  },
+  "evidence": {
+    "path": "changesets/cs-a6fef9/evidence",
+    "captured": "2026-11-23T16:18:12+0900",
+    "jobs": 11,
+    "bytes": 794567
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "cs-c94cad",
+  "project": "sky130_ip",
+  "title": "Harden dig_sar_ctrl",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_sar_ctrl",
+  "created": "2026-11-23T16:23:59+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-c94cad",
+  "baseline": "sky130_ip~cs-c94cad~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-c94cad",
+    "base": "83367c86baa0ca789ad7972f6965c6a006d577e9",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 115,
+      "zz_pilot": 19
+    },
+    "tip": "5f071baa5d2cdaca76a0eb2baacfda22d6937139",
+    "ref": "refs/undine/changesets/sky130_ip/cs-c94cad",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_sar_ctrl",
+      "project": "sky130_ip~cs-c94cad",
+      "reused": false,
+      "job": "20261123-162719-0003"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_sar_ctrl",
+      "project": "sky130_ip~cs-c94cad",
+      "reused": false,
+      "job": "20261123-162719-001b"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T20:20:12+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_sar_ctrl.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_sar_ctrl.intent.yaml",
+      "libs/sky130_dig_ip/dig_sar_ctrl.oas"
+    ],
+    "tip": "5f071baa5d2cdaca76a0eb2baacfda22d6937139"
+  },
+  "evidence": {
+    "path": "changesets/cs-c94cad/evidence",
+    "captured": "2026-11-23T20:20:11+0900",
+    "jobs": 4,
+    "bytes": 143028273
+  }
+}

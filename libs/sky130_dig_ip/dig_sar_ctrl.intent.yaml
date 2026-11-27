@@ -1,0 +1,40 @@
+version: 1
+notes: "dig_sar_ctrl: synchronous successive-approximation ADC controller.\n\nSequence (all on rising clk edges):\n  start\
+  \ = 1 in idle (level or pulse) -> SAMPLE phase: sample = 1 for\n    SAMPLE_CYCLES cycles; dac already shows the first trial\
+  \ code (midscale\n    1000...0) so the CDAC can settle.\n  CONVERT phase: N cycles, one bit per cycle, MSB first. In each\
+  \ cycle dac\n    shows the trial code; at the next rising edge cmp is sampled:\n      cmp = 1 (Vin > Vdac(trial)) keeps\
+  \ the trial bit, cmp = 0 clears it.\n  After the LSB decision dout is loaded, done pulses for one cycle and dac\n  holds\
+  \ the result. If start is still 1, the next conversion starts at once\n  (continuous mode), so one conversion takes SAMPLE_CYCLES\
+  \ + N cycles.\nThe comparator (and the CDAC) must settle and resolve within one clk period\nafter dac changes; a clocked\
+  \ comparator can be strobed on the falling clk\nedge so that cmp is stable at the rising edge. busy = 1 from start to done.\n"
+ports:
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  start:
+    kind: signal_in
+    side: W
+  cmp:
+    kind: signal_in
+    side: W
+  sample:
+    kind: signal_out
+    side: E
+  dac:
+    kind: signal_out
+    side: E
+  dout:
+    kind: signal_out
+    side: E
+  done:
+    kind: signal_out
+    side: E
+  busy:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

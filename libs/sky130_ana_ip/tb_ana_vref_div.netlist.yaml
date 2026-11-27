@@ -1,0 +1,39 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_vref_div.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VREF: vref, OUT75: o75, OUT50: o50, OUT25: o25}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+  Vref:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.2'}
+    pins: {p: vref, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.dc Vref 0.6 1.4 0.01
+
+      .meas dc a75 FIND v(o75) AT=1.2
+
+      .meas dc a50 FIND v(o50) AT=1.2
+
+      .meas dc a25 FIND v(o25) AT=1.2
+
+      .meas dc b75 FIND v(o75) AT=0.8
+
+      .meas dc b25 FIND v(o25) AT=0.8
+
+      .meas dc c75 FIND v(o75) AT=1.3
+
+      .meas dc c25 FIND v(o25) AT=1.3
+
+      .meas dc iref FIND i(vref) AT=1.2
+
+      .meas dc idd FIND i(vdd) AT=1.2
+
+      .meas dc top FIND v(x1.top) AT=1.2'}

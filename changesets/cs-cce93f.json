@@ -1,0 +1,76 @@
+{
+  "id": "cs-cce93f",
+  "project": "sky130_ip",
+  "title": "Harden dig_apb_timer",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_apb_timer",
+  "created": "2026-11-23T16:24:07+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-cce93f",
+  "baseline": "sky130_ip~cs-cce93f~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-cce93f",
+    "base": "e8fe17448d240e82881d509c5a5416bfb4e220f4",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "52bfe9e86decd5536cf281da4eee00b68210c72f",
+    "ref": "refs/undine/changesets/sky130_ip/cs-cce93f",
+    "commits": 3
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_timer",
+      "project": "sky130_ip~cs-cce93f",
+      "reused": false,
+      "job": "20261123-164146-000c"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_timer",
+      "project": "sky130_ip~cs-cce93f",
+      "reused": false,
+      "job": "20261123-164146-0015"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T20:20:35+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_apb_timer.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_apb_timer.intent.yaml",
+      "libs/sky130_dig_ip/dig_apb_timer.oas"
+    ],
+    "tip": "52bfe9e86decd5536cf281da4eee00b68210c72f"
+  },
+  "evidence": {
+    "path": "changesets/cs-cce93f/evidence",
+    "captured": "2026-11-23T20:20:32+0900",
+    "jobs": 17,
+    "bytes": 4355739762
+  }
+}

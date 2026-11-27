@@ -1,0 +1,23 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_temp_sense.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VPTAT: vp}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: vdd, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.dc Vdd 1.4 2.1 0.01
+
+      .meas dc v18 FIND v(vp) AT=1.8
+
+      .meas dc v16 FIND v(vp) AT=1.6
+
+      .meas dc v20 FIND v(vp) AT=2.0
+
+      .meas dc idd FIND i(vdd) AT=1.8'}

@@ -1,0 +1,75 @@
+{
+  "id": "cs-7ba7e7",
+  "project": "sky130_ip",
+  "title": "Harden dig_apb_i2c_master",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_apb_i2c_master",
+  "created": "2026-11-23T16:24:02+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-7ba7e7",
+  "baseline": "sky130_ip~cs-7ba7e7~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip",
+    "zz_pilot"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-7ba7e7",
+    "base": "fb587809a7ab935f6ad93cbf92614a00d225271d",
+    "head": null,
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 116,
+      "zz_pilot": 19
+    },
+    "tip": "b8826f975dd77f23831747996c0e57b594d54ff3",
+    "ref": "refs/undine/changesets/sky130_ip/cs-7ba7e7",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {},
+    "zz_pilot": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_i2c_master",
+      "project": "sky130_ip~cs-7ba7e7",
+      "reused": false,
+      "job": "20261123-163045-0004"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_apb_i2c_master",
+      "project": "sky130_ip~cs-7ba7e7",
+      "reused": false,
+      "job": "20261123-163045-001b"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-23T20:20:27+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "no_commit",
+    "paths": [
+      "flows/dig_apb_i2c_master.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_apb_i2c_master.oas"
+    ],
+    "tip": "b8826f975dd77f23831747996c0e57b594d54ff3"
+  },
+  "evidence": {
+    "path": "changesets/cs-7ba7e7/evidence",
+    "captured": "2026-11-23T20:20:26+0900",
+    "jobs": 5,
+    "bytes": 418835149
+  }
+}

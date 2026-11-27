@@ -1,0 +1,165 @@
+version: 1
+notes: |
+  Comparator inside ana_relax_osc: NMOS lvt input pair (8/0.5) with a PMOS lvt mirror load (4/1), NMOS tail 4/1
+  (2x an IBN diode of W/L 2/1), a matched second stage (pfet_01v8_lvt 4/1 = the load, against 1x the diode current)
+  and an output inverter. OUT is high when INP > INN. The second stage is balanced exactly where the OTA is, so the systematic
+  offset is small (within +-1 mV at tt/ss/ff, -40..125 C, INN 0.6..1.2 V; the earlier inverter-only version tripped 8..28 mV early); mismatch adds a random offset of 6 mV sigma (mismatch, 100 runs, tt: -14..+14 mV). Input common mode 0.55..1.25 V at VDD 1.8 V (checked:
+  offset within spec at INN 0.6 / 0.72 / 1.08 / 1.2 V). Bias: a current sourced into IBN (~4.3 uA in ana_relax_osc).
+  Delay at the oscillator's 1.17 V/us ramp: 13..18 ns rising, 10..12.5 ns falling (~8.6 uA tail). EN = 0 (with IBN off) pulls the OTA output high and the second stage
+  low (OUT = 1), so no gate floats; it draws no current then.
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  INP:
+    kind: signal_in
+    side: W
+  INN:
+    kind: signal_in
+    side: W
+  IBN:
+    kind: bias_in
+    side: W
+  EN:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items:
+- id: s1
+  kind: spec
+  text: systematic offset at INN 0.6 V (mean of the up / down trips of a +-50 mV, 5 mV/us INP ramp) within +-5 mV
+  spec:
+    measure: ((tul-0.5e-6)-(tdl-20.5e-6))*5e3/2*1000
+    testbench: tb_ana_rosc_cmp
+    min: -5
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s2
+  kind: spec
+  text: systematic offset at INN 0.72 V (mean of the up / down trips of a +-50 mV, 5 mV/us INP ramp) within +-5
+    mV
+  spec:
+    measure: ((tum-0.5e-6)-(tdm-20.5e-6))*5e3/2*1000
+    testbench: tb_ana_rosc_cmp
+    min: -5
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s3
+  kind: spec
+  text: systematic offset at INN 1.08 V (mean of the up / down trips of a +-50 mV, 5 mV/us INP ramp) within +-5
+    mV
+  spec:
+    measure: ((tuh-0.5e-6)-(tdh-20.5e-6))*5e3/2*1000
+    testbench: tb_ana_rosc_cmp
+    min: -5
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s4
+  kind: spec
+  text: systematic offset at INN 1.2 V (mean of the up / down trips of a +-50 mV, 5 mV/us INP ramp) within +-5 mV
+  spec:
+    measure: ((tuu-0.5e-6)-(tdu-20.5e-6))*5e3/2*1000
+    testbench: tb_ana_rosc_cmp
+    min: -5
+    max: 5
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s5
+  kind: spec
+  text: 'offset at INN 1.08 V within +-30 mV INCLUDING MISMATCH: judge with check_specs mismatch {runs: 100} at
+    tt (a random offset of 6 mV sigma (mismatch, 100 runs, tt: -14..+14 mV))'
+  spec:
+    measure: ((tuh-0.5e-6)-(tdh-20.5e-6))*5e3/2*1000
+    testbench: tb_ana_rosc_cmp
+    min: -30
+    max: 30
+    corners:
+    - tt
+    - ss
+    - ff
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s6
+  kind: spec
+  text: delay, INP rising through INN = 1.08 V at 1.17 V/us, under 25 ns (5 % of a period)
+  spec:
+    measure: tdr
+    testbench: tb_ana_rosc_cmp_dly
+    max: 2.5e-08
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
+- id: s7
+  kind: spec
+  text: delay, INP falling through INN = 0.72 V at 1.17 V/us, under 25 ns
+  spec:
+    measure: tdf
+    testbench: tb_ana_rosc_cmp_dly
+    max: 2.5e-08
+    corners:
+    - tt
+    - ss
+    - ff
+    temps:
+    - -40
+    - 27
+    - 125
+    missing: fail
+  source:
+    by: agent:ana-ref
