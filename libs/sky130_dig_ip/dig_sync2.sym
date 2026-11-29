@@ -1,0 +1,31 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -50 -40 50 -40 {}
+L 4 50 -40 50 40 {}
+L 4 50 40 -50 40 {}
+L 4 -50 40 -50 -40 {}
+L 4 -50 -20 -70 -20 {undine_pin=clk}
+L 4 -50 0 -70 0 {undine_pin=rst_n}
+L 4 -50 20 -70 20 {undine_pin=d}
+L 4 50 0 70 0 {undine_pin=q}
+L 4 0 -40 0 -60 {undine_pin=VPWR}
+L 4 0 40 0 60 {undine_pin=VGND}
+B 5 -72.5 -22.5 -67.5 -17.5 {name=clk dir=in}
+B 5 -72.5 -2.5 -67.5 2.5 {name=rst_n dir=in}
+B 5 -72.5 17.5 -67.5 22.5 {name=d dir=in}
+B 5 67.5 -2.5 72.5 2.5 {name=q dir=out}
+B 5 -2.5 -62.5 2.5 -57.5 {name=VPWR dir=inout}
+B 5 -2.5 57.5 2.5 62.5 {name=VGND dir=inout}
+T {@symname} -50 -86 0 0 0.3 0.3 {}
+T {@name} -50 66 0 0 0.2 0.2 {}
+T {clk} -45 -26 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -45 -6 0 0 0.2 0.2 {undine_pin=rst_n}
+T {d} -45 14 0 0 0.2 0.2 {undine_pin=d}
+T {q} 45 -6 0 1 0.2 0.2 {undine_pin=q}
+T {VPWR} 6 -35 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 35 3 0 0.2 0.2 {undine_pin=VGND}

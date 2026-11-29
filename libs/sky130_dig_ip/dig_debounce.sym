@@ -1,0 +1,40 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -50 -50 50 -50 {}
+L 4 50 -50 50 50 {}
+L 4 50 50 -50 50 {}
+L 4 -50 50 -50 -50 {}
+L 4 -50 -30 -70 -30 {undine_pin=clk}
+L 4 -50 -10 -70 -10 {undine_pin=rst_n}
+L 4 -50 10 -70 10 {undine_pin=tick}
+L 4 -50 30 -70 30 {undine_pin=din}
+L 4 50 -20 70 -20 {undine_pin=dout}
+L 4 50 0 70 0 {undine_pin=rise}
+L 4 50 20 70 20 {undine_pin=fall}
+L 4 0 -50 0 -70 {undine_pin=VPWR}
+L 4 0 50 0 70 {undine_pin=VGND}
+B 5 -72.5 -32.5 -67.5 -27.5 {name=clk dir=in}
+B 5 -72.5 -12.5 -67.5 -7.5 {name=rst_n dir=in}
+B 5 -72.5 7.5 -67.5 12.5 {name=tick dir=in}
+B 5 -72.5 27.5 -67.5 32.5 {name=din dir=in}
+B 5 67.5 -22.5 72.5 -17.5 {name=dout dir=out}
+B 5 67.5 -2.5 72.5 2.5 {name=rise dir=out}
+B 5 67.5 17.5 72.5 22.5 {name=fall dir=out}
+B 5 -2.5 -72.5 2.5 -67.5 {name=VPWR dir=inout}
+B 5 -2.5 67.5 2.5 72.5 {name=VGND dir=inout}
+T {@symname} -50 -96 0 0 0.3 0.3 {}
+T {@name} -50 76 0 0 0.2 0.2 {}
+T {clk} -45 -36 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -45 -16 0 0 0.2 0.2 {undine_pin=rst_n}
+T {tick} -45 4 0 0 0.2 0.2 {undine_pin=tick}
+T {din} -45 24 0 0 0.2 0.2 {undine_pin=din}
+T {dout} 45 -26 0 1 0.2 0.2 {undine_pin=dout}
+T {rise} 45 -6 0 1 0.2 0.2 {undine_pin=rise}
+T {fall} 45 14 0 1 0.2 0.2 {undine_pin=fall}
+T {VPWR} 6 -45 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 45 3 0 0.2 0.2 {undine_pin=VGND}

@@ -1,0 +1,808 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -1460 -500 1460 -500 {}
+L 4 1460 -500 1460 500 {}
+L 4 1460 500 -1460 500 {}
+L 4 -1460 500 -1460 -500 {}
+L 4 -1460 -480 -1480 -480 {undine_pin=clk}
+L 4 -1460 -460 -1480 -460 {undine_pin=rst_n}
+L 4 -1460 -440 -1480 -440 {undine_pin=psel}
+L 4 -1460 -420 -1480 -420 {undine_pin=penable}
+L 4 -1460 -400 -1480 -400 {undine_pin=pwrite}
+L 4 -1460 -380 -1480 -380 {undine_pin=paddr[11]}
+L 4 -1460 -360 -1480 -360 {undine_pin=paddr[10]}
+L 4 -1460 -340 -1480 -340 {undine_pin=paddr[9]}
+L 4 -1460 -320 -1480 -320 {undine_pin=paddr[8]}
+L 4 -1460 -300 -1480 -300 {undine_pin=paddr[7]}
+L 4 -1460 -280 -1480 -280 {undine_pin=paddr[6]}
+L 4 -1460 -260 -1480 -260 {undine_pin=paddr[5]}
+L 4 -1460 -240 -1480 -240 {undine_pin=paddr[4]}
+L 4 -1460 -220 -1480 -220 {undine_pin=paddr[3]}
+L 4 -1460 -200 -1480 -200 {undine_pin=paddr[2]}
+L 4 -1460 -180 -1480 -180 {undine_pin=paddr[1]}
+L 4 -1460 -160 -1480 -160 {undine_pin=paddr[0]}
+L 4 -1460 -140 -1480 -140 {undine_pin=pwdata[31]}
+L 4 -1460 -120 -1480 -120 {undine_pin=pwdata[30]}
+L 4 -1460 -100 -1480 -100 {undine_pin=pwdata[29]}
+L 4 -1460 -80 -1480 -80 {undine_pin=pwdata[28]}
+L 4 -1460 -60 -1480 -60 {undine_pin=pwdata[27]}
+L 4 -1460 -40 -1480 -40 {undine_pin=pwdata[26]}
+L 4 -1460 -20 -1480 -20 {undine_pin=pwdata[25]}
+L 4 -1460 0 -1480 0 {undine_pin=pwdata[24]}
+L 4 -1460 20 -1480 20 {undine_pin=pwdata[23]}
+L 4 -1460 40 -1480 40 {undine_pin=pwdata[22]}
+L 4 -1460 60 -1480 60 {undine_pin=pwdata[21]}
+L 4 -1460 80 -1480 80 {undine_pin=pwdata[20]}
+L 4 -1460 100 -1480 100 {undine_pin=pwdata[19]}
+L 4 -1460 120 -1480 120 {undine_pin=pwdata[18]}
+L 4 -1460 140 -1480 140 {undine_pin=pwdata[17]}
+L 4 -1460 160 -1480 160 {undine_pin=pwdata[16]}
+L 4 -1460 180 -1480 180 {undine_pin=pwdata[15]}
+L 4 -1460 200 -1480 200 {undine_pin=pwdata[14]}
+L 4 -1460 220 -1480 220 {undine_pin=pwdata[13]}
+L 4 -1460 240 -1480 240 {undine_pin=pwdata[12]}
+L 4 -1460 260 -1480 260 {undine_pin=pwdata[11]}
+L 4 -1460 280 -1480 280 {undine_pin=pwdata[10]}
+L 4 -1460 300 -1480 300 {undine_pin=pwdata[9]}
+L 4 -1460 320 -1480 320 {undine_pin=pwdata[8]}
+L 4 -1460 340 -1480 340 {undine_pin=pwdata[7]}
+L 4 -1460 360 -1480 360 {undine_pin=pwdata[6]}
+L 4 -1460 380 -1480 380 {undine_pin=pwdata[5]}
+L 4 -1460 400 -1480 400 {undine_pin=pwdata[4]}
+L 4 -1460 420 -1480 420 {undine_pin=pwdata[3]}
+L 4 -1460 440 -1480 440 {undine_pin=pwdata[2]}
+L 4 -1460 460 -1480 460 {undine_pin=pwdata[1]}
+L 4 -1460 480 -1480 480 {undine_pin=pwdata[0]}
+L 4 1460 -330 1480 -330 {undine_pin=prdata[31]}
+L 4 1460 -310 1480 -310 {undine_pin=prdata[30]}
+L 4 1460 -290 1480 -290 {undine_pin=prdata[29]}
+L 4 1460 -270 1480 -270 {undine_pin=prdata[28]}
+L 4 1460 -250 1480 -250 {undine_pin=prdata[27]}
+L 4 1460 -230 1480 -230 {undine_pin=prdata[26]}
+L 4 1460 -210 1480 -210 {undine_pin=prdata[25]}
+L 4 1460 -190 1480 -190 {undine_pin=prdata[24]}
+L 4 1460 -170 1480 -170 {undine_pin=prdata[23]}
+L 4 1460 -150 1480 -150 {undine_pin=prdata[22]}
+L 4 1460 -130 1480 -130 {undine_pin=prdata[21]}
+L 4 1460 -110 1480 -110 {undine_pin=prdata[20]}
+L 4 1460 -90 1480 -90 {undine_pin=prdata[19]}
+L 4 1460 -70 1480 -70 {undine_pin=prdata[18]}
+L 4 1460 -50 1480 -50 {undine_pin=prdata[17]}
+L 4 1460 -30 1480 -30 {undine_pin=prdata[16]}
+L 4 1460 -10 1480 -10 {undine_pin=prdata[15]}
+L 4 1460 10 1480 10 {undine_pin=prdata[14]}
+L 4 1460 30 1480 30 {undine_pin=prdata[13]}
+L 4 1460 50 1480 50 {undine_pin=prdata[12]}
+L 4 1460 70 1480 70 {undine_pin=prdata[11]}
+L 4 1460 90 1480 90 {undine_pin=prdata[10]}
+L 4 1460 110 1480 110 {undine_pin=prdata[9]}
+L 4 1460 130 1480 130 {undine_pin=prdata[8]}
+L 4 1460 150 1480 150 {undine_pin=prdata[7]}
+L 4 1460 170 1480 170 {undine_pin=prdata[6]}
+L 4 1460 190 1480 190 {undine_pin=prdata[5]}
+L 4 1460 210 1480 210 {undine_pin=prdata[4]}
+L 4 1460 230 1480 230 {undine_pin=prdata[3]}
+L 4 1460 250 1480 250 {undine_pin=prdata[2]}
+L 4 1460 270 1480 270 {undine_pin=prdata[1]}
+L 4 1460 290 1480 290 {undine_pin=prdata[0]}
+L 4 1460 310 1480 310 {undine_pin=pready}
+L 4 1460 330 1480 330 {undine_pin=pslverr}
+L 4 -1440 -500 -1440 -520 {undine_pin=cfg[127]}
+L 4 -1420 -500 -1420 -520 {undine_pin=cfg[126]}
+L 4 -1400 -500 -1400 -520 {undine_pin=cfg[125]}
+L 4 -1380 -500 -1380 -520 {undine_pin=cfg[124]}
+L 4 -1360 -500 -1360 -520 {undine_pin=cfg[123]}
+L 4 -1340 -500 -1340 -520 {undine_pin=cfg[122]}
+L 4 -1320 -500 -1320 -520 {undine_pin=cfg[121]}
+L 4 -1300 -500 -1300 -520 {undine_pin=cfg[120]}
+L 4 -1280 -500 -1280 -520 {undine_pin=cfg[119]}
+L 4 -1260 -500 -1260 -520 {undine_pin=cfg[118]}
+L 4 -1240 -500 -1240 -520 {undine_pin=cfg[117]}
+L 4 -1220 -500 -1220 -520 {undine_pin=cfg[116]}
+L 4 -1200 -500 -1200 -520 {undine_pin=cfg[115]}
+L 4 -1180 -500 -1180 -520 {undine_pin=cfg[114]}
+L 4 -1160 -500 -1160 -520 {undine_pin=cfg[113]}
+L 4 -1140 -500 -1140 -520 {undine_pin=cfg[112]}
+L 4 -1120 -500 -1120 -520 {undine_pin=cfg[111]}
+L 4 -1100 -500 -1100 -520 {undine_pin=cfg[110]}
+L 4 -1080 -500 -1080 -520 {undine_pin=cfg[109]}
+L 4 -1060 -500 -1060 -520 {undine_pin=cfg[108]}
+L 4 -1040 -500 -1040 -520 {undine_pin=cfg[107]}
+L 4 -1020 -500 -1020 -520 {undine_pin=cfg[106]}
+L 4 -1000 -500 -1000 -520 {undine_pin=cfg[105]}
+L 4 -980 -500 -980 -520 {undine_pin=cfg[104]}
+L 4 -960 -500 -960 -520 {undine_pin=cfg[103]}
+L 4 -940 -500 -940 -520 {undine_pin=cfg[102]}
+L 4 -920 -500 -920 -520 {undine_pin=cfg[101]}
+L 4 -900 -500 -900 -520 {undine_pin=cfg[100]}
+L 4 -880 -500 -880 -520 {undine_pin=cfg[99]}
+L 4 -860 -500 -860 -520 {undine_pin=cfg[98]}
+L 4 -840 -500 -840 -520 {undine_pin=cfg[97]}
+L 4 -820 -500 -820 -520 {undine_pin=cfg[96]}
+L 4 -800 -500 -800 -520 {undine_pin=cfg[95]}
+L 4 -780 -500 -780 -520 {undine_pin=cfg[94]}
+L 4 -760 -500 -760 -520 {undine_pin=cfg[93]}
+L 4 -740 -500 -740 -520 {undine_pin=cfg[92]}
+L 4 -720 -500 -720 -520 {undine_pin=cfg[91]}
+L 4 -700 -500 -700 -520 {undine_pin=cfg[90]}
+L 4 -680 -500 -680 -520 {undine_pin=cfg[89]}
+L 4 -660 -500 -660 -520 {undine_pin=cfg[88]}
+L 4 -640 -500 -640 -520 {undine_pin=cfg[87]}
+L 4 -620 -500 -620 -520 {undine_pin=cfg[86]}
+L 4 -600 -500 -600 -520 {undine_pin=cfg[85]}
+L 4 -580 -500 -580 -520 {undine_pin=cfg[84]}
+L 4 -560 -500 -560 -520 {undine_pin=cfg[83]}
+L 4 -540 -500 -540 -520 {undine_pin=cfg[82]}
+L 4 -520 -500 -520 -520 {undine_pin=cfg[81]}
+L 4 -500 -500 -500 -520 {undine_pin=cfg[80]}
+L 4 -480 -500 -480 -520 {undine_pin=cfg[79]}
+L 4 -460 -500 -460 -520 {undine_pin=cfg[78]}
+L 4 -440 -500 -440 -520 {undine_pin=cfg[77]}
+L 4 -420 -500 -420 -520 {undine_pin=cfg[76]}
+L 4 -400 -500 -400 -520 {undine_pin=cfg[75]}
+L 4 -380 -500 -380 -520 {undine_pin=cfg[74]}
+L 4 -360 -500 -360 -520 {undine_pin=cfg[73]}
+L 4 -340 -500 -340 -520 {undine_pin=cfg[72]}
+L 4 -320 -500 -320 -520 {undine_pin=cfg[71]}
+L 4 -300 -500 -300 -520 {undine_pin=cfg[70]}
+L 4 -280 -500 -280 -520 {undine_pin=cfg[69]}
+L 4 -260 -500 -260 -520 {undine_pin=cfg[68]}
+L 4 -240 -500 -240 -520 {undine_pin=cfg[67]}
+L 4 -220 -500 -220 -520 {undine_pin=cfg[66]}
+L 4 -200 -500 -200 -520 {undine_pin=cfg[65]}
+L 4 -180 -500 -180 -520 {undine_pin=cfg[64]}
+L 4 -160 -500 -160 -520 {undine_pin=cfg[63]}
+L 4 -140 -500 -140 -520 {undine_pin=cfg[62]}
+L 4 -120 -500 -120 -520 {undine_pin=cfg[61]}
+L 4 -100 -500 -100 -520 {undine_pin=cfg[60]}
+L 4 -80 -500 -80 -520 {undine_pin=cfg[59]}
+L 4 -60 -500 -60 -520 {undine_pin=cfg[58]}
+L 4 -40 -500 -40 -520 {undine_pin=cfg[57]}
+L 4 -20 -500 -20 -520 {undine_pin=cfg[56]}
+L 4 0 -500 0 -520 {undine_pin=cfg[55]}
+L 4 20 -500 20 -520 {undine_pin=cfg[54]}
+L 4 40 -500 40 -520 {undine_pin=cfg[53]}
+L 4 60 -500 60 -520 {undine_pin=cfg[52]}
+L 4 80 -500 80 -520 {undine_pin=cfg[51]}
+L 4 100 -500 100 -520 {undine_pin=cfg[50]}
+L 4 120 -500 120 -520 {undine_pin=cfg[49]}
+L 4 140 -500 140 -520 {undine_pin=cfg[48]}
+L 4 160 -500 160 -520 {undine_pin=cfg[47]}
+L 4 180 -500 180 -520 {undine_pin=cfg[46]}
+L 4 200 -500 200 -520 {undine_pin=cfg[45]}
+L 4 220 -500 220 -520 {undine_pin=cfg[44]}
+L 4 240 -500 240 -520 {undine_pin=cfg[43]}
+L 4 260 -500 260 -520 {undine_pin=cfg[42]}
+L 4 280 -500 280 -520 {undine_pin=cfg[41]}
+L 4 300 -500 300 -520 {undine_pin=cfg[40]}
+L 4 320 -500 320 -520 {undine_pin=cfg[39]}
+L 4 340 -500 340 -520 {undine_pin=cfg[38]}
+L 4 360 -500 360 -520 {undine_pin=cfg[37]}
+L 4 380 -500 380 -520 {undine_pin=cfg[36]}
+L 4 400 -500 400 -520 {undine_pin=cfg[35]}
+L 4 420 -500 420 -520 {undine_pin=cfg[34]}
+L 4 440 -500 440 -520 {undine_pin=cfg[33]}
+L 4 460 -500 460 -520 {undine_pin=cfg[32]}
+L 4 480 -500 480 -520 {undine_pin=cfg[31]}
+L 4 500 -500 500 -520 {undine_pin=cfg[30]}
+L 4 520 -500 520 -520 {undine_pin=cfg[29]}
+L 4 540 -500 540 -520 {undine_pin=cfg[28]}
+L 4 560 -500 560 -520 {undine_pin=cfg[27]}
+L 4 580 -500 580 -520 {undine_pin=cfg[26]}
+L 4 600 -500 600 -520 {undine_pin=cfg[25]}
+L 4 620 -500 620 -520 {undine_pin=cfg[24]}
+L 4 640 -500 640 -520 {undine_pin=cfg[23]}
+L 4 660 -500 660 -520 {undine_pin=cfg[22]}
+L 4 680 -500 680 -520 {undine_pin=cfg[21]}
+L 4 700 -500 700 -520 {undine_pin=cfg[20]}
+L 4 720 -500 720 -520 {undine_pin=cfg[19]}
+L 4 740 -500 740 -520 {undine_pin=cfg[18]}
+L 4 760 -500 760 -520 {undine_pin=cfg[17]}
+L 4 780 -500 780 -520 {undine_pin=cfg[16]}
+L 4 800 -500 800 -520 {undine_pin=cfg[15]}
+L 4 820 -500 820 -520 {undine_pin=cfg[14]}
+L 4 840 -500 840 -520 {undine_pin=cfg[13]}
+L 4 860 -500 860 -520 {undine_pin=cfg[12]}
+L 4 880 -500 880 -520 {undine_pin=cfg[11]}
+L 4 900 -500 900 -520 {undine_pin=cfg[10]}
+L 4 920 -500 920 -520 {undine_pin=cfg[9]}
+L 4 940 -500 940 -520 {undine_pin=cfg[8]}
+L 4 960 -500 960 -520 {undine_pin=cfg[7]}
+L 4 980 -500 980 -520 {undine_pin=cfg[6]}
+L 4 1000 -500 1000 -520 {undine_pin=cfg[5]}
+L 4 1020 -500 1020 -520 {undine_pin=cfg[4]}
+L 4 1040 -500 1040 -520 {undine_pin=cfg[3]}
+L 4 1060 -500 1060 -520 {undine_pin=cfg[2]}
+L 4 1080 -500 1080 -520 {undine_pin=cfg[1]}
+L 4 1100 -500 1100 -520 {undine_pin=cfg[0]}
+L 4 1120 -500 1120 -520 {undine_pin=cfg_wr[15]}
+L 4 1140 -500 1140 -520 {undine_pin=cfg_wr[14]}
+L 4 1160 -500 1160 -520 {undine_pin=cfg_wr[13]}
+L 4 1180 -500 1180 -520 {undine_pin=cfg_wr[12]}
+L 4 1200 -500 1200 -520 {undine_pin=cfg_wr[11]}
+L 4 1220 -500 1220 -520 {undine_pin=cfg_wr[10]}
+L 4 1240 -500 1240 -520 {undine_pin=cfg_wr[9]}
+L 4 1260 -500 1260 -520 {undine_pin=cfg_wr[8]}
+L 4 1280 -500 1280 -520 {undine_pin=cfg_wr[7]}
+L 4 1300 -500 1300 -520 {undine_pin=cfg_wr[6]}
+L 4 1320 -500 1320 -520 {undine_pin=cfg_wr[5]}
+L 4 1340 -500 1340 -520 {undine_pin=cfg_wr[4]}
+L 4 1360 -500 1360 -520 {undine_pin=cfg_wr[3]}
+L 4 1380 -500 1380 -520 {undine_pin=cfg_wr[2]}
+L 4 1400 -500 1400 -520 {undine_pin=cfg_wr[1]}
+L 4 1420 -500 1420 -520 {undine_pin=cfg_wr[0]}
+L 4 -360 500 -360 520 {undine_pin=stat[31]}
+L 4 -340 500 -340 520 {undine_pin=stat[30]}
+L 4 -320 500 -320 520 {undine_pin=stat[29]}
+L 4 -300 500 -300 520 {undine_pin=stat[28]}
+L 4 -280 500 -280 520 {undine_pin=stat[27]}
+L 4 -260 500 -260 520 {undine_pin=stat[26]}
+L 4 -240 500 -240 520 {undine_pin=stat[25]}
+L 4 -220 500 -220 520 {undine_pin=stat[24]}
+L 4 -200 500 -200 520 {undine_pin=stat[23]}
+L 4 -180 500 -180 520 {undine_pin=stat[22]}
+L 4 -160 500 -160 520 {undine_pin=stat[21]}
+L 4 -140 500 -140 520 {undine_pin=stat[20]}
+L 4 -120 500 -120 520 {undine_pin=stat[19]}
+L 4 -100 500 -100 520 {undine_pin=stat[18]}
+L 4 -80 500 -80 520 {undine_pin=stat[17]}
+L 4 -60 500 -60 520 {undine_pin=stat[16]}
+L 4 -40 500 -40 520 {undine_pin=stat[15]}
+L 4 -20 500 -20 520 {undine_pin=stat[14]}
+L 4 0 500 0 520 {undine_pin=stat[13]}
+L 4 20 500 20 520 {undine_pin=stat[12]}
+L 4 40 500 40 520 {undine_pin=stat[11]}
+L 4 60 500 60 520 {undine_pin=stat[10]}
+L 4 80 500 80 520 {undine_pin=stat[9]}
+L 4 100 500 100 520 {undine_pin=stat[8]}
+L 4 120 500 120 520 {undine_pin=stat[7]}
+L 4 140 500 140 520 {undine_pin=stat[6]}
+L 4 160 500 160 520 {undine_pin=stat[5]}
+L 4 180 500 180 520 {undine_pin=stat[4]}
+L 4 200 500 200 520 {undine_pin=stat[3]}
+L 4 220 500 220 520 {undine_pin=stat[2]}
+L 4 240 500 240 520 {undine_pin=stat[1]}
+L 4 260 500 260 520 {undine_pin=stat[0]}
+L 4 280 500 280 520 {undine_pin=stat_rd[3]}
+L 4 300 500 300 520 {undine_pin=stat_rd[2]}
+L 4 320 500 320 520 {undine_pin=stat_rd[1]}
+L 4 340 500 340 520 {undine_pin=stat_rd[0]}
+L 4 1440 -500 1440 -520 {undine_pin=VPWR}
+L 4 360 500 360 520 {undine_pin=VGND}
+B 5 -1482.5 -482.5 -1477.5 -477.5 {name=clk dir=in}
+B 5 -1482.5 -462.5 -1477.5 -457.5 {name=rst_n dir=in}
+B 5 -1482.5 -442.5 -1477.5 -437.5 {name=psel dir=in}
+B 5 -1482.5 -422.5 -1477.5 -417.5 {name=penable dir=in}
+B 5 -1482.5 -402.5 -1477.5 -397.5 {name=pwrite dir=in}
+B 5 -1482.5 -382.5 -1477.5 -377.5 {name=paddr[11] dir=in}
+B 5 -1482.5 -362.5 -1477.5 -357.5 {name=paddr[10] dir=in}
+B 5 -1482.5 -342.5 -1477.5 -337.5 {name=paddr[9] dir=in}
+B 5 -1482.5 -322.5 -1477.5 -317.5 {name=paddr[8] dir=in}
+B 5 -1482.5 -302.5 -1477.5 -297.5 {name=paddr[7] dir=in}
+B 5 -1482.5 -282.5 -1477.5 -277.5 {name=paddr[6] dir=in}
+B 5 -1482.5 -262.5 -1477.5 -257.5 {name=paddr[5] dir=in}
+B 5 -1482.5 -242.5 -1477.5 -237.5 {name=paddr[4] dir=in}
+B 5 -1482.5 -222.5 -1477.5 -217.5 {name=paddr[3] dir=in}
+B 5 -1482.5 -202.5 -1477.5 -197.5 {name=paddr[2] dir=in}
+B 5 -1482.5 -182.5 -1477.5 -177.5 {name=paddr[1] dir=in}
+B 5 -1482.5 -162.5 -1477.5 -157.5 {name=paddr[0] dir=in}
+B 5 -1482.5 -142.5 -1477.5 -137.5 {name=pwdata[31] dir=in}
+B 5 -1482.5 -122.5 -1477.5 -117.5 {name=pwdata[30] dir=in}
+B 5 -1482.5 -102.5 -1477.5 -97.5 {name=pwdata[29] dir=in}
+B 5 -1482.5 -82.5 -1477.5 -77.5 {name=pwdata[28] dir=in}
+B 5 -1482.5 -62.5 -1477.5 -57.5 {name=pwdata[27] dir=in}
+B 5 -1482.5 -42.5 -1477.5 -37.5 {name=pwdata[26] dir=in}
+B 5 -1482.5 -22.5 -1477.5 -17.5 {name=pwdata[25] dir=in}
+B 5 -1482.5 -2.5 -1477.5 2.5 {name=pwdata[24] dir=in}
+B 5 -1482.5 17.5 -1477.5 22.5 {name=pwdata[23] dir=in}
+B 5 -1482.5 37.5 -1477.5 42.5 {name=pwdata[22] dir=in}
+B 5 -1482.5 57.5 -1477.5 62.5 {name=pwdata[21] dir=in}
+B 5 -1482.5 77.5 -1477.5 82.5 {name=pwdata[20] dir=in}
+B 5 -1482.5 97.5 -1477.5 102.5 {name=pwdata[19] dir=in}
+B 5 -1482.5 117.5 -1477.5 122.5 {name=pwdata[18] dir=in}
+B 5 -1482.5 137.5 -1477.5 142.5 {name=pwdata[17] dir=in}
+B 5 -1482.5 157.5 -1477.5 162.5 {name=pwdata[16] dir=in}
+B 5 -1482.5 177.5 -1477.5 182.5 {name=pwdata[15] dir=in}
+B 5 -1482.5 197.5 -1477.5 202.5 {name=pwdata[14] dir=in}
+B 5 -1482.5 217.5 -1477.5 222.5 {name=pwdata[13] dir=in}
+B 5 -1482.5 237.5 -1477.5 242.5 {name=pwdata[12] dir=in}
+B 5 -1482.5 257.5 -1477.5 262.5 {name=pwdata[11] dir=in}
+B 5 -1482.5 277.5 -1477.5 282.5 {name=pwdata[10] dir=in}
+B 5 -1482.5 297.5 -1477.5 302.5 {name=pwdata[9] dir=in}
+B 5 -1482.5 317.5 -1477.5 322.5 {name=pwdata[8] dir=in}
+B 5 -1482.5 337.5 -1477.5 342.5 {name=pwdata[7] dir=in}
+B 5 -1482.5 357.5 -1477.5 362.5 {name=pwdata[6] dir=in}
+B 5 -1482.5 377.5 -1477.5 382.5 {name=pwdata[5] dir=in}
+B 5 -1482.5 397.5 -1477.5 402.5 {name=pwdata[4] dir=in}
+B 5 -1482.5 417.5 -1477.5 422.5 {name=pwdata[3] dir=in}
+B 5 -1482.5 437.5 -1477.5 442.5 {name=pwdata[2] dir=in}
+B 5 -1482.5 457.5 -1477.5 462.5 {name=pwdata[1] dir=in}
+B 5 -1482.5 477.5 -1477.5 482.5 {name=pwdata[0] dir=in}
+B 5 1477.5 -332.5 1482.5 -327.5 {name=prdata[31] dir=out}
+B 5 1477.5 -312.5 1482.5 -307.5 {name=prdata[30] dir=out}
+B 5 1477.5 -292.5 1482.5 -287.5 {name=prdata[29] dir=out}
+B 5 1477.5 -272.5 1482.5 -267.5 {name=prdata[28] dir=out}
+B 5 1477.5 -252.5 1482.5 -247.5 {name=prdata[27] dir=out}
+B 5 1477.5 -232.5 1482.5 -227.5 {name=prdata[26] dir=out}
+B 5 1477.5 -212.5 1482.5 -207.5 {name=prdata[25] dir=out}
+B 5 1477.5 -192.5 1482.5 -187.5 {name=prdata[24] dir=out}
+B 5 1477.5 -172.5 1482.5 -167.5 {name=prdata[23] dir=out}
+B 5 1477.5 -152.5 1482.5 -147.5 {name=prdata[22] dir=out}
+B 5 1477.5 -132.5 1482.5 -127.5 {name=prdata[21] dir=out}
+B 5 1477.5 -112.5 1482.5 -107.5 {name=prdata[20] dir=out}
+B 5 1477.5 -92.5 1482.5 -87.5 {name=prdata[19] dir=out}
+B 5 1477.5 -72.5 1482.5 -67.5 {name=prdata[18] dir=out}
+B 5 1477.5 -52.5 1482.5 -47.5 {name=prdata[17] dir=out}
+B 5 1477.5 -32.5 1482.5 -27.5 {name=prdata[16] dir=out}
+B 5 1477.5 -12.5 1482.5 -7.5 {name=prdata[15] dir=out}
+B 5 1477.5 7.5 1482.5 12.5 {name=prdata[14] dir=out}
+B 5 1477.5 27.5 1482.5 32.5 {name=prdata[13] dir=out}
+B 5 1477.5 47.5 1482.5 52.5 {name=prdata[12] dir=out}
+B 5 1477.5 67.5 1482.5 72.5 {name=prdata[11] dir=out}
+B 5 1477.5 87.5 1482.5 92.5 {name=prdata[10] dir=out}
+B 5 1477.5 107.5 1482.5 112.5 {name=prdata[9] dir=out}
+B 5 1477.5 127.5 1482.5 132.5 {name=prdata[8] dir=out}
+B 5 1477.5 147.5 1482.5 152.5 {name=prdata[7] dir=out}
+B 5 1477.5 167.5 1482.5 172.5 {name=prdata[6] dir=out}
+B 5 1477.5 187.5 1482.5 192.5 {name=prdata[5] dir=out}
+B 5 1477.5 207.5 1482.5 212.5 {name=prdata[4] dir=out}
+B 5 1477.5 227.5 1482.5 232.5 {name=prdata[3] dir=out}
+B 5 1477.5 247.5 1482.5 252.5 {name=prdata[2] dir=out}
+B 5 1477.5 267.5 1482.5 272.5 {name=prdata[1] dir=out}
+B 5 1477.5 287.5 1482.5 292.5 {name=prdata[0] dir=out}
+B 5 1477.5 307.5 1482.5 312.5 {name=pready dir=out}
+B 5 1477.5 327.5 1482.5 332.5 {name=pslverr dir=out}
+B 5 -1442.5 -522.5 -1437.5 -517.5 {name=cfg[127] dir=out}
+B 5 -1422.5 -522.5 -1417.5 -517.5 {name=cfg[126] dir=out}
+B 5 -1402.5 -522.5 -1397.5 -517.5 {name=cfg[125] dir=out}
+B 5 -1382.5 -522.5 -1377.5 -517.5 {name=cfg[124] dir=out}
+B 5 -1362.5 -522.5 -1357.5 -517.5 {name=cfg[123] dir=out}
+B 5 -1342.5 -522.5 -1337.5 -517.5 {name=cfg[122] dir=out}
+B 5 -1322.5 -522.5 -1317.5 -517.5 {name=cfg[121] dir=out}
+B 5 -1302.5 -522.5 -1297.5 -517.5 {name=cfg[120] dir=out}
+B 5 -1282.5 -522.5 -1277.5 -517.5 {name=cfg[119] dir=out}
+B 5 -1262.5 -522.5 -1257.5 -517.5 {name=cfg[118] dir=out}
+B 5 -1242.5 -522.5 -1237.5 -517.5 {name=cfg[117] dir=out}
+B 5 -1222.5 -522.5 -1217.5 -517.5 {name=cfg[116] dir=out}
+B 5 -1202.5 -522.5 -1197.5 -517.5 {name=cfg[115] dir=out}
+B 5 -1182.5 -522.5 -1177.5 -517.5 {name=cfg[114] dir=out}
+B 5 -1162.5 -522.5 -1157.5 -517.5 {name=cfg[113] dir=out}
+B 5 -1142.5 -522.5 -1137.5 -517.5 {name=cfg[112] dir=out}
+B 5 -1122.5 -522.5 -1117.5 -517.5 {name=cfg[111] dir=out}
+B 5 -1102.5 -522.5 -1097.5 -517.5 {name=cfg[110] dir=out}
+B 5 -1082.5 -522.5 -1077.5 -517.5 {name=cfg[109] dir=out}
+B 5 -1062.5 -522.5 -1057.5 -517.5 {name=cfg[108] dir=out}
+B 5 -1042.5 -522.5 -1037.5 -517.5 {name=cfg[107] dir=out}
+B 5 -1022.5 -522.5 -1017.5 -517.5 {name=cfg[106] dir=out}
+B 5 -1002.5 -522.5 -997.5 -517.5 {name=cfg[105] dir=out}
+B 5 -982.5 -522.5 -977.5 -517.5 {name=cfg[104] dir=out}
+B 5 -962.5 -522.5 -957.5 -517.5 {name=cfg[103] dir=out}
+B 5 -942.5 -522.5 -937.5 -517.5 {name=cfg[102] dir=out}
+B 5 -922.5 -522.5 -917.5 -517.5 {name=cfg[101] dir=out}
+B 5 -902.5 -522.5 -897.5 -517.5 {name=cfg[100] dir=out}
+B 5 -882.5 -522.5 -877.5 -517.5 {name=cfg[99] dir=out}
+B 5 -862.5 -522.5 -857.5 -517.5 {name=cfg[98] dir=out}
+B 5 -842.5 -522.5 -837.5 -517.5 {name=cfg[97] dir=out}
+B 5 -822.5 -522.5 -817.5 -517.5 {name=cfg[96] dir=out}
+B 5 -802.5 -522.5 -797.5 -517.5 {name=cfg[95] dir=out}
+B 5 -782.5 -522.5 -777.5 -517.5 {name=cfg[94] dir=out}
+B 5 -762.5 -522.5 -757.5 -517.5 {name=cfg[93] dir=out}
+B 5 -742.5 -522.5 -737.5 -517.5 {name=cfg[92] dir=out}
+B 5 -722.5 -522.5 -717.5 -517.5 {name=cfg[91] dir=out}
+B 5 -702.5 -522.5 -697.5 -517.5 {name=cfg[90] dir=out}
+B 5 -682.5 -522.5 -677.5 -517.5 {name=cfg[89] dir=out}
+B 5 -662.5 -522.5 -657.5 -517.5 {name=cfg[88] dir=out}
+B 5 -642.5 -522.5 -637.5 -517.5 {name=cfg[87] dir=out}
+B 5 -622.5 -522.5 -617.5 -517.5 {name=cfg[86] dir=out}
+B 5 -602.5 -522.5 -597.5 -517.5 {name=cfg[85] dir=out}
+B 5 -582.5 -522.5 -577.5 -517.5 {name=cfg[84] dir=out}
+B 5 -562.5 -522.5 -557.5 -517.5 {name=cfg[83] dir=out}
+B 5 -542.5 -522.5 -537.5 -517.5 {name=cfg[82] dir=out}
+B 5 -522.5 -522.5 -517.5 -517.5 {name=cfg[81] dir=out}
+B 5 -502.5 -522.5 -497.5 -517.5 {name=cfg[80] dir=out}
+B 5 -482.5 -522.5 -477.5 -517.5 {name=cfg[79] dir=out}
+B 5 -462.5 -522.5 -457.5 -517.5 {name=cfg[78] dir=out}
+B 5 -442.5 -522.5 -437.5 -517.5 {name=cfg[77] dir=out}
+B 5 -422.5 -522.5 -417.5 -517.5 {name=cfg[76] dir=out}
+B 5 -402.5 -522.5 -397.5 -517.5 {name=cfg[75] dir=out}
+B 5 -382.5 -522.5 -377.5 -517.5 {name=cfg[74] dir=out}
+B 5 -362.5 -522.5 -357.5 -517.5 {name=cfg[73] dir=out}
+B 5 -342.5 -522.5 -337.5 -517.5 {name=cfg[72] dir=out}
+B 5 -322.5 -522.5 -317.5 -517.5 {name=cfg[71] dir=out}
+B 5 -302.5 -522.5 -297.5 -517.5 {name=cfg[70] dir=out}
+B 5 -282.5 -522.5 -277.5 -517.5 {name=cfg[69] dir=out}
+B 5 -262.5 -522.5 -257.5 -517.5 {name=cfg[68] dir=out}
+B 5 -242.5 -522.5 -237.5 -517.5 {name=cfg[67] dir=out}
+B 5 -222.5 -522.5 -217.5 -517.5 {name=cfg[66] dir=out}
+B 5 -202.5 -522.5 -197.5 -517.5 {name=cfg[65] dir=out}
+B 5 -182.5 -522.5 -177.5 -517.5 {name=cfg[64] dir=out}
+B 5 -162.5 -522.5 -157.5 -517.5 {name=cfg[63] dir=out}
+B 5 -142.5 -522.5 -137.5 -517.5 {name=cfg[62] dir=out}
+B 5 -122.5 -522.5 -117.5 -517.5 {name=cfg[61] dir=out}
+B 5 -102.5 -522.5 -97.5 -517.5 {name=cfg[60] dir=out}
+B 5 -82.5 -522.5 -77.5 -517.5 {name=cfg[59] dir=out}
+B 5 -62.5 -522.5 -57.5 -517.5 {name=cfg[58] dir=out}
+B 5 -42.5 -522.5 -37.5 -517.5 {name=cfg[57] dir=out}
+B 5 -22.5 -522.5 -17.5 -517.5 {name=cfg[56] dir=out}
+B 5 -2.5 -522.5 2.5 -517.5 {name=cfg[55] dir=out}
+B 5 17.5 -522.5 22.5 -517.5 {name=cfg[54] dir=out}
+B 5 37.5 -522.5 42.5 -517.5 {name=cfg[53] dir=out}
+B 5 57.5 -522.5 62.5 -517.5 {name=cfg[52] dir=out}
+B 5 77.5 -522.5 82.5 -517.5 {name=cfg[51] dir=out}
+B 5 97.5 -522.5 102.5 -517.5 {name=cfg[50] dir=out}
+B 5 117.5 -522.5 122.5 -517.5 {name=cfg[49] dir=out}
+B 5 137.5 -522.5 142.5 -517.5 {name=cfg[48] dir=out}
+B 5 157.5 -522.5 162.5 -517.5 {name=cfg[47] dir=out}
+B 5 177.5 -522.5 182.5 -517.5 {name=cfg[46] dir=out}
+B 5 197.5 -522.5 202.5 -517.5 {name=cfg[45] dir=out}
+B 5 217.5 -522.5 222.5 -517.5 {name=cfg[44] dir=out}
+B 5 237.5 -522.5 242.5 -517.5 {name=cfg[43] dir=out}
+B 5 257.5 -522.5 262.5 -517.5 {name=cfg[42] dir=out}
+B 5 277.5 -522.5 282.5 -517.5 {name=cfg[41] dir=out}
+B 5 297.5 -522.5 302.5 -517.5 {name=cfg[40] dir=out}
+B 5 317.5 -522.5 322.5 -517.5 {name=cfg[39] dir=out}
+B 5 337.5 -522.5 342.5 -517.5 {name=cfg[38] dir=out}
+B 5 357.5 -522.5 362.5 -517.5 {name=cfg[37] dir=out}
+B 5 377.5 -522.5 382.5 -517.5 {name=cfg[36] dir=out}
+B 5 397.5 -522.5 402.5 -517.5 {name=cfg[35] dir=out}
+B 5 417.5 -522.5 422.5 -517.5 {name=cfg[34] dir=out}
+B 5 437.5 -522.5 442.5 -517.5 {name=cfg[33] dir=out}
+B 5 457.5 -522.5 462.5 -517.5 {name=cfg[32] dir=out}
+B 5 477.5 -522.5 482.5 -517.5 {name=cfg[31] dir=out}
+B 5 497.5 -522.5 502.5 -517.5 {name=cfg[30] dir=out}
+B 5 517.5 -522.5 522.5 -517.5 {name=cfg[29] dir=out}
+B 5 537.5 -522.5 542.5 -517.5 {name=cfg[28] dir=out}
+B 5 557.5 -522.5 562.5 -517.5 {name=cfg[27] dir=out}
+B 5 577.5 -522.5 582.5 -517.5 {name=cfg[26] dir=out}
+B 5 597.5 -522.5 602.5 -517.5 {name=cfg[25] dir=out}
+B 5 617.5 -522.5 622.5 -517.5 {name=cfg[24] dir=out}
+B 5 637.5 -522.5 642.5 -517.5 {name=cfg[23] dir=out}
+B 5 657.5 -522.5 662.5 -517.5 {name=cfg[22] dir=out}
+B 5 677.5 -522.5 682.5 -517.5 {name=cfg[21] dir=out}
+B 5 697.5 -522.5 702.5 -517.5 {name=cfg[20] dir=out}
+B 5 717.5 -522.5 722.5 -517.5 {name=cfg[19] dir=out}
+B 5 737.5 -522.5 742.5 -517.5 {name=cfg[18] dir=out}
+B 5 757.5 -522.5 762.5 -517.5 {name=cfg[17] dir=out}
+B 5 777.5 -522.5 782.5 -517.5 {name=cfg[16] dir=out}
+B 5 797.5 -522.5 802.5 -517.5 {name=cfg[15] dir=out}
+B 5 817.5 -522.5 822.5 -517.5 {name=cfg[14] dir=out}
+B 5 837.5 -522.5 842.5 -517.5 {name=cfg[13] dir=out}
+B 5 857.5 -522.5 862.5 -517.5 {name=cfg[12] dir=out}
+B 5 877.5 -522.5 882.5 -517.5 {name=cfg[11] dir=out}
+B 5 897.5 -522.5 902.5 -517.5 {name=cfg[10] dir=out}
+B 5 917.5 -522.5 922.5 -517.5 {name=cfg[9] dir=out}
+B 5 937.5 -522.5 942.5 -517.5 {name=cfg[8] dir=out}
+B 5 957.5 -522.5 962.5 -517.5 {name=cfg[7] dir=out}
+B 5 977.5 -522.5 982.5 -517.5 {name=cfg[6] dir=out}
+B 5 997.5 -522.5 1002.5 -517.5 {name=cfg[5] dir=out}
+B 5 1017.5 -522.5 1022.5 -517.5 {name=cfg[4] dir=out}
+B 5 1037.5 -522.5 1042.5 -517.5 {name=cfg[3] dir=out}
+B 5 1057.5 -522.5 1062.5 -517.5 {name=cfg[2] dir=out}
+B 5 1077.5 -522.5 1082.5 -517.5 {name=cfg[1] dir=out}
+B 5 1097.5 -522.5 1102.5 -517.5 {name=cfg[0] dir=out}
+B 5 1117.5 -522.5 1122.5 -517.5 {name=cfg_wr[15] dir=out}
+B 5 1137.5 -522.5 1142.5 -517.5 {name=cfg_wr[14] dir=out}
+B 5 1157.5 -522.5 1162.5 -517.5 {name=cfg_wr[13] dir=out}
+B 5 1177.5 -522.5 1182.5 -517.5 {name=cfg_wr[12] dir=out}
+B 5 1197.5 -522.5 1202.5 -517.5 {name=cfg_wr[11] dir=out}
+B 5 1217.5 -522.5 1222.5 -517.5 {name=cfg_wr[10] dir=out}
+B 5 1237.5 -522.5 1242.5 -517.5 {name=cfg_wr[9] dir=out}
+B 5 1257.5 -522.5 1262.5 -517.5 {name=cfg_wr[8] dir=out}
+B 5 1277.5 -522.5 1282.5 -517.5 {name=cfg_wr[7] dir=out}
+B 5 1297.5 -522.5 1302.5 -517.5 {name=cfg_wr[6] dir=out}
+B 5 1317.5 -522.5 1322.5 -517.5 {name=cfg_wr[5] dir=out}
+B 5 1337.5 -522.5 1342.5 -517.5 {name=cfg_wr[4] dir=out}
+B 5 1357.5 -522.5 1362.5 -517.5 {name=cfg_wr[3] dir=out}
+B 5 1377.5 -522.5 1382.5 -517.5 {name=cfg_wr[2] dir=out}
+B 5 1397.5 -522.5 1402.5 -517.5 {name=cfg_wr[1] dir=out}
+B 5 1417.5 -522.5 1422.5 -517.5 {name=cfg_wr[0] dir=out}
+B 5 -362.5 517.5 -357.5 522.5 {name=stat[31] dir=in}
+B 5 -342.5 517.5 -337.5 522.5 {name=stat[30] dir=in}
+B 5 -322.5 517.5 -317.5 522.5 {name=stat[29] dir=in}
+B 5 -302.5 517.5 -297.5 522.5 {name=stat[28] dir=in}
+B 5 -282.5 517.5 -277.5 522.5 {name=stat[27] dir=in}
+B 5 -262.5 517.5 -257.5 522.5 {name=stat[26] dir=in}
+B 5 -242.5 517.5 -237.5 522.5 {name=stat[25] dir=in}
+B 5 -222.5 517.5 -217.5 522.5 {name=stat[24] dir=in}
+B 5 -202.5 517.5 -197.5 522.5 {name=stat[23] dir=in}
+B 5 -182.5 517.5 -177.5 522.5 {name=stat[22] dir=in}
+B 5 -162.5 517.5 -157.5 522.5 {name=stat[21] dir=in}
+B 5 -142.5 517.5 -137.5 522.5 {name=stat[20] dir=in}
+B 5 -122.5 517.5 -117.5 522.5 {name=stat[19] dir=in}
+B 5 -102.5 517.5 -97.5 522.5 {name=stat[18] dir=in}
+B 5 -82.5 517.5 -77.5 522.5 {name=stat[17] dir=in}
+B 5 -62.5 517.5 -57.5 522.5 {name=stat[16] dir=in}
+B 5 -42.5 517.5 -37.5 522.5 {name=stat[15] dir=in}
+B 5 -22.5 517.5 -17.5 522.5 {name=stat[14] dir=in}
+B 5 -2.5 517.5 2.5 522.5 {name=stat[13] dir=in}
+B 5 17.5 517.5 22.5 522.5 {name=stat[12] dir=in}
+B 5 37.5 517.5 42.5 522.5 {name=stat[11] dir=in}
+B 5 57.5 517.5 62.5 522.5 {name=stat[10] dir=in}
+B 5 77.5 517.5 82.5 522.5 {name=stat[9] dir=in}
+B 5 97.5 517.5 102.5 522.5 {name=stat[8] dir=in}
+B 5 117.5 517.5 122.5 522.5 {name=stat[7] dir=in}
+B 5 137.5 517.5 142.5 522.5 {name=stat[6] dir=in}
+B 5 157.5 517.5 162.5 522.5 {name=stat[5] dir=in}
+B 5 177.5 517.5 182.5 522.5 {name=stat[4] dir=in}
+B 5 197.5 517.5 202.5 522.5 {name=stat[3] dir=in}
+B 5 217.5 517.5 222.5 522.5 {name=stat[2] dir=in}
+B 5 237.5 517.5 242.5 522.5 {name=stat[1] dir=in}
+B 5 257.5 517.5 262.5 522.5 {name=stat[0] dir=in}
+B 5 277.5 517.5 282.5 522.5 {name=stat_rd[3] dir=out}
+B 5 297.5 517.5 302.5 522.5 {name=stat_rd[2] dir=out}
+B 5 317.5 517.5 322.5 522.5 {name=stat_rd[1] dir=out}
+B 5 337.5 517.5 342.5 522.5 {name=stat_rd[0] dir=out}
+B 5 1437.5 -522.5 1442.5 -517.5 {name=VPWR dir=inout}
+B 5 357.5 517.5 362.5 522.5 {name=VGND dir=inout}
+T {@symname} -1460 -546 0 0 0.3 0.3 {}
+T {@name} -1460 526 0 0 0.2 0.2 {}
+T {clk} -1455 -486 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -1455 -466 0 0 0.2 0.2 {undine_pin=rst_n}
+T {psel} -1455 -446 0 0 0.2 0.2 {undine_pin=psel}
+T {penable} -1455 -426 0 0 0.2 0.2 {undine_pin=penable}
+T {pwrite} -1455 -406 0 0 0.2 0.2 {undine_pin=pwrite}
+T {paddr[11]} -1455 -386 0 0 0.2 0.2 {undine_pin=paddr[11]}
+T {paddr[10]} -1455 -366 0 0 0.2 0.2 {undine_pin=paddr[10]}
+T {paddr[9]} -1455 -346 0 0 0.2 0.2 {undine_pin=paddr[9]}
+T {paddr[8]} -1455 -326 0 0 0.2 0.2 {undine_pin=paddr[8]}
+T {paddr[7]} -1455 -306 0 0 0.2 0.2 {undine_pin=paddr[7]}
+T {paddr[6]} -1455 -286 0 0 0.2 0.2 {undine_pin=paddr[6]}
+T {paddr[5]} -1455 -266 0 0 0.2 0.2 {undine_pin=paddr[5]}
+T {paddr[4]} -1455 -246 0 0 0.2 0.2 {undine_pin=paddr[4]}
+T {paddr[3]} -1455 -226 0 0 0.2 0.2 {undine_pin=paddr[3]}
+T {paddr[2]} -1455 -206 0 0 0.2 0.2 {undine_pin=paddr[2]}
+T {paddr[1]} -1455 -186 0 0 0.2 0.2 {undine_pin=paddr[1]}
+T {paddr[0]} -1455 -166 0 0 0.2 0.2 {undine_pin=paddr[0]}
+T {pwdata[31]} -1455 -146 0 0 0.2 0.2 {undine_pin=pwdata[31]}
+T {pwdata[30]} -1455 -126 0 0 0.2 0.2 {undine_pin=pwdata[30]}
+T {pwdata[29]} -1455 -106 0 0 0.2 0.2 {undine_pin=pwdata[29]}
+T {pwdata[28]} -1455 -86 0 0 0.2 0.2 {undine_pin=pwdata[28]}
+T {pwdata[27]} -1455 -66 0 0 0.2 0.2 {undine_pin=pwdata[27]}
+T {pwdata[26]} -1455 -46 0 0 0.2 0.2 {undine_pin=pwdata[26]}
+T {pwdata[25]} -1455 -26 0 0 0.2 0.2 {undine_pin=pwdata[25]}
+T {pwdata[24]} -1455 -6 0 0 0.2 0.2 {undine_pin=pwdata[24]}
+T {pwdata[23]} -1455 14 0 0 0.2 0.2 {undine_pin=pwdata[23]}
+T {pwdata[22]} -1455 34 0 0 0.2 0.2 {undine_pin=pwdata[22]}
+T {pwdata[21]} -1455 54 0 0 0.2 0.2 {undine_pin=pwdata[21]}
+T {pwdata[20]} -1455 74 0 0 0.2 0.2 {undine_pin=pwdata[20]}
+T {pwdata[19]} -1455 94 0 0 0.2 0.2 {undine_pin=pwdata[19]}
+T {pwdata[18]} -1455 114 0 0 0.2 0.2 {undine_pin=pwdata[18]}
+T {pwdata[17]} -1455 134 0 0 0.2 0.2 {undine_pin=pwdata[17]}
+T {pwdata[16]} -1455 154 0 0 0.2 0.2 {undine_pin=pwdata[16]}
+T {pwdata[15]} -1455 174 0 0 0.2 0.2 {undine_pin=pwdata[15]}
+T {pwdata[14]} -1455 194 0 0 0.2 0.2 {undine_pin=pwdata[14]}
+T {pwdata[13]} -1455 214 0 0 0.2 0.2 {undine_pin=pwdata[13]}
+T {pwdata[12]} -1455 234 0 0 0.2 0.2 {undine_pin=pwdata[12]}
+T {pwdata[11]} -1455 254 0 0 0.2 0.2 {undine_pin=pwdata[11]}
+T {pwdata[10]} -1455 274 0 0 0.2 0.2 {undine_pin=pwdata[10]}
+T {pwdata[9]} -1455 294 0 0 0.2 0.2 {undine_pin=pwdata[9]}
+T {pwdata[8]} -1455 314 0 0 0.2 0.2 {undine_pin=pwdata[8]}
+T {pwdata[7]} -1455 334 0 0 0.2 0.2 {undine_pin=pwdata[7]}
+T {pwdata[6]} -1455 354 0 0 0.2 0.2 {undine_pin=pwdata[6]}
+T {pwdata[5]} -1455 374 0 0 0.2 0.2 {undine_pin=pwdata[5]}
+T {pwdata[4]} -1455 394 0 0 0.2 0.2 {undine_pin=pwdata[4]}
+T {pwdata[3]} -1455 414 0 0 0.2 0.2 {undine_pin=pwdata[3]}
+T {pwdata[2]} -1455 434 0 0 0.2 0.2 {undine_pin=pwdata[2]}
+T {pwdata[1]} -1455 454 0 0 0.2 0.2 {undine_pin=pwdata[1]}
+T {pwdata[0]} -1455 474 0 0 0.2 0.2 {undine_pin=pwdata[0]}
+T {prdata[31]} 1455 -336 0 1 0.2 0.2 {undine_pin=prdata[31]}
+T {prdata[30]} 1455 -316 0 1 0.2 0.2 {undine_pin=prdata[30]}
+T {prdata[29]} 1455 -296 0 1 0.2 0.2 {undine_pin=prdata[29]}
+T {prdata[28]} 1455 -276 0 1 0.2 0.2 {undine_pin=prdata[28]}
+T {prdata[27]} 1455 -256 0 1 0.2 0.2 {undine_pin=prdata[27]}
+T {prdata[26]} 1455 -236 0 1 0.2 0.2 {undine_pin=prdata[26]}
+T {prdata[25]} 1455 -216 0 1 0.2 0.2 {undine_pin=prdata[25]}
+T {prdata[24]} 1455 -196 0 1 0.2 0.2 {undine_pin=prdata[24]}
+T {prdata[23]} 1455 -176 0 1 0.2 0.2 {undine_pin=prdata[23]}
+T {prdata[22]} 1455 -156 0 1 0.2 0.2 {undine_pin=prdata[22]}
+T {prdata[21]} 1455 -136 0 1 0.2 0.2 {undine_pin=prdata[21]}
+T {prdata[20]} 1455 -116 0 1 0.2 0.2 {undine_pin=prdata[20]}
+T {prdata[19]} 1455 -96 0 1 0.2 0.2 {undine_pin=prdata[19]}
+T {prdata[18]} 1455 -76 0 1 0.2 0.2 {undine_pin=prdata[18]}
+T {prdata[17]} 1455 -56 0 1 0.2 0.2 {undine_pin=prdata[17]}
+T {prdata[16]} 1455 -36 0 1 0.2 0.2 {undine_pin=prdata[16]}
+T {prdata[15]} 1455 -16 0 1 0.2 0.2 {undine_pin=prdata[15]}
+T {prdata[14]} 1455 4 0 1 0.2 0.2 {undine_pin=prdata[14]}
+T {prdata[13]} 1455 24 0 1 0.2 0.2 {undine_pin=prdata[13]}
+T {prdata[12]} 1455 44 0 1 0.2 0.2 {undine_pin=prdata[12]}
+T {prdata[11]} 1455 64 0 1 0.2 0.2 {undine_pin=prdata[11]}
+T {prdata[10]} 1455 84 0 1 0.2 0.2 {undine_pin=prdata[10]}
+T {prdata[9]} 1455 104 0 1 0.2 0.2 {undine_pin=prdata[9]}
+T {prdata[8]} 1455 124 0 1 0.2 0.2 {undine_pin=prdata[8]}
+T {prdata[7]} 1455 144 0 1 0.2 0.2 {undine_pin=prdata[7]}
+T {prdata[6]} 1455 164 0 1 0.2 0.2 {undine_pin=prdata[6]}
+T {prdata[5]} 1455 184 0 1 0.2 0.2 {undine_pin=prdata[5]}
+T {prdata[4]} 1455 204 0 1 0.2 0.2 {undine_pin=prdata[4]}
+T {prdata[3]} 1455 224 0 1 0.2 0.2 {undine_pin=prdata[3]}
+T {prdata[2]} 1455 244 0 1 0.2 0.2 {undine_pin=prdata[2]}
+T {prdata[1]} 1455 264 0 1 0.2 0.2 {undine_pin=prdata[1]}
+T {prdata[0]} 1455 284 0 1 0.2 0.2 {undine_pin=prdata[0]}
+T {pready} 1455 304 0 1 0.2 0.2 {undine_pin=pready}
+T {pslverr} 1455 324 0 1 0.2 0.2 {undine_pin=pslverr}
+T {cfg[127]} -1434 -495 1 0 0.2 0.2 {undine_pin=cfg[127]}
+T {cfg[126]} -1414 -495 1 0 0.2 0.2 {undine_pin=cfg[126]}
+T {cfg[125]} -1394 -495 1 0 0.2 0.2 {undine_pin=cfg[125]}
+T {cfg[124]} -1374 -495 1 0 0.2 0.2 {undine_pin=cfg[124]}
+T {cfg[123]} -1354 -495 1 0 0.2 0.2 {undine_pin=cfg[123]}
+T {cfg[122]} -1334 -495 1 0 0.2 0.2 {undine_pin=cfg[122]}
+T {cfg[121]} -1314 -495 1 0 0.2 0.2 {undine_pin=cfg[121]}
+T {cfg[120]} -1294 -495 1 0 0.2 0.2 {undine_pin=cfg[120]}
+T {cfg[119]} -1274 -495 1 0 0.2 0.2 {undine_pin=cfg[119]}
+T {cfg[118]} -1254 -495 1 0 0.2 0.2 {undine_pin=cfg[118]}
+T {cfg[117]} -1234 -495 1 0 0.2 0.2 {undine_pin=cfg[117]}
+T {cfg[116]} -1214 -495 1 0 0.2 0.2 {undine_pin=cfg[116]}
+T {cfg[115]} -1194 -495 1 0 0.2 0.2 {undine_pin=cfg[115]}
+T {cfg[114]} -1174 -495 1 0 0.2 0.2 {undine_pin=cfg[114]}
+T {cfg[113]} -1154 -495 1 0 0.2 0.2 {undine_pin=cfg[113]}
+T {cfg[112]} -1134 -495 1 0 0.2 0.2 {undine_pin=cfg[112]}
+T {cfg[111]} -1114 -495 1 0 0.2 0.2 {undine_pin=cfg[111]}
+T {cfg[110]} -1094 -495 1 0 0.2 0.2 {undine_pin=cfg[110]}
+T {cfg[109]} -1074 -495 1 0 0.2 0.2 {undine_pin=cfg[109]}
+T {cfg[108]} -1054 -495 1 0 0.2 0.2 {undine_pin=cfg[108]}
+T {cfg[107]} -1034 -495 1 0 0.2 0.2 {undine_pin=cfg[107]}
+T {cfg[106]} -1014 -495 1 0 0.2 0.2 {undine_pin=cfg[106]}
+T {cfg[105]} -994 -495 1 0 0.2 0.2 {undine_pin=cfg[105]}
+T {cfg[104]} -974 -495 1 0 0.2 0.2 {undine_pin=cfg[104]}
+T {cfg[103]} -954 -495 1 0 0.2 0.2 {undine_pin=cfg[103]}
+T {cfg[102]} -934 -495 1 0 0.2 0.2 {undine_pin=cfg[102]}
+T {cfg[101]} -914 -495 1 0 0.2 0.2 {undine_pin=cfg[101]}
+T {cfg[100]} -894 -495 1 0 0.2 0.2 {undine_pin=cfg[100]}
+T {cfg[99]} -874 -495 1 0 0.2 0.2 {undine_pin=cfg[99]}
+T {cfg[98]} -854 -495 1 0 0.2 0.2 {undine_pin=cfg[98]}
+T {cfg[97]} -834 -495 1 0 0.2 0.2 {undine_pin=cfg[97]}
+T {cfg[96]} -814 -495 1 0 0.2 0.2 {undine_pin=cfg[96]}
+T {cfg[95]} -794 -495 1 0 0.2 0.2 {undine_pin=cfg[95]}
+T {cfg[94]} -774 -495 1 0 0.2 0.2 {undine_pin=cfg[94]}
+T {cfg[93]} -754 -495 1 0 0.2 0.2 {undine_pin=cfg[93]}
+T {cfg[92]} -734 -495 1 0 0.2 0.2 {undine_pin=cfg[92]}
+T {cfg[91]} -714 -495 1 0 0.2 0.2 {undine_pin=cfg[91]}
+T {cfg[90]} -694 -495 1 0 0.2 0.2 {undine_pin=cfg[90]}
+T {cfg[89]} -674 -495 1 0 0.2 0.2 {undine_pin=cfg[89]}
+T {cfg[88]} -654 -495 1 0 0.2 0.2 {undine_pin=cfg[88]}
+T {cfg[87]} -634 -495 1 0 0.2 0.2 {undine_pin=cfg[87]}
+T {cfg[86]} -614 -495 1 0 0.2 0.2 {undine_pin=cfg[86]}
+T {cfg[85]} -594 -495 1 0 0.2 0.2 {undine_pin=cfg[85]}
+T {cfg[84]} -574 -495 1 0 0.2 0.2 {undine_pin=cfg[84]}
+T {cfg[83]} -554 -495 1 0 0.2 0.2 {undine_pin=cfg[83]}
+T {cfg[82]} -534 -495 1 0 0.2 0.2 {undine_pin=cfg[82]}
+T {cfg[81]} -514 -495 1 0 0.2 0.2 {undine_pin=cfg[81]}
+T {cfg[80]} -494 -495 1 0 0.2 0.2 {undine_pin=cfg[80]}
+T {cfg[79]} -474 -495 1 0 0.2 0.2 {undine_pin=cfg[79]}
+T {cfg[78]} -454 -495 1 0 0.2 0.2 {undine_pin=cfg[78]}
+T {cfg[77]} -434 -495 1 0 0.2 0.2 {undine_pin=cfg[77]}
+T {cfg[76]} -414 -495 1 0 0.2 0.2 {undine_pin=cfg[76]}
+T {cfg[75]} -394 -495 1 0 0.2 0.2 {undine_pin=cfg[75]}
+T {cfg[74]} -374 -495 1 0 0.2 0.2 {undine_pin=cfg[74]}
+T {cfg[73]} -354 -495 1 0 0.2 0.2 {undine_pin=cfg[73]}
+T {cfg[72]} -334 -495 1 0 0.2 0.2 {undine_pin=cfg[72]}
+T {cfg[71]} -314 -495 1 0 0.2 0.2 {undine_pin=cfg[71]}
+T {cfg[70]} -294 -495 1 0 0.2 0.2 {undine_pin=cfg[70]}
+T {cfg[69]} -274 -495 1 0 0.2 0.2 {undine_pin=cfg[69]}
+T {cfg[68]} -254 -495 1 0 0.2 0.2 {undine_pin=cfg[68]}
+T {cfg[67]} -234 -495 1 0 0.2 0.2 {undine_pin=cfg[67]}
+T {cfg[66]} -214 -495 1 0 0.2 0.2 {undine_pin=cfg[66]}
+T {cfg[65]} -194 -495 1 0 0.2 0.2 {undine_pin=cfg[65]}
+T {cfg[64]} -174 -495 1 0 0.2 0.2 {undine_pin=cfg[64]}
+T {cfg[63]} -154 -495 1 0 0.2 0.2 {undine_pin=cfg[63]}
+T {cfg[62]} -134 -495 1 0 0.2 0.2 {undine_pin=cfg[62]}
+T {cfg[61]} -114 -495 1 0 0.2 0.2 {undine_pin=cfg[61]}
+T {cfg[60]} -94 -495 1 0 0.2 0.2 {undine_pin=cfg[60]}
+T {cfg[59]} -74 -495 1 0 0.2 0.2 {undine_pin=cfg[59]}
+T {cfg[58]} -54 -495 1 0 0.2 0.2 {undine_pin=cfg[58]}
+T {cfg[57]} -34 -495 1 0 0.2 0.2 {undine_pin=cfg[57]}
+T {cfg[56]} -14 -495 1 0 0.2 0.2 {undine_pin=cfg[56]}
+T {cfg[55]} 6 -495 1 0 0.2 0.2 {undine_pin=cfg[55]}
+T {cfg[54]} 26 -495 1 0 0.2 0.2 {undine_pin=cfg[54]}
+T {cfg[53]} 46 -495 1 0 0.2 0.2 {undine_pin=cfg[53]}
+T {cfg[52]} 66 -495 1 0 0.2 0.2 {undine_pin=cfg[52]}
+T {cfg[51]} 86 -495 1 0 0.2 0.2 {undine_pin=cfg[51]}
+T {cfg[50]} 106 -495 1 0 0.2 0.2 {undine_pin=cfg[50]}
+T {cfg[49]} 126 -495 1 0 0.2 0.2 {undine_pin=cfg[49]}
+T {cfg[48]} 146 -495 1 0 0.2 0.2 {undine_pin=cfg[48]}
+T {cfg[47]} 166 -495 1 0 0.2 0.2 {undine_pin=cfg[47]}
+T {cfg[46]} 186 -495 1 0 0.2 0.2 {undine_pin=cfg[46]}
+T {cfg[45]} 206 -495 1 0 0.2 0.2 {undine_pin=cfg[45]}
+T {cfg[44]} 226 -495 1 0 0.2 0.2 {undine_pin=cfg[44]}
+T {cfg[43]} 246 -495 1 0 0.2 0.2 {undine_pin=cfg[43]}
+T {cfg[42]} 266 -495 1 0 0.2 0.2 {undine_pin=cfg[42]}
+T {cfg[41]} 286 -495 1 0 0.2 0.2 {undine_pin=cfg[41]}
+T {cfg[40]} 306 -495 1 0 0.2 0.2 {undine_pin=cfg[40]}
+T {cfg[39]} 326 -495 1 0 0.2 0.2 {undine_pin=cfg[39]}
+T {cfg[38]} 346 -495 1 0 0.2 0.2 {undine_pin=cfg[38]}
+T {cfg[37]} 366 -495 1 0 0.2 0.2 {undine_pin=cfg[37]}
+T {cfg[36]} 386 -495 1 0 0.2 0.2 {undine_pin=cfg[36]}
+T {cfg[35]} 406 -495 1 0 0.2 0.2 {undine_pin=cfg[35]}
+T {cfg[34]} 426 -495 1 0 0.2 0.2 {undine_pin=cfg[34]}
+T {cfg[33]} 446 -495 1 0 0.2 0.2 {undine_pin=cfg[33]}
+T {cfg[32]} 466 -495 1 0 0.2 0.2 {undine_pin=cfg[32]}
+T {cfg[31]} 486 -495 1 0 0.2 0.2 {undine_pin=cfg[31]}
+T {cfg[30]} 506 -495 1 0 0.2 0.2 {undine_pin=cfg[30]}
+T {cfg[29]} 526 -495 1 0 0.2 0.2 {undine_pin=cfg[29]}
+T {cfg[28]} 546 -495 1 0 0.2 0.2 {undine_pin=cfg[28]}
+T {cfg[27]} 566 -495 1 0 0.2 0.2 {undine_pin=cfg[27]}
+T {cfg[26]} 586 -495 1 0 0.2 0.2 {undine_pin=cfg[26]}
+T {cfg[25]} 606 -495 1 0 0.2 0.2 {undine_pin=cfg[25]}
+T {cfg[24]} 626 -495 1 0 0.2 0.2 {undine_pin=cfg[24]}
+T {cfg[23]} 646 -495 1 0 0.2 0.2 {undine_pin=cfg[23]}
+T {cfg[22]} 666 -495 1 0 0.2 0.2 {undine_pin=cfg[22]}
+T {cfg[21]} 686 -495 1 0 0.2 0.2 {undine_pin=cfg[21]}
+T {cfg[20]} 706 -495 1 0 0.2 0.2 {undine_pin=cfg[20]}
+T {cfg[19]} 726 -495 1 0 0.2 0.2 {undine_pin=cfg[19]}
+T {cfg[18]} 746 -495 1 0 0.2 0.2 {undine_pin=cfg[18]}
+T {cfg[17]} 766 -495 1 0 0.2 0.2 {undine_pin=cfg[17]}
+T {cfg[16]} 786 -495 1 0 0.2 0.2 {undine_pin=cfg[16]}
+T {cfg[15]} 806 -495 1 0 0.2 0.2 {undine_pin=cfg[15]}
+T {cfg[14]} 826 -495 1 0 0.2 0.2 {undine_pin=cfg[14]}
+T {cfg[13]} 846 -495 1 0 0.2 0.2 {undine_pin=cfg[13]}
+T {cfg[12]} 866 -495 1 0 0.2 0.2 {undine_pin=cfg[12]}
+T {cfg[11]} 886 -495 1 0 0.2 0.2 {undine_pin=cfg[11]}
+T {cfg[10]} 906 -495 1 0 0.2 0.2 {undine_pin=cfg[10]}
+T {cfg[9]} 926 -495 1 0 0.2 0.2 {undine_pin=cfg[9]}
+T {cfg[8]} 946 -495 1 0 0.2 0.2 {undine_pin=cfg[8]}
+T {cfg[7]} 966 -495 1 0 0.2 0.2 {undine_pin=cfg[7]}
+T {cfg[6]} 986 -495 1 0 0.2 0.2 {undine_pin=cfg[6]}
+T {cfg[5]} 1006 -495 1 0 0.2 0.2 {undine_pin=cfg[5]}
+T {cfg[4]} 1026 -495 1 0 0.2 0.2 {undine_pin=cfg[4]}
+T {cfg[3]} 1046 -495 1 0 0.2 0.2 {undine_pin=cfg[3]}
+T {cfg[2]} 1066 -495 1 0 0.2 0.2 {undine_pin=cfg[2]}
+T {cfg[1]} 1086 -495 1 0 0.2 0.2 {undine_pin=cfg[1]}
+T {cfg[0]} 1106 -495 1 0 0.2 0.2 {undine_pin=cfg[0]}
+T {cfg_wr[15]} 1126 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[15]}
+T {cfg_wr[14]} 1146 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[14]}
+T {cfg_wr[13]} 1166 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[13]}
+T {cfg_wr[12]} 1186 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[12]}
+T {cfg_wr[11]} 1206 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[11]}
+T {cfg_wr[10]} 1226 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[10]}
+T {cfg_wr[9]} 1246 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[9]}
+T {cfg_wr[8]} 1266 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[8]}
+T {cfg_wr[7]} 1286 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[7]}
+T {cfg_wr[6]} 1306 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[6]}
+T {cfg_wr[5]} 1326 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[5]}
+T {cfg_wr[4]} 1346 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[4]}
+T {cfg_wr[3]} 1366 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[3]}
+T {cfg_wr[2]} 1386 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[2]}
+T {cfg_wr[1]} 1406 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[1]}
+T {cfg_wr[0]} 1426 -495 1 0 0.2 0.2 {undine_pin=cfg_wr[0]}
+T {stat[31]} -366 495 3 0 0.2 0.2 {undine_pin=stat[31]}
+T {stat[30]} -346 495 3 0 0.2 0.2 {undine_pin=stat[30]}
+T {stat[29]} -326 495 3 0 0.2 0.2 {undine_pin=stat[29]}
+T {stat[28]} -306 495 3 0 0.2 0.2 {undine_pin=stat[28]}
+T {stat[27]} -286 495 3 0 0.2 0.2 {undine_pin=stat[27]}
+T {stat[26]} -266 495 3 0 0.2 0.2 {undine_pin=stat[26]}
+T {stat[25]} -246 495 3 0 0.2 0.2 {undine_pin=stat[25]}
+T {stat[24]} -226 495 3 0 0.2 0.2 {undine_pin=stat[24]}
+T {stat[23]} -206 495 3 0 0.2 0.2 {undine_pin=stat[23]}
+T {stat[22]} -186 495 3 0 0.2 0.2 {undine_pin=stat[22]}
+T {stat[21]} -166 495 3 0 0.2 0.2 {undine_pin=stat[21]}
+T {stat[20]} -146 495 3 0 0.2 0.2 {undine_pin=stat[20]}
+T {stat[19]} -126 495 3 0 0.2 0.2 {undine_pin=stat[19]}
+T {stat[18]} -106 495 3 0 0.2 0.2 {undine_pin=stat[18]}
+T {stat[17]} -86 495 3 0 0.2 0.2 {undine_pin=stat[17]}
+T {stat[16]} -66 495 3 0 0.2 0.2 {undine_pin=stat[16]}
+T {stat[15]} -46 495 3 0 0.2 0.2 {undine_pin=stat[15]}
+T {stat[14]} -26 495 3 0 0.2 0.2 {undine_pin=stat[14]}
+T {stat[13]} -6 495 3 0 0.2 0.2 {undine_pin=stat[13]}
+T {stat[12]} 14 495 3 0 0.2 0.2 {undine_pin=stat[12]}
+T {stat[11]} 34 495 3 0 0.2 0.2 {undine_pin=stat[11]}
+T {stat[10]} 54 495 3 0 0.2 0.2 {undine_pin=stat[10]}
+T {stat[9]} 74 495 3 0 0.2 0.2 {undine_pin=stat[9]}
+T {stat[8]} 94 495 3 0 0.2 0.2 {undine_pin=stat[8]}
+T {stat[7]} 114 495 3 0 0.2 0.2 {undine_pin=stat[7]}
+T {stat[6]} 134 495 3 0 0.2 0.2 {undine_pin=stat[6]}
+T {stat[5]} 154 495 3 0 0.2 0.2 {undine_pin=stat[5]}
+T {stat[4]} 174 495 3 0 0.2 0.2 {undine_pin=stat[4]}
+T {stat[3]} 194 495 3 0 0.2 0.2 {undine_pin=stat[3]}
+T {stat[2]} 214 495 3 0 0.2 0.2 {undine_pin=stat[2]}
+T {stat[1]} 234 495 3 0 0.2 0.2 {undine_pin=stat[1]}
+T {stat[0]} 254 495 3 0 0.2 0.2 {undine_pin=stat[0]}
+T {stat_rd[3]} 274 495 3 0 0.2 0.2 {undine_pin=stat_rd[3]}
+T {stat_rd[2]} 294 495 3 0 0.2 0.2 {undine_pin=stat_rd[2]}
+T {stat_rd[1]} 314 495 3 0 0.2 0.2 {undine_pin=stat_rd[1]}
+T {stat_rd[0]} 334 495 3 0 0.2 0.2 {undine_pin=stat_rd[0]}
+T {VPWR} 1446 -495 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} 354 495 3 0 0.2 0.2 {undine_pin=VGND}

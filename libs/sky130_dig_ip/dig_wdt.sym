@@ -1,0 +1,331 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -70 -700 70 -700 {}
+L 4 70 -700 70 700 {}
+L 4 70 700 -70 700 {}
+L 4 -70 700 -70 -700 {}
+L 4 -70 -680 -90 -680 {undine_pin=clk}
+L 4 -70 -660 -90 -660 {undine_pin=rst_n}
+L 4 -70 -640 -90 -640 {undine_pin=en}
+L 4 -70 -620 -90 -620 {undine_pin=rst_en}
+L 4 -70 -600 -90 -600 {undine_pin=load[31]}
+L 4 -70 -580 -90 -580 {undine_pin=load[30]}
+L 4 -70 -560 -90 -560 {undine_pin=load[29]}
+L 4 -70 -540 -90 -540 {undine_pin=load[28]}
+L 4 -70 -520 -90 -520 {undine_pin=load[27]}
+L 4 -70 -500 -90 -500 {undine_pin=load[26]}
+L 4 -70 -480 -90 -480 {undine_pin=load[25]}
+L 4 -70 -460 -90 -460 {undine_pin=load[24]}
+L 4 -70 -440 -90 -440 {undine_pin=load[23]}
+L 4 -70 -420 -90 -420 {undine_pin=load[22]}
+L 4 -70 -400 -90 -400 {undine_pin=load[21]}
+L 4 -70 -380 -90 -380 {undine_pin=load[20]}
+L 4 -70 -360 -90 -360 {undine_pin=load[19]}
+L 4 -70 -340 -90 -340 {undine_pin=load[18]}
+L 4 -70 -320 -90 -320 {undine_pin=load[17]}
+L 4 -70 -300 -90 -300 {undine_pin=load[16]}
+L 4 -70 -280 -90 -280 {undine_pin=load[15]}
+L 4 -70 -260 -90 -260 {undine_pin=load[14]}
+L 4 -70 -240 -90 -240 {undine_pin=load[13]}
+L 4 -70 -220 -90 -220 {undine_pin=load[12]}
+L 4 -70 -200 -90 -200 {undine_pin=load[11]}
+L 4 -70 -180 -90 -180 {undine_pin=load[10]}
+L 4 -70 -160 -90 -160 {undine_pin=load[9]}
+L 4 -70 -140 -90 -140 {undine_pin=load[8]}
+L 4 -70 -120 -90 -120 {undine_pin=load[7]}
+L 4 -70 -100 -90 -100 {undine_pin=load[6]}
+L 4 -70 -80 -90 -80 {undine_pin=load[5]}
+L 4 -70 -60 -90 -60 {undine_pin=load[4]}
+L 4 -70 -40 -90 -40 {undine_pin=load[3]}
+L 4 -70 -20 -90 -20 {undine_pin=load[2]}
+L 4 -70 0 -90 0 {undine_pin=load[1]}
+L 4 -70 20 -90 20 {undine_pin=load[0]}
+L 4 -70 40 -90 40 {undine_pin=warn[31]}
+L 4 -70 60 -90 60 {undine_pin=warn[30]}
+L 4 -70 80 -90 80 {undine_pin=warn[29]}
+L 4 -70 100 -90 100 {undine_pin=warn[28]}
+L 4 -70 120 -90 120 {undine_pin=warn[27]}
+L 4 -70 140 -90 140 {undine_pin=warn[26]}
+L 4 -70 160 -90 160 {undine_pin=warn[25]}
+L 4 -70 180 -90 180 {undine_pin=warn[24]}
+L 4 -70 200 -90 200 {undine_pin=warn[23]}
+L 4 -70 220 -90 220 {undine_pin=warn[22]}
+L 4 -70 240 -90 240 {undine_pin=warn[21]}
+L 4 -70 260 -90 260 {undine_pin=warn[20]}
+L 4 -70 280 -90 280 {undine_pin=warn[19]}
+L 4 -70 300 -90 300 {undine_pin=warn[18]}
+L 4 -70 320 -90 320 {undine_pin=warn[17]}
+L 4 -70 340 -90 340 {undine_pin=warn[16]}
+L 4 -70 360 -90 360 {undine_pin=warn[15]}
+L 4 -70 380 -90 380 {undine_pin=warn[14]}
+L 4 -70 400 -90 400 {undine_pin=warn[13]}
+L 4 -70 420 -90 420 {undine_pin=warn[12]}
+L 4 -70 440 -90 440 {undine_pin=warn[11]}
+L 4 -70 460 -90 460 {undine_pin=warn[10]}
+L 4 -70 480 -90 480 {undine_pin=warn[9]}
+L 4 -70 500 -90 500 {undine_pin=warn[8]}
+L 4 -70 520 -90 520 {undine_pin=warn[7]}
+L 4 -70 540 -90 540 {undine_pin=warn[6]}
+L 4 -70 560 -90 560 {undine_pin=warn[5]}
+L 4 -70 580 -90 580 {undine_pin=warn[4]}
+L 4 -70 600 -90 600 {undine_pin=warn[3]}
+L 4 -70 620 -90 620 {undine_pin=warn[2]}
+L 4 -70 640 -90 640 {undine_pin=warn[1]}
+L 4 -70 660 -90 660 {undine_pin=warn[0]}
+L 4 -70 680 -90 680 {undine_pin=kick}
+L 4 70 -340 90 -340 {undine_pin=count[31]}
+L 4 70 -320 90 -320 {undine_pin=count[30]}
+L 4 70 -300 90 -300 {undine_pin=count[29]}
+L 4 70 -280 90 -280 {undine_pin=count[28]}
+L 4 70 -260 90 -260 {undine_pin=count[27]}
+L 4 70 -240 90 -240 {undine_pin=count[26]}
+L 4 70 -220 90 -220 {undine_pin=count[25]}
+L 4 70 -200 90 -200 {undine_pin=count[24]}
+L 4 70 -180 90 -180 {undine_pin=count[23]}
+L 4 70 -160 90 -160 {undine_pin=count[22]}
+L 4 70 -140 90 -140 {undine_pin=count[21]}
+L 4 70 -120 90 -120 {undine_pin=count[20]}
+L 4 70 -100 90 -100 {undine_pin=count[19]}
+L 4 70 -80 90 -80 {undine_pin=count[18]}
+L 4 70 -60 90 -60 {undine_pin=count[17]}
+L 4 70 -40 90 -40 {undine_pin=count[16]}
+L 4 70 -20 90 -20 {undine_pin=count[15]}
+L 4 70 0 90 0 {undine_pin=count[14]}
+L 4 70 20 90 20 {undine_pin=count[13]}
+L 4 70 40 90 40 {undine_pin=count[12]}
+L 4 70 60 90 60 {undine_pin=count[11]}
+L 4 70 80 90 80 {undine_pin=count[10]}
+L 4 70 100 90 100 {undine_pin=count[9]}
+L 4 70 120 90 120 {undine_pin=count[8]}
+L 4 70 140 90 140 {undine_pin=count[7]}
+L 4 70 160 90 160 {undine_pin=count[6]}
+L 4 70 180 90 180 {undine_pin=count[5]}
+L 4 70 200 90 200 {undine_pin=count[4]}
+L 4 70 220 90 220 {undine_pin=count[3]}
+L 4 70 240 90 240 {undine_pin=count[2]}
+L 4 70 260 90 260 {undine_pin=count[1]}
+L 4 70 280 90 280 {undine_pin=count[0]}
+L 4 70 300 90 300 {undine_pin=warn_pulse}
+L 4 70 320 90 320 {undine_pin=timeout}
+L 4 70 340 90 340 {undine_pin=wdt_rst}
+L 4 0 -700 0 -720 {undine_pin=VPWR}
+L 4 0 700 0 720 {undine_pin=VGND}
+B 5 -92.5 -682.5 -87.5 -677.5 {name=clk dir=in}
+B 5 -92.5 -662.5 -87.5 -657.5 {name=rst_n dir=in}
+B 5 -92.5 -642.5 -87.5 -637.5 {name=en dir=in}
+B 5 -92.5 -622.5 -87.5 -617.5 {name=rst_en dir=in}
+B 5 -92.5 -602.5 -87.5 -597.5 {name=load[31] dir=in}
+B 5 -92.5 -582.5 -87.5 -577.5 {name=load[30] dir=in}
+B 5 -92.5 -562.5 -87.5 -557.5 {name=load[29] dir=in}
+B 5 -92.5 -542.5 -87.5 -537.5 {name=load[28] dir=in}
+B 5 -92.5 -522.5 -87.5 -517.5 {name=load[27] dir=in}
+B 5 -92.5 -502.5 -87.5 -497.5 {name=load[26] dir=in}
+B 5 -92.5 -482.5 -87.5 -477.5 {name=load[25] dir=in}
+B 5 -92.5 -462.5 -87.5 -457.5 {name=load[24] dir=in}
+B 5 -92.5 -442.5 -87.5 -437.5 {name=load[23] dir=in}
+B 5 -92.5 -422.5 -87.5 -417.5 {name=load[22] dir=in}
+B 5 -92.5 -402.5 -87.5 -397.5 {name=load[21] dir=in}
+B 5 -92.5 -382.5 -87.5 -377.5 {name=load[20] dir=in}
+B 5 -92.5 -362.5 -87.5 -357.5 {name=load[19] dir=in}
+B 5 -92.5 -342.5 -87.5 -337.5 {name=load[18] dir=in}
+B 5 -92.5 -322.5 -87.5 -317.5 {name=load[17] dir=in}
+B 5 -92.5 -302.5 -87.5 -297.5 {name=load[16] dir=in}
+B 5 -92.5 -282.5 -87.5 -277.5 {name=load[15] dir=in}
+B 5 -92.5 -262.5 -87.5 -257.5 {name=load[14] dir=in}
+B 5 -92.5 -242.5 -87.5 -237.5 {name=load[13] dir=in}
+B 5 -92.5 -222.5 -87.5 -217.5 {name=load[12] dir=in}
+B 5 -92.5 -202.5 -87.5 -197.5 {name=load[11] dir=in}
+B 5 -92.5 -182.5 -87.5 -177.5 {name=load[10] dir=in}
+B 5 -92.5 -162.5 -87.5 -157.5 {name=load[9] dir=in}
+B 5 -92.5 -142.5 -87.5 -137.5 {name=load[8] dir=in}
+B 5 -92.5 -122.5 -87.5 -117.5 {name=load[7] dir=in}
+B 5 -92.5 -102.5 -87.5 -97.5 {name=load[6] dir=in}
+B 5 -92.5 -82.5 -87.5 -77.5 {name=load[5] dir=in}
+B 5 -92.5 -62.5 -87.5 -57.5 {name=load[4] dir=in}
+B 5 -92.5 -42.5 -87.5 -37.5 {name=load[3] dir=in}
+B 5 -92.5 -22.5 -87.5 -17.5 {name=load[2] dir=in}
+B 5 -92.5 -2.5 -87.5 2.5 {name=load[1] dir=in}
+B 5 -92.5 17.5 -87.5 22.5 {name=load[0] dir=in}
+B 5 -92.5 37.5 -87.5 42.5 {name=warn[31] dir=in}
+B 5 -92.5 57.5 -87.5 62.5 {name=warn[30] dir=in}
+B 5 -92.5 77.5 -87.5 82.5 {name=warn[29] dir=in}
+B 5 -92.5 97.5 -87.5 102.5 {name=warn[28] dir=in}
+B 5 -92.5 117.5 -87.5 122.5 {name=warn[27] dir=in}
+B 5 -92.5 137.5 -87.5 142.5 {name=warn[26] dir=in}
+B 5 -92.5 157.5 -87.5 162.5 {name=warn[25] dir=in}
+B 5 -92.5 177.5 -87.5 182.5 {name=warn[24] dir=in}
+B 5 -92.5 197.5 -87.5 202.5 {name=warn[23] dir=in}
+B 5 -92.5 217.5 -87.5 222.5 {name=warn[22] dir=in}
+B 5 -92.5 237.5 -87.5 242.5 {name=warn[21] dir=in}
+B 5 -92.5 257.5 -87.5 262.5 {name=warn[20] dir=in}
+B 5 -92.5 277.5 -87.5 282.5 {name=warn[19] dir=in}
+B 5 -92.5 297.5 -87.5 302.5 {name=warn[18] dir=in}
+B 5 -92.5 317.5 -87.5 322.5 {name=warn[17] dir=in}
+B 5 -92.5 337.5 -87.5 342.5 {name=warn[16] dir=in}
+B 5 -92.5 357.5 -87.5 362.5 {name=warn[15] dir=in}
+B 5 -92.5 377.5 -87.5 382.5 {name=warn[14] dir=in}
+B 5 -92.5 397.5 -87.5 402.5 {name=warn[13] dir=in}
+B 5 -92.5 417.5 -87.5 422.5 {name=warn[12] dir=in}
+B 5 -92.5 437.5 -87.5 442.5 {name=warn[11] dir=in}
+B 5 -92.5 457.5 -87.5 462.5 {name=warn[10] dir=in}
+B 5 -92.5 477.5 -87.5 482.5 {name=warn[9] dir=in}
+B 5 -92.5 497.5 -87.5 502.5 {name=warn[8] dir=in}
+B 5 -92.5 517.5 -87.5 522.5 {name=warn[7] dir=in}
+B 5 -92.5 537.5 -87.5 542.5 {name=warn[6] dir=in}
+B 5 -92.5 557.5 -87.5 562.5 {name=warn[5] dir=in}
+B 5 -92.5 577.5 -87.5 582.5 {name=warn[4] dir=in}
+B 5 -92.5 597.5 -87.5 602.5 {name=warn[3] dir=in}
+B 5 -92.5 617.5 -87.5 622.5 {name=warn[2] dir=in}
+B 5 -92.5 637.5 -87.5 642.5 {name=warn[1] dir=in}
+B 5 -92.5 657.5 -87.5 662.5 {name=warn[0] dir=in}
+B 5 -92.5 677.5 -87.5 682.5 {name=kick dir=in}
+B 5 87.5 -342.5 92.5 -337.5 {name=count[31] dir=out}
+B 5 87.5 -322.5 92.5 -317.5 {name=count[30] dir=out}
+B 5 87.5 -302.5 92.5 -297.5 {name=count[29] dir=out}
+B 5 87.5 -282.5 92.5 -277.5 {name=count[28] dir=out}
+B 5 87.5 -262.5 92.5 -257.5 {name=count[27] dir=out}
+B 5 87.5 -242.5 92.5 -237.5 {name=count[26] dir=out}
+B 5 87.5 -222.5 92.5 -217.5 {name=count[25] dir=out}
+B 5 87.5 -202.5 92.5 -197.5 {name=count[24] dir=out}
+B 5 87.5 -182.5 92.5 -177.5 {name=count[23] dir=out}
+B 5 87.5 -162.5 92.5 -157.5 {name=count[22] dir=out}
+B 5 87.5 -142.5 92.5 -137.5 {name=count[21] dir=out}
+B 5 87.5 -122.5 92.5 -117.5 {name=count[20] dir=out}
+B 5 87.5 -102.5 92.5 -97.5 {name=count[19] dir=out}
+B 5 87.5 -82.5 92.5 -77.5 {name=count[18] dir=out}
+B 5 87.5 -62.5 92.5 -57.5 {name=count[17] dir=out}
+B 5 87.5 -42.5 92.5 -37.5 {name=count[16] dir=out}
+B 5 87.5 -22.5 92.5 -17.5 {name=count[15] dir=out}
+B 5 87.5 -2.5 92.5 2.5 {name=count[14] dir=out}
+B 5 87.5 17.5 92.5 22.5 {name=count[13] dir=out}
+B 5 87.5 37.5 92.5 42.5 {name=count[12] dir=out}
+B 5 87.5 57.5 92.5 62.5 {name=count[11] dir=out}
+B 5 87.5 77.5 92.5 82.5 {name=count[10] dir=out}
+B 5 87.5 97.5 92.5 102.5 {name=count[9] dir=out}
+B 5 87.5 117.5 92.5 122.5 {name=count[8] dir=out}
+B 5 87.5 137.5 92.5 142.5 {name=count[7] dir=out}
+B 5 87.5 157.5 92.5 162.5 {name=count[6] dir=out}
+B 5 87.5 177.5 92.5 182.5 {name=count[5] dir=out}
+B 5 87.5 197.5 92.5 202.5 {name=count[4] dir=out}
+B 5 87.5 217.5 92.5 222.5 {name=count[3] dir=out}
+B 5 87.5 237.5 92.5 242.5 {name=count[2] dir=out}
+B 5 87.5 257.5 92.5 262.5 {name=count[1] dir=out}
+B 5 87.5 277.5 92.5 282.5 {name=count[0] dir=out}
+B 5 87.5 297.5 92.5 302.5 {name=warn_pulse dir=out}
+B 5 87.5 317.5 92.5 322.5 {name=timeout dir=out}
+B 5 87.5 337.5 92.5 342.5 {name=wdt_rst dir=out}
+B 5 -2.5 -722.5 2.5 -717.5 {name=VPWR dir=inout}
+B 5 -2.5 717.5 2.5 722.5 {name=VGND dir=inout}
+T {@symname} -70 -746 0 0 0.3 0.3 {}
+T {@name} -70 726 0 0 0.2 0.2 {}
+T {clk} -65 -686 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -65 -666 0 0 0.2 0.2 {undine_pin=rst_n}
+T {en} -65 -646 0 0 0.2 0.2 {undine_pin=en}
+T {rst_en} -65 -626 0 0 0.2 0.2 {undine_pin=rst_en}
+T {load[31]} -65 -606 0 0 0.2 0.2 {undine_pin=load[31]}
+T {load[30]} -65 -586 0 0 0.2 0.2 {undine_pin=load[30]}
+T {load[29]} -65 -566 0 0 0.2 0.2 {undine_pin=load[29]}
+T {load[28]} -65 -546 0 0 0.2 0.2 {undine_pin=load[28]}
+T {load[27]} -65 -526 0 0 0.2 0.2 {undine_pin=load[27]}
+T {load[26]} -65 -506 0 0 0.2 0.2 {undine_pin=load[26]}
+T {load[25]} -65 -486 0 0 0.2 0.2 {undine_pin=load[25]}
+T {load[24]} -65 -466 0 0 0.2 0.2 {undine_pin=load[24]}
+T {load[23]} -65 -446 0 0 0.2 0.2 {undine_pin=load[23]}
+T {load[22]} -65 -426 0 0 0.2 0.2 {undine_pin=load[22]}
+T {load[21]} -65 -406 0 0 0.2 0.2 {undine_pin=load[21]}
+T {load[20]} -65 -386 0 0 0.2 0.2 {undine_pin=load[20]}
+T {load[19]} -65 -366 0 0 0.2 0.2 {undine_pin=load[19]}
+T {load[18]} -65 -346 0 0 0.2 0.2 {undine_pin=load[18]}
+T {load[17]} -65 -326 0 0 0.2 0.2 {undine_pin=load[17]}
+T {load[16]} -65 -306 0 0 0.2 0.2 {undine_pin=load[16]}
+T {load[15]} -65 -286 0 0 0.2 0.2 {undine_pin=load[15]}
+T {load[14]} -65 -266 0 0 0.2 0.2 {undine_pin=load[14]}
+T {load[13]} -65 -246 0 0 0.2 0.2 {undine_pin=load[13]}
+T {load[12]} -65 -226 0 0 0.2 0.2 {undine_pin=load[12]}
+T {load[11]} -65 -206 0 0 0.2 0.2 {undine_pin=load[11]}
+T {load[10]} -65 -186 0 0 0.2 0.2 {undine_pin=load[10]}
+T {load[9]} -65 -166 0 0 0.2 0.2 {undine_pin=load[9]}
+T {load[8]} -65 -146 0 0 0.2 0.2 {undine_pin=load[8]}
+T {load[7]} -65 -126 0 0 0.2 0.2 {undine_pin=load[7]}
+T {load[6]} -65 -106 0 0 0.2 0.2 {undine_pin=load[6]}
+T {load[5]} -65 -86 0 0 0.2 0.2 {undine_pin=load[5]}
+T {load[4]} -65 -66 0 0 0.2 0.2 {undine_pin=load[4]}
+T {load[3]} -65 -46 0 0 0.2 0.2 {undine_pin=load[3]}
+T {load[2]} -65 -26 0 0 0.2 0.2 {undine_pin=load[2]}
+T {load[1]} -65 -6 0 0 0.2 0.2 {undine_pin=load[1]}
+T {load[0]} -65 14 0 0 0.2 0.2 {undine_pin=load[0]}
+T {warn[31]} -65 34 0 0 0.2 0.2 {undine_pin=warn[31]}
+T {warn[30]} -65 54 0 0 0.2 0.2 {undine_pin=warn[30]}
+T {warn[29]} -65 74 0 0 0.2 0.2 {undine_pin=warn[29]}
+T {warn[28]} -65 94 0 0 0.2 0.2 {undine_pin=warn[28]}
+T {warn[27]} -65 114 0 0 0.2 0.2 {undine_pin=warn[27]}
+T {warn[26]} -65 134 0 0 0.2 0.2 {undine_pin=warn[26]}
+T {warn[25]} -65 154 0 0 0.2 0.2 {undine_pin=warn[25]}
+T {warn[24]} -65 174 0 0 0.2 0.2 {undine_pin=warn[24]}
+T {warn[23]} -65 194 0 0 0.2 0.2 {undine_pin=warn[23]}
+T {warn[22]} -65 214 0 0 0.2 0.2 {undine_pin=warn[22]}
+T {warn[21]} -65 234 0 0 0.2 0.2 {undine_pin=warn[21]}
+T {warn[20]} -65 254 0 0 0.2 0.2 {undine_pin=warn[20]}
+T {warn[19]} -65 274 0 0 0.2 0.2 {undine_pin=warn[19]}
+T {warn[18]} -65 294 0 0 0.2 0.2 {undine_pin=warn[18]}
+T {warn[17]} -65 314 0 0 0.2 0.2 {undine_pin=warn[17]}
+T {warn[16]} -65 334 0 0 0.2 0.2 {undine_pin=warn[16]}
+T {warn[15]} -65 354 0 0 0.2 0.2 {undine_pin=warn[15]}
+T {warn[14]} -65 374 0 0 0.2 0.2 {undine_pin=warn[14]}
+T {warn[13]} -65 394 0 0 0.2 0.2 {undine_pin=warn[13]}
+T {warn[12]} -65 414 0 0 0.2 0.2 {undine_pin=warn[12]}
+T {warn[11]} -65 434 0 0 0.2 0.2 {undine_pin=warn[11]}
+T {warn[10]} -65 454 0 0 0.2 0.2 {undine_pin=warn[10]}
+T {warn[9]} -65 474 0 0 0.2 0.2 {undine_pin=warn[9]}
+T {warn[8]} -65 494 0 0 0.2 0.2 {undine_pin=warn[8]}
+T {warn[7]} -65 514 0 0 0.2 0.2 {undine_pin=warn[7]}
+T {warn[6]} -65 534 0 0 0.2 0.2 {undine_pin=warn[6]}
+T {warn[5]} -65 554 0 0 0.2 0.2 {undine_pin=warn[5]}
+T {warn[4]} -65 574 0 0 0.2 0.2 {undine_pin=warn[4]}
+T {warn[3]} -65 594 0 0 0.2 0.2 {undine_pin=warn[3]}
+T {warn[2]} -65 614 0 0 0.2 0.2 {undine_pin=warn[2]}
+T {warn[1]} -65 634 0 0 0.2 0.2 {undine_pin=warn[1]}
+T {warn[0]} -65 654 0 0 0.2 0.2 {undine_pin=warn[0]}
+T {kick} -65 674 0 0 0.2 0.2 {undine_pin=kick}
+T {count[31]} 65 -346 0 1 0.2 0.2 {undine_pin=count[31]}
+T {count[30]} 65 -326 0 1 0.2 0.2 {undine_pin=count[30]}
+T {count[29]} 65 -306 0 1 0.2 0.2 {undine_pin=count[29]}
+T {count[28]} 65 -286 0 1 0.2 0.2 {undine_pin=count[28]}
+T {count[27]} 65 -266 0 1 0.2 0.2 {undine_pin=count[27]}
+T {count[26]} 65 -246 0 1 0.2 0.2 {undine_pin=count[26]}
+T {count[25]} 65 -226 0 1 0.2 0.2 {undine_pin=count[25]}
+T {count[24]} 65 -206 0 1 0.2 0.2 {undine_pin=count[24]}
+T {count[23]} 65 -186 0 1 0.2 0.2 {undine_pin=count[23]}
+T {count[22]} 65 -166 0 1 0.2 0.2 {undine_pin=count[22]}
+T {count[21]} 65 -146 0 1 0.2 0.2 {undine_pin=count[21]}
+T {count[20]} 65 -126 0 1 0.2 0.2 {undine_pin=count[20]}
+T {count[19]} 65 -106 0 1 0.2 0.2 {undine_pin=count[19]}
+T {count[18]} 65 -86 0 1 0.2 0.2 {undine_pin=count[18]}
+T {count[17]} 65 -66 0 1 0.2 0.2 {undine_pin=count[17]}
+T {count[16]} 65 -46 0 1 0.2 0.2 {undine_pin=count[16]}
+T {count[15]} 65 -26 0 1 0.2 0.2 {undine_pin=count[15]}
+T {count[14]} 65 -6 0 1 0.2 0.2 {undine_pin=count[14]}
+T {count[13]} 65 14 0 1 0.2 0.2 {undine_pin=count[13]}
+T {count[12]} 65 34 0 1 0.2 0.2 {undine_pin=count[12]}
+T {count[11]} 65 54 0 1 0.2 0.2 {undine_pin=count[11]}
+T {count[10]} 65 74 0 1 0.2 0.2 {undine_pin=count[10]}
+T {count[9]} 65 94 0 1 0.2 0.2 {undine_pin=count[9]}
+T {count[8]} 65 114 0 1 0.2 0.2 {undine_pin=count[8]}
+T {count[7]} 65 134 0 1 0.2 0.2 {undine_pin=count[7]}
+T {count[6]} 65 154 0 1 0.2 0.2 {undine_pin=count[6]}
+T {count[5]} 65 174 0 1 0.2 0.2 {undine_pin=count[5]}
+T {count[4]} 65 194 0 1 0.2 0.2 {undine_pin=count[4]}
+T {count[3]} 65 214 0 1 0.2 0.2 {undine_pin=count[3]}
+T {count[2]} 65 234 0 1 0.2 0.2 {undine_pin=count[2]}
+T {count[1]} 65 254 0 1 0.2 0.2 {undine_pin=count[1]}
+T {count[0]} 65 274 0 1 0.2 0.2 {undine_pin=count[0]}
+T {warn_pulse} 65 294 0 1 0.2 0.2 {undine_pin=warn_pulse}
+T {timeout} 65 314 0 1 0.2 0.2 {undine_pin=timeout}
+T {wdt_rst} 65 334 0 1 0.2 0.2 {undine_pin=wdt_rst}
+T {VPWR} 6 -695 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 695 3 0 0.2 0.2 {undine_pin=VGND}

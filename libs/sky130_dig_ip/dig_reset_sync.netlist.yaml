@@ -1,0 +1,44 @@
+version: 1
+ports:
+- {name: clk, type: ipin}
+- {name: rst_n, type: ipin}
+- {name: rst_n_out, type: opin}
+- {name: VPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  x_1_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_1_0__leaf_clk, D: net, RESET_B: net1, Q: sr_0_}
+  x_2_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_1_1__leaf_clk, D: net3, RESET_B: net1, Q: net2}
+  x_1__3:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: net, LO: nc__1__3_LO}
+  xoutput2:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net2, X: rst_n_out}
+  xclkbuf_0_clk:
+    symbol: sky130_stdcells/clkbuf_16.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clk, X: clknet_0_clk}
+  xclkbuf_1_0__f_clk:
+    symbol: sky130_stdcells/clkbuf_16.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_1_0__leaf_clk}
+  xclkbuf_1_1__f_clk:
+    symbol: sky130_stdcells/clkbuf_16.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_1_1__leaf_clk}
+  xhold4:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: sr_0_, X: net3}
+  xinput1:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: rst_n, X: net1}

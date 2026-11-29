@@ -1,0 +1,2621 @@
+version: 1
+ports:
+- {name: clk, type: ipin}
+- {name: rst_n, type: ipin}
+- {name: psel, type: ipin}
+- {name: penable, type: ipin}
+- {name: pwrite, type: ipin}
+- {name: 'paddr[11]', type: ipin}
+- {name: 'paddr[10]', type: ipin}
+- {name: 'paddr[9]', type: ipin}
+- {name: 'paddr[8]', type: ipin}
+- {name: 'paddr[7]', type: ipin}
+- {name: 'paddr[6]', type: ipin}
+- {name: 'paddr[5]', type: ipin}
+- {name: 'paddr[4]', type: ipin}
+- {name: 'paddr[3]', type: ipin}
+- {name: 'paddr[2]', type: ipin}
+- {name: 'paddr[1]', type: ipin}
+- {name: 'paddr[0]', type: ipin}
+- {name: 'pwdata[31]', type: ipin}
+- {name: 'pwdata[30]', type: ipin}
+- {name: 'pwdata[29]', type: ipin}
+- {name: 'pwdata[28]', type: ipin}
+- {name: 'pwdata[27]', type: ipin}
+- {name: 'pwdata[26]', type: ipin}
+- {name: 'pwdata[25]', type: ipin}
+- {name: 'pwdata[24]', type: ipin}
+- {name: 'pwdata[23]', type: ipin}
+- {name: 'pwdata[22]', type: ipin}
+- {name: 'pwdata[21]', type: ipin}
+- {name: 'pwdata[20]', type: ipin}
+- {name: 'pwdata[19]', type: ipin}
+- {name: 'pwdata[18]', type: ipin}
+- {name: 'pwdata[17]', type: ipin}
+- {name: 'pwdata[16]', type: ipin}
+- {name: 'pwdata[15]', type: ipin}
+- {name: 'pwdata[14]', type: ipin}
+- {name: 'pwdata[13]', type: ipin}
+- {name: 'pwdata[12]', type: ipin}
+- {name: 'pwdata[11]', type: ipin}
+- {name: 'pwdata[10]', type: ipin}
+- {name: 'pwdata[9]', type: ipin}
+- {name: 'pwdata[8]', type: ipin}
+- {name: 'pwdata[7]', type: ipin}
+- {name: 'pwdata[6]', type: ipin}
+- {name: 'pwdata[5]', type: ipin}
+- {name: 'pwdata[4]', type: ipin}
+- {name: 'pwdata[3]', type: ipin}
+- {name: 'pwdata[2]', type: ipin}
+- {name: 'pwdata[1]', type: ipin}
+- {name: 'pwdata[0]', type: ipin}
+- {name: 'prdata[31]', type: opin}
+- {name: 'prdata[30]', type: opin}
+- {name: 'prdata[29]', type: opin}
+- {name: 'prdata[28]', type: opin}
+- {name: 'prdata[27]', type: opin}
+- {name: 'prdata[26]', type: opin}
+- {name: 'prdata[25]', type: opin}
+- {name: 'prdata[24]', type: opin}
+- {name: 'prdata[23]', type: opin}
+- {name: 'prdata[22]', type: opin}
+- {name: 'prdata[21]', type: opin}
+- {name: 'prdata[20]', type: opin}
+- {name: 'prdata[19]', type: opin}
+- {name: 'prdata[18]', type: opin}
+- {name: 'prdata[17]', type: opin}
+- {name: 'prdata[16]', type: opin}
+- {name: 'prdata[15]', type: opin}
+- {name: 'prdata[14]', type: opin}
+- {name: 'prdata[13]', type: opin}
+- {name: 'prdata[12]', type: opin}
+- {name: 'prdata[11]', type: opin}
+- {name: 'prdata[10]', type: opin}
+- {name: 'prdata[9]', type: opin}
+- {name: 'prdata[8]', type: opin}
+- {name: 'prdata[7]', type: opin}
+- {name: 'prdata[6]', type: opin}
+- {name: 'prdata[5]', type: opin}
+- {name: 'prdata[4]', type: opin}
+- {name: 'prdata[3]', type: opin}
+- {name: 'prdata[2]', type: opin}
+- {name: 'prdata[1]', type: opin}
+- {name: 'prdata[0]', type: opin}
+- {name: pready, type: opin}
+- {name: pslverr, type: opin}
+- {name: irq, type: opin}
+- {name: scl_i, type: ipin}
+- {name: scl_o_en, type: opin}
+- {name: sda_i, type: ipin}
+- {name: sda_o_en, type: opin}
+- {name: VPWR, type: iopin}
+- {name: VGND, type: iopin}
+instances:
+  x_619_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_11_0_clk, D: net131, RESET_B: net88, Q: rx_data_0_}
+  x_620_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_11_0_clk, D: _030_, RESET_B: net88, Q: rx_data_1_}
+  x_621_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_10_0_clk, D: net134, RESET_B: net89, Q: rx_data_2_}
+  x_622_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_10_0_clk, D: net142, RESET_B: net89, Q: rx_data_3_}
+  x_623_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_8_0_clk, D: net127, RESET_B: net92, Q: rx_data_4_}
+  x_624_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_8_0_clk, D: net124, RESET_B: net92, Q: rx_data_5_}
+  x_625_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_9_0_clk, D: net129, RESET_B: net92, Q: rx_data_6_}
+  x_626_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_9_0_clk, D: net136, RESET_B: net79, Q: rx_data_7_}
+  x_627_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_12_0_clk, D: _037_, RESET_B: net95, Q: busy}
+  x_628_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_14_0_clk, D: _038_, RESET_B: net93, Q: arb_lost}
+  x_629_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_14_0_clk, D: _039_, RESET_B: net94, Q: rx_nack}
+  x_630_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_15_0_clk, D: _040_, RESET_B: net94, Q: u_core_phase_0_}
+  x_631_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_13_0_clk, D: _041_, RESET_B: net96, Q: u_core_phase_1_}
+  x_632_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_15_0_clk, D: _042_, RESET_B: net94, Q: u_core_phase_2_}
+  x_633_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_6_0_clk, D: _043_, RESET_B: net87, Q: u_core_bitn_0_}
+  x_634_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_6_0_clk, D: _044_, RESET_B: net87, Q: u_core_bitn_1_}
+  x_635_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_7_0_clk, D: _045_, RESET_B: net87, Q: u_core_bitn_2_}
+  x_636_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_13_0_clk, D: _046_, RESET_B: net96, Q: u_core_bitn_3_}
+  x_637_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_11_0_clk, D: _047_, RESET_B: net88, Q: u_core_sr_0_}
+  x_638_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_10_0_clk, D: _048_, RESET_B: net89, Q: u_core_sr_1_}
+  x_639_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_10_0_clk, D: _049_, RESET_B: net89, Q: u_core_sr_2_}
+  x_640_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_10_0_clk, D: _050_, RESET_B: net88, Q: u_core_sr_3_}
+  x_641_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_10_0_clk, D: _051_, RESET_B: net92, Q: u_core_sr_4_}
+  x_642_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_8_0_clk, D: _052_, RESET_B: net92, Q: u_core_sr_5_}
+  x_643_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_9_0_clk, D: _053_, RESET_B: net91, Q: u_core_sr_6_}
+  x_644_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_12_0_clk, D: _054_, RESET_B: net91, Q: u_core_sr_7_}
+  x_645_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_15_0_clk, D: _055_, RESET_B: net94, Q: u_core_rbit}
+  x_646_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_13_0_clk, D: _056_, RESET_B: net95, Q: u_core_f_stop}
+  x_647_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_6_0_clk, D: _057_, RESET_B: net86, Q: u_core_f_write}
+  x_648_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_12_0_clk, D: _058_, RESET_B: net95, Q: u_core_f_read}
+  x_649_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_12_0_clk, D: _059_, RESET_B: net86, Q: u_core_f_nack}
+  x_652_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_3_0_clk, D: _062_, RESET_B: net79, Q: prescale_0_}
+  x_653_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_2_0_clk, D: _063_, RESET_B: net81, Q: prescale_1_}
+  x_659_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_3_0_clk, D: _069_, RESET_B: net78, Q: prescale_7_}
+  x_660_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_0_0_clk, D: _070_, RESET_B: net78, Q: prescale_8_}
+  x_661_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_1_0_clk, D: _071_, RESET_B: net78, Q: prescale_9_}
+  x_662_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_1_0_clk, D: _072_, RESET_B: net84, Q: prescale_10_}
+  x_663_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_1_0_clk, D: _073_, RESET_B: net84, Q: prescale_11_}
+  x_664_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_1_0_clk, D: _074_, RESET_B: net84, Q: prescale_12_}
+  x_665_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_1_0_clk, D: _075_, RESET_B: net85, Q: prescale_13_}
+  x_666_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_1_0_clk, D: _076_, RESET_B: net84, Q: prescale_14_}
+  x_667_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_4_0_clk, D: _077_, RESET_B: net85, Q: prescale_15_}
+  x_668_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_12_0_clk, D: _078_, RESET_B: net91, Q: en}
+  x_669_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_12_0_clk, D: _079_, RESET_B: net90, Q: irq_en}
+  x_670_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_14_0_clk, D: _080_, RESET_B: net90, Q: done_flag}
+  x_671_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_14_0_clk, D: net148, RESET_B: net90, Q: al_flag}
+  x_672_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_11_0_clk, D: _082_, RESET_B: net90, Q: txdata_0_}
+  x_673_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_11_0_clk, D: _083_, RESET_B: net90, Q: txdata_1_}
+  x_674_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_11_0_clk, D: _084_, RESET_B: net89, Q: txdata_2_}
+  x_675_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_9_0_clk, D: _085_, RESET_B: net88, Q: txdata_3_}
+  x_676_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_8_0_clk, D: _086_, RESET_B: net91, Q: txdata_4_}
+  x_677_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_8_0_clk, D: _087_, RESET_B: net80, Q: txdata_5_}
+  x_678_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_9_0_clk, D: _088_, RESET_B: net80, Q: txdata_6_}
+  x_679_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_9_0_clk, D: _089_, RESET_B: net81, Q: txdata_7_}
+  x_681_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_13_0_clk, D: _001_, RESET_B: net96, Q: u_core_state_1_}
+  x_682_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_13_0_clk, D: _002_, RESET_B: net93, Q: u_core_state_2_}
+  x_683_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_13_0_clk, D: _003_, RESET_B: net94, Q: u_core_state_3_}
+  x_684_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_7_0_clk, D: _021_, RESET_B: net87, Q: u_core_scl_cnt_0_}
+  x_685_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_7_0_clk, D: _022_, RESET_B: net83, Q: u_core_scl_cnt_1_}
+  x_686_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_5_0_clk, D: _023_, RESET_B: net83, Q: u_core_scl_cnt_2_}
+  x_689_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_2_0_clk, D: _004_, RESET_B: net80, Q: u_core_cnt_0_}
+  x_690_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_2_0_clk, D: _011_, RESET_B: net80, Q: u_core_cnt_1_}
+  x_691_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_2_0_clk, D: _012_, RESET_B: net79, Q: u_core_cnt_2_}
+  x_692_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_0_0_clk, D: _013_, RESET_B: net77, Q: u_core_cnt_3_}
+  x_693_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_0_0_clk, D: _014_, RESET_B: net77, Q: u_core_cnt_4_}
+  x_694_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_0_0_clk, D: _015_, RESET_B: net77, Q: u_core_cnt_5_}
+  x_695_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_0_0_clk, D: _016_, RESET_B: net77, Q: u_core_cnt_6_}
+  x_696_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_3_0_clk, D: _017_, RESET_B: net78, Q: u_core_cnt_7_}
+  x_697_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_3_0_clk, D: _018_, RESET_B: net81, Q: u_core_cnt_8_}
+  x_698_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_3_0_clk, D: _019_, RESET_B: net81, Q: u_core_cnt_9_}
+  x_699_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_6_0_clk, D: _005_, RESET_B: net86, Q: u_core_cnt_10_}
+  x_700_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_6_0_clk, D: _006_, RESET_B: net87, Q: u_core_cnt_11_}
+  x_701_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_6_0_clk, D: _007_, RESET_B: net97, Q: u_core_cnt_12_}
+  x_702_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_7_0_clk, D: _008_, RESET_B: net83, Q: u_core_cnt_13_}
+  x_703_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_4_0_clk, D: _009_, RESET_B: net85, Q: u_core_cnt_14_}
+  x_704_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_4_0_clk, D: net163, RESET_B: net83, Q: u_core_cnt_15_}
+  x_705_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_5_0_clk, D: _025_, RESET_B: net85, Q: u_core_sda_cnt_0_}
+  x_706_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_5_0_clk, D: net159, RESET_B: net82, Q: u_core_sda_cnt_1_}
+  x_707_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_4_0_clk, D: _027_, RESET_B: net82, Q: u_core_sda_cnt_2_}
+  x_710_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_14_0_clk, D: _020_, RESET_B: net93, Q: done}
+  x_711_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_15_0_clk, D: _028_, RESET_B: net94, Q: net51}
+  x_712_:
+    symbol: sky130_stdcells/dfrtp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_15_0_clk, D: _024_, RESET_B: net96, Q: net50}
+  x_650_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_7_0_clk, D: _060_, SET_B: net87, Q: u_core_scl_s}
+  x_651_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_5_0_clk, D: _061_, SET_B: net83, Q: u_core_sda_s}
+  x_654_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_2_0_clk, D: _064_, SET_B: net80, Q: prescale_2_}
+  x_655_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_3_0_clk, D: _065_, SET_B: net78, Q: prescale_3_}
+  x_656_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_2_0_clk, D: _066_, SET_B: net79, Q: prescale_4_}
+  x_657_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_8_0_clk, D: _067_, SET_B: net80, Q: prescale_5_}
+  x_658_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_0_0_clk, D: _068_, SET_B: net77, Q: prescale_6_}
+  x_680_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_14_0_clk, D: _000_, SET_B: net93, Q: u_core_state_0_}
+  x_687_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_4_0_clk, D: net32, SET_B: net82, Q: u_core_sda_q_0_}
+  x_688_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_5_0_clk, D: net119, SET_B: net83, Q: u_core_sda_q_1_}
+  x_708_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_4_0_clk, D: net31, SET_B: net82, Q: u_core_scl_q_0_}
+  x_709_:
+    symbol: sky130_stdcells/dfstp_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {CLK: clknet_4_5_0_clk, D: net120, SET_B: net85, Q: u_core_scl_q_1_}
+  xdig_apb_i2c_master:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_HI, LO: 'prdata[16]'}
+  xdig_apb_i2c_master_102:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_102_HI, LO: 'prdata[17]'}
+  xdig_apb_i2c_master_103:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_103_HI, LO: 'prdata[18]'}
+  xdig_apb_i2c_master_104:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_104_HI, LO: 'prdata[19]'}
+  xdig_apb_i2c_master_105:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_105_HI, LO: 'prdata[20]'}
+  xdig_apb_i2c_master_106:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_106_HI, LO: 'prdata[21]'}
+  xdig_apb_i2c_master_107:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_107_HI, LO: 'prdata[22]'}
+  xdig_apb_i2c_master_108:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_108_HI, LO: 'prdata[23]'}
+  xdig_apb_i2c_master_109:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_109_HI, LO: 'prdata[24]'}
+  xdig_apb_i2c_master_110:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_110_HI, LO: 'prdata[25]'}
+  xdig_apb_i2c_master_111:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_111_HI, LO: 'prdata[26]'}
+  xdig_apb_i2c_master_112:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_112_HI, LO: 'prdata[27]'}
+  xdig_apb_i2c_master_113:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_113_HI, LO: 'prdata[28]'}
+  xdig_apb_i2c_master_114:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_114_HI, LO: 'prdata[29]'}
+  xdig_apb_i2c_master_115:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_115_HI, LO: 'prdata[30]'}
+  xdig_apb_i2c_master_116:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_116_HI, LO: 'prdata[31]'}
+  xdig_apb_i2c_master_117:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: nc_dig_apb_i2c_master_117_HI, LO: pslverr}
+  xdig_apb_i2c_master_118:
+    symbol: sky130_stdcells/conb_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {HI: pready, LO: nc_dig_apb_i2c_master_118_LO}
+  xfanout53:
+    symbol: sky130_stdcells/buf_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _209_, X: net53}
+  xinput13:
+    symbol: sky130_stdcells/buf_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[0]', X: net13}
+  xinput20:
+    symbol: sky130_stdcells/buf_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[1]', X: net20}
+  xinput22:
+    symbol: sky130_stdcells/buf_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[3]', X: net22}
+  xmax_cap58:
+    symbol: sky130_stdcells/buf_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net59, X: net58}
+  xfanout56:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _296_, X: net56}
+  xinput21:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[2]', X: net21}
+  xload_slew83:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net82, X: net83}
+  xload_slew85:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net84, X: net85}
+  xload_slew87:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net86, X: net87}
+  xmax_cap52:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _284_, X: net52}
+  xoutput33:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net33, X: irq}
+  xoutput34:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net34, X: 'prdata[0]'}
+  xoutput35:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net35, X: 'prdata[10]'}
+  xoutput36:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net36, X: 'prdata[11]'}
+  xoutput37:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net37, X: 'prdata[12]'}
+  xoutput38:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net38, X: 'prdata[13]'}
+  xoutput39:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net39, X: 'prdata[14]'}
+  xoutput40:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net40, X: 'prdata[15]'}
+  xoutput41:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net41, X: 'prdata[1]'}
+  xoutput42:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net42, X: 'prdata[2]'}
+  xoutput43:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net43, X: 'prdata[3]'}
+  xoutput44:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net44, X: 'prdata[4]'}
+  xoutput45:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net45, X: 'prdata[5]'}
+  xoutput46:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net46, X: 'prdata[6]'}
+  xoutput47:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net47, X: 'prdata[7]'}
+  xoutput48:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net48, X: 'prdata[8]'}
+  xoutput49:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net49, X: 'prdata[9]'}
+  xoutput50:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net50, X: scl_o_en}
+  xoutput51:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net51, X: sda_o_en}
+  xwire55:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _153_, X: net55}
+  xwire94:
+    symbol: sky130_stdcells/buf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net93, X: net94}
+  xmax_cap71:
+    symbol: sky130_stdcells/clkbuf_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _246_, X: net71}
+  xload_slew64:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net63, X: net64}
+  xload_slew73:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net72, X: net73}
+  xload_slew75:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net76, X: net75}
+  xload_slew76:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net74, X: net76}
+  xload_slew78:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net77, X: net78}
+  xload_slew80:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net79, X: net80}
+  xload_slew89:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net88, X: net89}
+  xload_slew92:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net91, X: net92}
+  xload_slew96:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net95, X: net96}
+  xload_slew98:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net97, X: net98}
+  xmax_cap59:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _113_, X: net59}
+  xmax_cap60:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _244_, X: net60}
+  xmax_cap61:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _241_, X: net61}
+  xmax_cap65:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _111_, X: net65}
+  xmax_cap99:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net22, X: net99}
+  xwire100:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net20, X: net100}
+  xwire101:
+    symbol: sky130_stdcells/clkbuf_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net13, X: net101}
+  xclkload0:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_0_0_clk, X: nc_clkload0_X}
+  xclkload1:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_1_0_clk, X: nc_clkload1_X}
+  xclkload2:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_2_0_clk, X: nc_clkload2_X}
+  xclkload3:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_3_0_clk, X: nc_clkload3_X}
+  xclkload4:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_4_0_clk, X: nc_clkload4_X}
+  xclkload5:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_6_0_clk, X: nc_clkload5_X}
+  xclkload6:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_7_0_clk, X: nc_clkload6_X}
+  xclkload7:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_8_0_clk, X: nc_clkload7_X}
+  xclkload8:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_9_0_clk, X: nc_clkload8_X}
+  xclkload9:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_10_0_clk, X: nc_clkload9_X}
+  xclkload10:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_11_0_clk, X: nc_clkload10_X}
+  xclkload11:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_12_0_clk, X: nc_clkload11_X}
+  xclkload12:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_13_0_clk, X: nc_clkload12_X}
+  xclkload13:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_14_0_clk, X: nc_clkload13_X}
+  xclkload14:
+    symbol: sky130_stdcells/clkbuf_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_4_15_0_clk, X: nc_clkload14_X}
+  xclkbuf_4_0_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_0_0_clk}
+  xclkbuf_4_1_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_1_0_clk}
+  xclkbuf_4_2_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_2_0_clk}
+  xclkbuf_4_3_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_3_0_clk}
+  xclkbuf_4_4_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_4_0_clk}
+  xclkbuf_4_5_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_5_0_clk}
+  xclkbuf_4_6_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_6_0_clk}
+  xclkbuf_4_7_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_7_0_clk}
+  xclkbuf_4_8_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_8_0_clk}
+  xclkbuf_4_9_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_9_0_clk}
+  xclkbuf_4_10_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_10_0_clk}
+  xclkbuf_4_11_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_11_0_clk}
+  xclkbuf_4_12_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_12_0_clk}
+  xclkbuf_4_13_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_13_0_clk}
+  xclkbuf_4_14_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_14_0_clk}
+  xclkbuf_4_15_0_clk:
+    symbol: sky130_stdcells/clkbuf_8.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clknet_0_clk, X: clknet_4_15_0_clk}
+  xclkbuf_0_clk:
+    symbol: sky130_stdcells/clkbuf_16.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: clk, X: clknet_0_clk}
+  xfanout54:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _209_, X: net54}
+  xfanout57:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _296_, X: net57}
+  xfanout62:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net63, X: net62}
+  xfanout63:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _239_, X: net63}
+  xfanout72:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net76, X: net72}
+  xfanout74:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_0_, X: net74}
+  xfanout77:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net81, X: net77}
+  xfanout79:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net81, X: net79}
+  xfanout81:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net97, X: net81}
+  xfanout82:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net85, X: net82}
+  xfanout84:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net86, X: net84}
+  xfanout86:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net97, X: net86}
+  xfanout88:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net98, X: net88}
+  xfanout90:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net91, X: net90}
+  xfanout91:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net98, X: net91}
+  xfanout93:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net95, X: net93}
+  xfanout95:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net98, X: net95}
+  xfanout97:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net30, X: net97}
+  xinput1:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[10]', X: net1}
+  xinput2:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[11]', X: net2}
+  xinput3:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[2]', X: net3}
+  xinput4:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[3]', X: net4}
+  xinput5:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[4]', X: net5}
+  xinput6:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[5]', X: net6}
+  xinput7:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[6]', X: net7}
+  xinput8:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[7]', X: net8}
+  xinput9:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[8]', X: net9}
+  xinput10:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'paddr[9]', X: net10}
+  xinput11:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: penable, X: net11}
+  xinput12:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: psel, X: net12}
+  xinput14:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[10]', X: net14}
+  xinput15:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[11]', X: net15}
+  xinput16:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[12]', X: net16}
+  xinput17:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[13]', X: net17}
+  xinput18:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[14]', X: net18}
+  xinput19:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[15]', X: net19}
+  xinput23:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[4]', X: net23}
+  xinput24:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[5]', X: net24}
+  xinput25:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[6]', X: net25}
+  xinput26:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[7]', X: net26}
+  xinput27:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[8]', X: net27}
+  xinput28:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: 'pwdata[9]', X: net28}
+  xinput29:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: pwrite, X: net29}
+  xinput30:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: rst_n, X: net30}
+  xinput31:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: scl_i, X: net31}
+  xinput32:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: sda_i, X: net32}
+  xmax_cap66:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net67, X: net66}
+  xmax_cap67:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net68, X: net67}
+  xmax_cap69:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _246_, X: net69}
+  xmax_cap70:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net71, X: net70}
+  xwire68:
+    symbol: sky130_stdcells/clkdlybuf4s25_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _246_, X: net68}
+  xhold119:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sda_q_0_, X: net119}
+  xhold120:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_scl_q_0_, X: net120}
+  xhold121:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_scl_cnt_0_, X: net121}
+  xhold122:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sda_cnt_0_, X: net122}
+  xhold123:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_4_, X: net123}
+  xhold124:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _034_, X: net124}
+  xhold125:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_scl_cnt_2_, X: net125}
+  xhold126:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_3_, X: net126}
+  xhold127:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _033_, X: net127}
+  xhold128:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_5_, X: net128}
+  xhold129:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _035_, X: net129}
+  xhold130:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_rbit, X: net130}
+  xhold131:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _029_, X: net131}
+  xhold132:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sda_cnt_2_, X: net132}
+  xhold133:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: rx_data_2_, X: net133}
+  xhold134:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _031_, X: net134}
+  xhold135:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_6_, X: net135}
+  xhold136:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _036_, X: net136}
+  xhold137:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_1_, X: net137}
+  xhold138:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_6_, X: net138}
+  xhold139:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_0_, X: net139}
+  xhold140:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: rx_data_1_, X: net140}
+  xhold141:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: rx_data_3_, X: net141}
+  xhold142:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _032_, X: net142}
+  xhold143:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: arb_lost, X: net143}
+  xhold144:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_3_, X: net144}
+  xhold145:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_2_, X: net145}
+  xhold146:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_5_, X: net146}
+  xhold147:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: done, X: net147}
+  xhold148:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _081_, X: net148}
+  xhold149:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: rx_nack, X: net149}
+  xhold150:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_f_nack, X: net150}
+  xhold151:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_scl_cnt_1_, X: net151}
+  xhold152:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_4_, X: net152}
+  xhold153:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_bitn_3_, X: net153}
+  xhold154:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_0_, X: net154}
+  xhold155:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_2_, X: net155}
+  xhold156:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_1_, X: net156}
+  xhold157:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_7_, X: net157}
+  xhold158:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sda_cnt_1_, X: net158}
+  xhold159:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _026_, X: net159}
+  xhold160:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: irq_en, X: net160}
+  xhold161:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: busy, X: net161}
+  xhold162:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_15_, X: net162}
+  xhold163:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _010_, X: net163}
+  xhold164:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_12_, X: net164}
+  xhold165:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_11_, X: net165}
+  xhold166:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_7_, X: net166}
+  xhold167:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_f_read, X: net167}
+  xhold168:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_9_, X: net168}
+  xhold169:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_10_, X: net169}
+  xhold170:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_13_, X: net170}
+  xhold171:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_f_stop, X: net171}
+  xhold172:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_14_, X: net172}
+  xhold173:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: en, X: net173}
+  xhold174:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_11_, X: net174}
+  xhold175:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_15_, X: net175}
+  xhold176:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_7_, X: net176}
+  xhold177:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_0_, X: net177}
+  xhold178:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_1_, X: net178}
+  xhold179:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_8_, X: net179}
+  xhold180:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net51, X: net180}
+  xhold181:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_3_, X: net181}
+  xhold182:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_bitn_2_, X: net182}
+  xhold183:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_f_write, X: net183}
+  xhold184:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_2_, X: net184}
+  xhold185:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_1_, X: net185}
+  xhold186:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: busy, X: net186}
+  xhold187:
+    symbol: sky130_stdcells/dlygate4sd3_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sr_0_, X: net187}
+  x_352_:
+    symbol: sky130_stdcells/a2bb2o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1_N: _101_, A2_N: prescale_5_, B1: u_core_cnt_4_, B2: _102_, X: _141_}
+  x_421_:
+    symbol: sky130_stdcells/a2bb2o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1_N: _185_, A2_N: _193_, B1: _192_, B2: _090_, X: _020_}
+  x_357_:
+    symbol: sky130_stdcells/a21bo_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _136_, A2: _139_, B1_N: _137_, X: _146_}
+  x_520_:
+    symbol: sky130_stdcells/a21bo_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _090_, A2: _258_, B1_N: _262_, X: _263_}
+  x_548_:
+    symbol: sky130_stdcells/a21bo_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_bitn_0_, A2: _275_, B1_N: _276_, X: _043_}
+  x_580_:
+    symbol: sky130_stdcells/a21bo_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net167, A2: _185_, B1_N: _293_, X: _058_}
+  x_478_:
+    symbol: sky130_stdcells/a21boi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _094_, A2: _237_, B1_N: net54, Y: _010_}
+  x_334_:
+    symbol: sky130_stdcells/a21o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _096_, A2: prescale_12_, B1: _118_, X: _123_}
+  x_423_:
+    symbol: sky130_stdcells/a21o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net50, A2: _199_, B1: _155_, X: _200_}
+  x_440_:
+    symbol: sky130_stdcells/a21o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_cnt_1_, A2: u_core_cnt_0_, B1: u_core_cnt_2_, X: _213_}
+  x_500_:
+    symbol: sky130_stdcells/a21o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: txdata_4_, A2: net67, B1: _254_, X: net44}
+  x_504_:
+    symbol: sky130_stdcells/a21o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: txdata_6_, A2: net70, B1: _256_, X: net46}
+  x_506_:
+    symbol: sky130_stdcells/a21o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: txdata_7_, A2: net71, B1: _257_, X: net47}
+  x_359_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _135_, A2: _145_, B1: _147_, Y: _148_}
+  x_360_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _100_, A2: prescale_8_, B1: _130_, Y: _149_}
+  x_368_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_phase_0_, A2: u_core_phase_1_, B1: u_core_phase_2_, Y: _157_}
+  x_406_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _168_, A2: _191_, B1: _169_, Y: _192_}
+  x_408_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _183_, A2: _193_, B1: _090_, Y: _194_}
+  x_413_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net121, A2: net151, B1: _195_, Y: _196_}
+  x_418_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net158, A2: u_core_sda_cnt_0_, B1: _197_, Y: _198_}
+  x_432_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _206_, A2: _207_, B1: _203_, Y: _028_}
+  x_468_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _097_, A2: _228_, B1: _231_, Y: _006_}
+  x_550_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_bitn_0_, A2: u_core_bitn_1_, B1: _277_, Y: _278_}
+  x_553_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_bitn_0_, A2: u_core_bitn_1_, B1: u_core_bitn_2_, Y: _280_}
+  x_607_:
+    symbol: sky130_stdcells/a21oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _108_, A2: _298_, B1: _183_, Y: _080_}
+  x_364_:
+    symbol: sky130_stdcells/a21oi_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _151_, A2: _152_, B1: net58, Y: _153_}
+  x_559_:
+    symbol: sky130_stdcells/a21oi_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _178_, A2: _274_, B1: _268_, Y: _284_}
+  x_399_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net184, A2: _169_, B1: _184_, B2: net101, X: _002_}
+  x_425_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net50, A2: _111_, B1: _200_, B2: u_core_state_2_, X: _202_}
+  x_483_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_0_, A2: net64, B1: net61, B2: rx_data_0_, X: _242_}
+  x_488_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: busy, A2: _244_, B1: _245_, B2: en, X: _247_}
+  x_490_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_1_, A2: net64, B1: net61, B2: rx_data_1_, X: _248_}
+  x_491_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: rx_nack, A2: net60, B1: net69, B2: txdata_1_, X: _249_}
+  x_493_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_2_, A2: net64, B1: net61, B2: rx_data_2_, X: _250_}
+  x_494_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: al_flag, A2: net60, B1: net66, B2: txdata_2_, X: _251_}
+  x_496_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: rx_data_3_, A2: net61, B1: net60, B2: done_flag, X: _252_}
+  x_497_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_3_, A2: net64, B1: net66, B2: txdata_3_, X: _253_}
+  x_499_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_4_, A2: net64, B1: net61, B2: rx_data_4_, X: _254_}
+  x_503_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_6_, A2: net62, B1: _241_, B2: rx_data_6_, X: _256_}
+  x_505_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_7_, A2: net62, B1: _241_, B2: rx_data_7_, X: _257_}
+  x_540_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_phase_0_, A2: _208_, B1: _270_, B2: _271_, X: _040_}
+  x_544_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_phase_2_, A2: _208_, B1: _270_, B2: _273_, X: _042_}
+  x_609_:
+    symbol: sky130_stdcells/a22o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net147, A2: net143, B1: al_flag, B2: _299_, X: _081_}
+  x_358_:
+    symbol: sky130_stdcells/a31o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _140_, A2: _141_, A3: _142_, B1: _146_, X: _147_}
+  x_529_:
+    symbol: sky130_stdcells/a31o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_state_0_, A2: _182_, A3: _193_, B1: net186, X: _264_}
+  x_530_:
+    symbol: sky130_stdcells/a31o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_f_stop, A2: _110_, A3: _167_, B1: _187_, X: _265_}
+  x_552_:
+    symbol: sky130_stdcells/a31o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_bitn_0_, A2: u_core_bitn_1_, A3: u_core_bitn_2_, B1: net73, X: _279_}
+  x_606_:
+    symbol: sky130_stdcells/a31o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net99, A2: _175_, A3: net60, B1: _109_, X: _298_}
+  x_556_:
+    symbol: sky130_stdcells/a31oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_bitn_0_, A2: u_core_bitn_1_, A3: u_core_bitn_2_, B1: _093_, Y: _282_}
+  x_403_:
+    symbol: sky130_stdcells/a32o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net55, A2: _160_, A3: _189_, B1: _169_, B2: u_core_state_1_, X: _190_}
+  x_424_:
+    symbol: sky130_stdcells/a32o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_state_1_, A2: _112_, A3: _162_, B1: _199_, B2: u_core_state_3_, X: _201_}
+  x_541_:
+    symbol: sky130_stdcells/a32o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _154_, A2: _156_, A3: _270_, B1: _208_, B2: net185, X: _041_}
+  x_344_:
+    symbol: sky130_stdcells/a211o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_cnt_1_, A2: _104_, B1: _105_, C1: u_core_cnt_0_, X: _133_}
+  x_379_:
+    symbol: sky130_stdcells/a211o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _151_, A2: _152_, B1: _167_, C1: _113_, X: _168_}
+  x_398_:
+    symbol: sky130_stdcells/a211o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net181, A2: _169_, B1: _171_, C1: _186_, X: _003_}
+  x_404_:
+    symbol: sky130_stdcells/a211o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _184_, A2: _188_, B1: _190_, C1: _187_, X: _001_}
+  x_489_:
+    symbol: sky130_stdcells/a211o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: txdata_0_, A2: net69, B1: _247_, C1: _242_, X: net34}
+  x_492_:
+    symbol: sky130_stdcells/a211o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: irq_en, A2: _245_, B1: _248_, C1: _249_, X: net41}
+  x_515_:
+    symbol: sky130_stdcells/a211o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _151_, A2: _152_, B1: _092_, C1: net59, X: _258_}
+  x_431_:
+    symbol: sky130_stdcells/a211oi_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net180, A2: _111_, B1: _204_, C1: _205_, Y: _207_}
+  x_346_:
+    symbol: sky130_stdcells/a221o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_cnt_2_, A2: _103_, B1: _133_, B2: _134_, C1: _132_, X: _135_}
+  x_380_:
+    symbol: sky130_stdcells/a221o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _151_, A2: _152_, B1: _159_, B2: _167_, C1: _113_, X: _169_}
+  x_502_:
+    symbol: sky130_stdcells/a221o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: prescale_5_, A2: net62, B1: _241_, B2: rx_data_5_, C1: _255_, X: net45}
+  x_409_:
+    symbol: sky130_stdcells/a311o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net181, A2: net55, A3: _160_, B1: _192_, C1: _194_, X: _000_}
+  x_545_:
+    symbol: sky130_stdcells/a2111o_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _151_, A2: _152_, B1: _260_, C1: net59, D1: _092_, X: _274_}
+  x_326_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _095_, B: prescale_14_, X: _115_}
+  x_327_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _094_, B: prescale_15_, X: _116_}
+  x_337_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _097_, B: prescale_11_, X: _126_}
+  x_338_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _098_, B: prescale_10_, X: _127_}
+  x_341_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _099_, B: prescale_9_, X: _130_}
+  x_395_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net72, B: _183_, X: _184_}
+  x_415_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net125, B: _196_, X: _023_}
+  x_420_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net132, B: _198_, X: _027_}
+  x_460_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_9_, B: _224_, X: _226_}
+  x_469_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_12_, B: _230_, X: _232_}
+  x_501_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: txdata_5_, B: net70, X: _255_}
+  x_507_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_8_, B: net62, X: net48}
+  x_508_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_9_, B: net62, X: net49}
+  x_509_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_10_, B: net62, X: net35}
+  x_510_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_11_, B: net62, X: net36}
+  x_511_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_12_, B: net62, X: net37}
+  x_512_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_13_, B: net62, X: net38}
+  x_513_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_14_, B: net62, X: net39}
+  x_514_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_15_, B: net63, X: net40}
+  x_546_:
+    symbol: sky130_stdcells/and2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _178_, B: _274_, X: _275_}
+  x_329_:
+    symbol: sky130_stdcells/and2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: prescale_13_, B: u_core_cnt_13_, X: _118_}
+  x_330_:
+    symbol: sky130_stdcells/and2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_cnt_13_, B: prescale_13_, X: _119_}
+  x_343_:
+    symbol: sky130_stdcells/and2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: prescale_3_, B: u_core_cnt_3_, X: _132_}
+  x_347_:
+    symbol: sky130_stdcells/and2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: prescale_6_, B: u_core_cnt_6_, X: _136_}
+  x_435_:
+    symbol: sky130_stdcells/and2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_cnt_0_, B: net53, X: _004_}
+  x_386_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net11, B: net12, C: net29, X: _175_}
+  x_387_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: en, B: net4, C: _175_, X: _176_}
+  x_397_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net100, B: _172_, C: _184_, X: _186_}
+  x_400_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_1_, B: _163_, C: _167_, X: _187_}
+  x_438_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net53, B: _210_, C: _211_, X: _011_}
+  x_439_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_2_, B: u_core_cnt_1_, C: u_core_cnt_0_, X: _212_}
+  x_447_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net53, B: _216_, C: _217_, X: _014_}
+  x_456_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net53, B: _222_, C: _223_, X: _017_}
+  x_457_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_8_, B: u_core_cnt_7_, C: _220_, X: _224_}
+  x_465_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net54, B: _228_, C: _229_, X: _005_}
+  x_466_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_11_, B: u_core_cnt_10_, C: _226_, X: _230_}
+  x_473_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_13_, B: u_core_cnt_12_, C: _230_, X: _235_}
+  x_477_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net54, B: _236_, C: _237_, X: _009_}
+  x_519_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_f_read, B: _259_, C: _261_, X: _262_}
+  x_538_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _090_, B: net55, C: _159_, X: _270_}
+  x_542_:
+    symbol: sky130_stdcells/and3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_2_, B: u_core_phase_0_, C: u_core_phase_1_, X: _272_}
+  x_441_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _212_, B: _213_, C: net53, X: _012_}
+  x_444_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _214_, B: _215_, C: net53, X: _013_}
+  x_450_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _218_, B: _219_, C: net53, X: _015_}
+  x_453_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _220_, B: _221_, C: net53, X: _016_}
+  x_459_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _224_, B: _225_, C: net53, X: _018_}
+  x_462_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _226_, B: _227_, C: net53, X: _019_}
+  x_471_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _232_, B: _233_, C: net54, X: _007_}
+  x_474_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _235_, B: net54, C: _234_, X: _008_}
+  x_582_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_scl_cnt_2_, B: u_core_scl_cnt_1_, C: u_core_scl_cnt_0_, X: _294_}
+  x_584_:
+    symbol: sky130_stdcells/and3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_sda_cnt_2_, B: u_core_sda_cnt_0_, C: u_core_sda_cnt_1_, X: _295_}
+  x_442_:
+    symbol: sky130_stdcells/and4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_3_, B: u_core_cnt_2_, C: u_core_cnt_1_, D: u_core_cnt_0_, X: _214_}
+  x_451_:
+    symbol: sky130_stdcells/and4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_6_, B: u_core_cnt_5_, C: u_core_cnt_4_, D: _214_, X: _220_}
+  x_518_:
+    symbol: sky130_stdcells/and4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_bitn_0_, B: u_core_bitn_1_, C: u_core_bitn_2_, D: _093_, X: _261_}
+  x_536_:
+    symbol: sky130_stdcells/and4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_f_write, B: net55, C: _266_, D: _268_, X: _269_}
+  x_351_:
+    symbol: sky130_stdcells/and4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _136_, B: _137_, C: _138_, D: _139_, X: _140_}
+  x_356_:
+    symbol: sky130_stdcells/and4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _141_, B: _144_, C: _143_, D: _140_, X: _145_}
+  x_382_:
+    symbol: sky130_stdcells/and4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _170_, B: net55, C: u_core_f_stop, D: _160_, X: _171_}
+  x_429_:
+    symbol: sky130_stdcells/and4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_sr_7_, B: _163_, C: u_core_state_1_, D: u_core_f_write, X: _205_}
+  x_301_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net72, Y: _090_}
+  x_302_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_2_, Y: _091_}
+  x_303_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_1_, Y: _092_}
+  x_304_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_bitn_3_, Y: _093_}
+  x_305_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net162, Y: _094_}
+  x_306_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_14_, Y: _095_}
+  x_307_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_12_, Y: _096_}
+  x_308_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net174, Y: _097_}
+  x_309_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_10_, Y: _098_}
+  x_310_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_9_, Y: _099_}
+  x_311_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_8_, Y: _100_}
+  x_312_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_5_, Y: _101_}
+  x_313_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_4_, Y: _102_}
+  x_314_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_2_, Y: _103_}
+  x_315_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_1_, Y: _104_}
+  x_316_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: prescale_0_, Y: _105_}
+  x_317_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net3, Y: _106_}
+  x_318_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net4, Y: _107_}
+  x_319_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net147, Y: _108_}
+  x_320_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: done_flag, Y: _109_}
+  x_371_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _159_, Y: _160_}
+  x_373_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _161_, Y: _162_}
+  x_393_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _181_, Y: _182_}
+  x_517_:
+    symbol: sky130_stdcells/inv_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _259_, Y: _260_}
+  x_428_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_state_2_, A1: u_core_state_3_, S: _157_, X: _204_}
+  x_521_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net130, A1: rx_data_0_, S: _263_, X: _029_}
+  x_522_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net139, A1: net140, S: _263_, X: _030_}
+  x_523_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_sr_1_, A1: net133, S: _263_, X: _031_}
+  x_524_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_sr_2_, A1: net141, S: _263_, X: _032_}
+  x_525_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net126, A1: rx_data_4_, S: _263_, X: _033_}
+  x_526_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net123, A1: rx_data_5_, S: _263_, X: _034_}
+  x_527_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net128, A1: rx_data_6_, S: _263_, X: _035_}
+  x_528_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net135, A1: rx_data_7_, S: _263_, X: _036_}
+  x_537_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net149, A1: u_core_sda_s, S: _269_, X: _039_}
+  x_551_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: _278_, A1: u_core_bitn_1_, S: _275_, X: _044_}
+  x_555_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: _281_, A1: net182, S: _275_, X: _045_}
+  x_558_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: _283_, A1: net153, S: _275_, X: _046_}
+  x_560_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net130, A1: txdata_0_, S: net76, X: _285_}
+  x_561_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net139, A1: _285_, S: net52, X: _047_}
+  x_562_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net187, A1: txdata_1_, S: net76, X: _286_}
+  x_563_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net137, A1: _286_, S: net52, X: _048_}
+  x_564_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net137, A1: txdata_2_, S: net75, X: _287_}
+  x_565_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net145, A1: _287_, S: net52, X: _049_}
+  x_566_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_sr_2_, A1: txdata_3_, S: net75, X: _288_}
+  x_567_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net126, A1: _288_, S: net52, X: _050_}
+  x_568_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_sr_3_, A1: txdata_4_, S: net75, X: _289_}
+  x_569_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net123, A1: _289_, S: net52, X: _051_}
+  x_570_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net123, A1: txdata_5_, S: net75, X: _290_}
+  x_571_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net128, A1: _290_, S: net52, X: _052_}
+  x_572_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net128, A1: txdata_6_, S: net75, X: _291_}
+  x_573_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net135, A1: _291_, S: _284_, X: _053_}
+  x_574_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net135, A1: net157, S: net76, X: _292_}
+  x_575_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net166, A1: _292_, S: _284_, X: _054_}
+  x_576_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_sda_s, A1: net130, S: _267_, X: _055_}
+  x_577_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net100, A1: net171, S: _178_, X: _056_}
+  x_578_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net21, A1: net183, S: _178_, X: _057_}
+  x_581_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net23, A1: net150, S: _178_, X: _059_}
+  x_583_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_scl_s, A1: u_core_scl_q_1_, S: _294_, X: _060_}
+  x_585_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: u_core_sda_s, A1: u_core_sda_q_1_, S: _295_, X: _061_}
+  x_587_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net13, A1: net177, S: net56, X: _062_}
+  x_588_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net100, A1: net178, S: net56, X: _063_}
+  x_589_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net21, A1: prescale_2_, S: net56, X: _064_}
+  x_590_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net22, A1: prescale_3_, S: net56, X: _065_}
+  x_591_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net23, A1: prescale_4_, S: net56, X: _066_}
+  x_592_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net24, A1: prescale_5_, S: net56, X: _067_}
+  x_593_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net25, A1: prescale_6_, S: net56, X: _068_}
+  x_594_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net26, A1: net176, S: net56, X: _069_}
+  x_595_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net27, A1: net179, S: net56, X: _070_}
+  x_596_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net28, A1: net168, S: net56, X: _071_}
+  x_597_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net14, A1: net169, S: net57, X: _072_}
+  x_598_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net15, A1: net165, S: net57, X: _073_}
+  x_599_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net16, A1: net164, S: net57, X: _074_}
+  x_600_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net17, A1: net170, S: net57, X: _075_}
+  x_601_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net18, A1: net172, S: net57, X: _076_}
+  x_602_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net19, A1: net175, S: net57, X: _077_}
+  x_604_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net173, A1: net101, S: _297_, X: _078_}
+  x_605_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net160, A1: net100, S: _297_, X: _079_}
+  x_611_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net101, A1: net154, S: _300_, X: _082_}
+  x_612_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net100, A1: net156, S: _300_, X: _083_}
+  x_613_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net21, A1: net155, S: _300_, X: _084_}
+  x_614_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net99, A1: net144, S: _300_, X: _085_}
+  x_615_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net23, A1: net152, S: _300_, X: _086_}
+  x_616_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net24, A1: net146, S: _300_, X: _087_}
+  x_617_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net25, A1: net138, S: _300_, X: _088_}
+  x_618_:
+    symbol: sky130_stdcells/mux2_1.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A0: net26, A1: net157, S: _300_, X: _089_}
+  x_361_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _129_, B: _149_, Y: _150_}
+  x_367_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_0_, B: u_core_phase_1_, Y: _156_}
+  x_376_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_1_, B: _161_, Y: _165_}
+  x_391_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: en, B: _106_, Y: _180_}
+  x_396_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net72, B: _183_, Y: _185_}
+  x_436_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_1_, B: u_core_cnt_0_, Y: _210_}
+  x_445_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_4_, B: _214_, Y: _216_}
+  x_449_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _101_, B: _216_, Y: _219_}
+  x_454_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_7_, B: _220_, Y: _222_}
+  x_458_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _100_, B: _222_, Y: _225_}
+  x_463_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_10_, B: _226_, Y: _228_}
+  x_476_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_14_, B: _235_, Y: _237_}
+  x_534_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net55, B: _266_, Y: _267_}
+  x_539_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_0_, B: net55, Y: _271_}
+  x_586_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _175_, B: net63, Y: _296_}
+  x_610_:
+    symbol: sky130_stdcells/nand2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _175_, B: net68, Y: _300_}
+  x_348_:
+    symbol: sky130_stdcells/nand2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: prescale_7_, B: u_core_cnt_7_, Y: _137_}
+  x_349_:
+    symbol: sky130_stdcells/nand2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_cnt_6_, B: prescale_6_, Y: _138_}
+  x_350_:
+    symbol: sky130_stdcells/nand2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_cnt_7_, B: prescale_7_, Y: _139_}
+  x_353_:
+    symbol: sky130_stdcells/nand2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_cnt_5_, B: prescale_5_, Y: _142_}
+  x_355_:
+    symbol: sky130_stdcells/nand2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: u_core_cnt_3_, B: prescale_3_, Y: _144_}
+  x_390_:
+    symbol: sky130_stdcells/nand2b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A_N: _174_, B: _175_, Y: _179_}
+  x_375_:
+    symbol: sky130_stdcells/nand3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_f_write, B: u_core_sr_7_, C: _163_, Y: _164_}
+  x_608_:
+    symbol: sky130_stdcells/nand3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net21, B: _175_, C: net60, Y: _299_}
+  x_322_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_3_, B: _110_, Y: _111_}
+  x_394_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net161, B: _181_, Y: _183_}
+  x_412_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net121, B: _195_, Y: _021_}
+  x_417_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net122, B: _197_, Y: _025_}
+  x_422_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_2_, B: _154_, Y: _199_}
+  x_427_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net72, B: _168_, Y: _203_}
+  x_433_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_0_, B: net55, Y: _208_}
+  x_448_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _101_, B: _216_, Y: _218_}
+  x_480_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _174_, B: _238_, Y: _239_}
+  x_482_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _238_, B: _240_, Y: _241_}
+  x_485_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _240_, B: _243_, Y: _244_}
+  x_486_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _174_, B: _243_, Y: _245_}
+  x_516_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net73, B: _159_, Y: _259_}
+  x_533_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net74, B: _165_, Y: _266_}
+  x_535_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net73, B: _163_, Y: _268_}
+  x_543_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _157_, B: _272_, Y: _273_}
+  x_554_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _279_, B: _280_, Y: _281_}
+  x_603_:
+    symbol: sky130_stdcells/nor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _179_, B: _243_, Y: _297_}
+  x_383_:
+    symbol: sky130_stdcells/nor3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net99, B: net21, C: net101, Y: _172_}
+  x_434_:
+    symbol: sky130_stdcells/nor3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net73, B: net59, C: _153_, Y: _209_}
+  x_324_:
+    symbol: sky130_stdcells/nor3_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_scl_s, B: net65, C: _112_, Y: _113_}
+  x_372_:
+    symbol: sky130_stdcells/nor3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_2_, B: u_core_phase_0_, C_N: u_core_phase_1_, Y: _161_}
+  x_487_:
+    symbol: sky130_stdcells/nor4_4.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _106_, B: _107_, C: _173_, D: _174_, Y: _246_}
+  x_370_:
+    symbol: sky130_stdcells/o2bb2a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1_N: u_core_phase_2_, A2_N: u_core_state_3_, B1: _111_, B2: _158_, X: _159_}
+  x_354_:
+    symbol: sky130_stdcells/o21a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_cnt_4_, A2: _102_, B1: _142_, X: _143_}
+  x_366_:
+    symbol: sky130_stdcells/o21a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_phase_0_, A2: u_core_phase_1_, B1: u_core_phase_2_, X: _155_}
+  x_405_:
+    symbol: sky130_stdcells/o21a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_f_stop, A2: _170_, B1: _110_, X: _191_}
+  x_410_:
+    symbol: sky130_stdcells/o21a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: done_flag, A2: al_flag, B1: irq_en, X: net33}
+  x_414_:
+    symbol: sky130_stdcells/o21a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net121, A2: net151, B1: _196_, X: _022_}
+  x_419_:
+    symbol: sky130_stdcells/o21a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net158, A2: net122, B1: _198_, X: _026_}
+  x_532_:
+    symbol: sky130_stdcells/o21a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net143, A2: _203_, B1: _185_, X: _038_}
+  x_549_:
+    symbol: sky130_stdcells/o21ai_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_bitn_0_, A2: u_core_bitn_1_, B1: _090_, Y: _277_}
+  x_332_:
+    symbol: sky130_stdcells/o21ba_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _119_, A2: _120_, B1_N: _118_, X: _121_}
+  x_401_:
+    symbol: sky130_stdcells/o21ba_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: net99, A2: net21, B1_N: net101, X: _188_}
+  x_369_:
+    symbol: sky130_stdcells/o21bai_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_state_1_, A2: _155_, B1_N: _157_, Y: _158_}
+  x_325_:
+    symbol: sky130_stdcells/o22a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _094_, A2: prescale_15_, B1: _095_, B2: prescale_14_, X: _114_}
+  x_333_:
+    symbol: sky130_stdcells/o22a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _114_, A2: _116_, B1: _117_, B2: _121_, X: _122_}
+  x_336_:
+    symbol: sky130_stdcells/o22a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _097_, A2: prescale_11_, B1: _098_, B2: prescale_10_, X: _125_}
+  x_340_:
+    symbol: sky130_stdcells/o22a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _099_, A2: prescale_9_, B1: _100_, B2: prescale_8_, X: _129_}
+  x_345_:
+    symbol: sky130_stdcells/o22a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_cnt_2_, A2: _103_, B1: u_core_cnt_1_, B2: _104_, X: _134_}
+  x_377_:
+    symbol: sky130_stdcells/o22a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _091_, A2: _162_, B1: _164_, B2: _165_, X: _166_}
+  x_342_:
+    symbol: sky130_stdcells/o32a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _128_, A2: _129_, A3: _130_, B1: _126_, B2: _125_, X: _131_}
+  x_381_:
+    symbol: sky130_stdcells/o32a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _091_, A2: u_core_f_write, A3: u_core_f_read, B1: _163_, B2: _092_, X: _170_}
+  x_363_:
+    symbol: sky130_stdcells/o41a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _124_, A2: _128_, A3: _148_, A4: _150_, B1: _122_, X: _152_}
+  x_531_:
+    symbol: sky130_stdcells/o41a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_state_0_, A2: _169_, A3: _189_, A4: _265_, B1: _264_, X: _037_}
+  x_402_:
+    symbol: sky130_stdcells/o211a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: u_core_f_write, A2: u_core_f_read, B1: _167_, C1: u_core_state_2_, X: _189_}
+  x_557_:
+    symbol: sky130_stdcells/o211a_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A1: _261_, A2: _282_, B1: _090_, C1: _163_, X: _283_}
+  x_321_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_state_2_, B: u_core_state_1_, X: _110_}
+  x_331_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _096_, B: prescale_12_, X: _120_}
+  x_362_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _124_, B: _131_, X: _151_}
+  x_365_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_0_, B: u_core_phase_1_, X: _154_}
+  x_378_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sda_s, B: _166_, X: _167_}
+  x_426_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _201_, B: _202_, X: _024_}
+  x_437_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_1_, B: u_core_cnt_0_, X: _211_}
+  x_443_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_3_, B: _212_, X: _215_}
+  x_446_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_4_, B: _214_, X: _217_}
+  x_452_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_6_, B: _218_, X: _221_}
+  x_455_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_7_, B: _220_, X: _223_}
+  x_461_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_9_, B: _224_, X: _227_}
+  x_464_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_10_, B: _226_, X: _229_}
+  x_470_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_12_, B: _230_, X: _233_}
+  x_472_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_13_, B: _232_, X: _234_}
+  x_475_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_cnt_14_, B: _235_, X: _236_}
+  x_495_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _250_, B: _251_, X: net42}
+  x_498_:
+    symbol: sky130_stdcells/or2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _252_, B: _253_, X: net43}
+  x_389_:
+    symbol: sky130_stdcells/or3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _090_, B: busy, C: _177_, X: _178_}
+  x_479_:
+    symbol: sky130_stdcells/or3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net3, B: net4, C: _173_, X: _238_}
+  x_484_:
+    symbol: sky130_stdcells/or3_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _106_, B: net4, C: _173_, X: _243_}
+  x_323_:
+    symbol: sky130_stdcells/or3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_phase_2_, B: u_core_phase_1_, C_N: u_core_phase_0_, X: _112_}
+  x_328_:
+    symbol: sky130_stdcells/or3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _115_, B: _116_, C_N: _114_, X: _117_}
+  x_339_:
+    symbol: sky130_stdcells/or3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _126_, B: _127_, C_N: _125_, X: _128_}
+  x_579_:
+    symbol: sky130_stdcells/or3b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net21, B: _178_, C_N: net22, X: _293_}
+  x_374_:
+    symbol: sky130_stdcells/or4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_bitn_0_, B: u_core_bitn_1_, C: u_core_bitn_2_, D: _093_, X: _163_}
+  x_384_:
+    symbol: sky130_stdcells/or4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net8, B: net7, C: net10, D: net9, X: _173_}
+  x_385_:
+    symbol: sky130_stdcells/or4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net6, B: net5, C: net2, D: net1, X: _174_}
+  x_392_:
+    symbol: sky130_stdcells/or4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _107_, B: _173_, C: _179_, D: _180_, X: _181_}
+  x_407_:
+    symbol: sky130_stdcells/or4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net99, B: net21, C: net101, D: net100, X: _193_}
+  x_430_:
+    symbol: sky130_stdcells/or4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _092_, B: u_core_f_write, C: net150, D: _163_, X: _206_}
+  x_467_:
+    symbol: sky130_stdcells/or4_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net73, B: net59, C: _153_, D: _230_, X: _231_}
+  x_335_:
+    symbol: sky130_stdcells/or4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: _117_, B: _119_, C: _123_, D_N: _120_, X: _124_}
+  x_388_:
+    symbol: sky130_stdcells/or4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net3, B: _173_, C: _174_, D_N: _176_, X: _177_}
+  x_481_:
+    symbol: sky130_stdcells/or4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net6, B: net2, C: net1, D_N: net5, X: _240_}
+  x_547_:
+    symbol: sky130_stdcells/or4b_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: net73, B: u_core_bitn_0_, C: _274_, D_N: _163_, X: _276_}
+  x_411_:
+    symbol: sky130_stdcells/xnor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_scl_s, B: u_core_scl_q_1_, Y: _195_}
+  x_416_:
+    symbol: sky130_stdcells/xnor2_2.sym
+    props: {VGND: VGND, VNB: VGND, VPB: VPWR, VPWR: VPWR, prefix: sky130_fd_sc_hd__}
+    pins: {A: u_core_sda_s, B: u_core_sda_q_1_, Y: _197_}

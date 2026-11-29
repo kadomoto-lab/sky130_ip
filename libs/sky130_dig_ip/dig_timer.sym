@@ -1,0 +1,541 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -660 -740 660 -740 {}
+L 4 660 -740 660 740 {}
+L 4 660 740 -660 740 {}
+L 4 -660 740 -660 -740 {}
+L 4 -660 -720 -680 -720 {undine_pin=clk}
+L 4 -660 -700 -680 -700 {undine_pin=rst_n}
+L 4 -660 -680 -680 -680 {undine_pin=en}
+L 4 -660 -660 -680 -660 {undine_pin=clr}
+L 4 -660 -640 -680 -640 {undine_pin=prescale[15]}
+L 4 -660 -620 -680 -620 {undine_pin=prescale[14]}
+L 4 -660 -600 -680 -600 {undine_pin=prescale[13]}
+L 4 -660 -580 -680 -580 {undine_pin=prescale[12]}
+L 4 -660 -560 -680 -560 {undine_pin=prescale[11]}
+L 4 -660 -540 -680 -540 {undine_pin=prescale[10]}
+L 4 -660 -520 -680 -520 {undine_pin=prescale[9]}
+L 4 -660 -500 -680 -500 {undine_pin=prescale[8]}
+L 4 -660 -480 -680 -480 {undine_pin=prescale[7]}
+L 4 -660 -460 -680 -460 {undine_pin=prescale[6]}
+L 4 -660 -440 -680 -440 {undine_pin=prescale[5]}
+L 4 -660 -420 -680 -420 {undine_pin=prescale[4]}
+L 4 -660 -400 -680 -400 {undine_pin=prescale[3]}
+L 4 -660 -380 -680 -380 {undine_pin=prescale[2]}
+L 4 -660 -360 -680 -360 {undine_pin=prescale[1]}
+L 4 -660 -340 -680 -340 {undine_pin=prescale[0]}
+L 4 -660 -320 -680 -320 {undine_pin=cmp[31]}
+L 4 -660 -300 -680 -300 {undine_pin=cmp[30]}
+L 4 -660 -280 -680 -280 {undine_pin=cmp[29]}
+L 4 -660 -260 -680 -260 {undine_pin=cmp[28]}
+L 4 -660 -240 -680 -240 {undine_pin=cmp[27]}
+L 4 -660 -220 -680 -220 {undine_pin=cmp[26]}
+L 4 -660 -200 -680 -200 {undine_pin=cmp[25]}
+L 4 -660 -180 -680 -180 {undine_pin=cmp[24]}
+L 4 -660 -160 -680 -160 {undine_pin=cmp[23]}
+L 4 -660 -140 -680 -140 {undine_pin=cmp[22]}
+L 4 -660 -120 -680 -120 {undine_pin=cmp[21]}
+L 4 -660 -100 -680 -100 {undine_pin=cmp[20]}
+L 4 -660 -80 -680 -80 {undine_pin=cmp[19]}
+L 4 -660 -60 -680 -60 {undine_pin=cmp[18]}
+L 4 -660 -40 -680 -40 {undine_pin=cmp[17]}
+L 4 -660 -20 -680 -20 {undine_pin=cmp[16]}
+L 4 -660 0 -680 0 {undine_pin=cmp[15]}
+L 4 -660 20 -680 20 {undine_pin=cmp[14]}
+L 4 -660 40 -680 40 {undine_pin=cmp[13]}
+L 4 -660 60 -680 60 {undine_pin=cmp[12]}
+L 4 -660 80 -680 80 {undine_pin=cmp[11]}
+L 4 -660 100 -680 100 {undine_pin=cmp[10]}
+L 4 -660 120 -680 120 {undine_pin=cmp[9]}
+L 4 -660 140 -680 140 {undine_pin=cmp[8]}
+L 4 -660 160 -680 160 {undine_pin=cmp[7]}
+L 4 -660 180 -680 180 {undine_pin=cmp[6]}
+L 4 -660 200 -680 200 {undine_pin=cmp[5]}
+L 4 -660 220 -680 220 {undine_pin=cmp[4]}
+L 4 -660 240 -680 240 {undine_pin=cmp[3]}
+L 4 -660 260 -680 260 {undine_pin=cmp[2]}
+L 4 -660 280 -680 280 {undine_pin=cmp[1]}
+L 4 -660 300 -680 300 {undine_pin=cmp[0]}
+L 4 -660 320 -680 320 {undine_pin=auto_reload}
+L 4 660 -360 680 -360 {undine_pin=count[31]}
+L 4 660 -340 680 -340 {undine_pin=count[30]}
+L 4 660 -320 680 -320 {undine_pin=count[29]}
+L 4 660 -300 680 -300 {undine_pin=count[28]}
+L 4 660 -280 680 -280 {undine_pin=count[27]}
+L 4 660 -260 680 -260 {undine_pin=count[26]}
+L 4 660 -240 680 -240 {undine_pin=count[25]}
+L 4 660 -220 680 -220 {undine_pin=count[24]}
+L 4 660 -200 680 -200 {undine_pin=count[23]}
+L 4 660 -180 680 -180 {undine_pin=count[22]}
+L 4 660 -160 680 -160 {undine_pin=count[21]}
+L 4 660 -140 680 -140 {undine_pin=count[20]}
+L 4 660 -120 680 -120 {undine_pin=count[19]}
+L 4 660 -100 680 -100 {undine_pin=count[18]}
+L 4 660 -80 680 -80 {undine_pin=count[17]}
+L 4 660 -60 680 -60 {undine_pin=count[16]}
+L 4 660 -40 680 -40 {undine_pin=count[15]}
+L 4 660 -20 680 -20 {undine_pin=count[14]}
+L 4 660 0 680 0 {undine_pin=count[13]}
+L 4 660 20 680 20 {undine_pin=count[12]}
+L 4 660 40 680 40 {undine_pin=count[11]}
+L 4 660 60 680 60 {undine_pin=count[10]}
+L 4 660 80 680 80 {undine_pin=count[9]}
+L 4 660 100 680 100 {undine_pin=count[8]}
+L 4 660 120 680 120 {undine_pin=count[7]}
+L 4 660 140 680 140 {undine_pin=count[6]}
+L 4 660 160 680 160 {undine_pin=count[5]}
+L 4 660 180 680 180 {undine_pin=count[4]}
+L 4 660 200 680 200 {undine_pin=count[3]}
+L 4 660 220 680 220 {undine_pin=count[2]}
+L 4 660 240 680 240 {undine_pin=count[1]}
+L 4 660 260 680 260 {undine_pin=count[0]}
+L 4 660 280 680 280 {undine_pin=match}
+L 4 -660 340 -680 340 {undine_pin=pwm_en[3]}
+L 4 -660 360 -680 360 {undine_pin=pwm_en[2]}
+L 4 -660 380 -680 380 {undine_pin=pwm_en[1]}
+L 4 -660 400 -680 400 {undine_pin=pwm_en[0]}
+L 4 -660 420 -680 420 {undine_pin=pwm_period[15]}
+L 4 -660 440 -680 440 {undine_pin=pwm_period[14]}
+L 4 -660 460 -680 460 {undine_pin=pwm_period[13]}
+L 4 -660 480 -680 480 {undine_pin=pwm_period[12]}
+L 4 -660 500 -680 500 {undine_pin=pwm_period[11]}
+L 4 -660 520 -680 520 {undine_pin=pwm_period[10]}
+L 4 -660 540 -680 540 {undine_pin=pwm_period[9]}
+L 4 -660 560 -680 560 {undine_pin=pwm_period[8]}
+L 4 -660 580 -680 580 {undine_pin=pwm_period[7]}
+L 4 -660 600 -680 600 {undine_pin=pwm_period[6]}
+L 4 -660 620 -680 620 {undine_pin=pwm_period[5]}
+L 4 -660 640 -680 640 {undine_pin=pwm_period[4]}
+L 4 -660 660 -680 660 {undine_pin=pwm_period[3]}
+L 4 -660 680 -680 680 {undine_pin=pwm_period[2]}
+L 4 -660 700 -680 700 {undine_pin=pwm_period[1]}
+L 4 -660 720 -680 720 {undine_pin=pwm_period[0]}
+L 4 -640 -740 -640 -760 {undine_pin=pwm_duty[63]}
+L 4 -620 -740 -620 -760 {undine_pin=pwm_duty[62]}
+L 4 -600 -740 -600 -760 {undine_pin=pwm_duty[61]}
+L 4 -580 -740 -580 -760 {undine_pin=pwm_duty[60]}
+L 4 -560 -740 -560 -760 {undine_pin=pwm_duty[59]}
+L 4 -540 -740 -540 -760 {undine_pin=pwm_duty[58]}
+L 4 -520 -740 -520 -760 {undine_pin=pwm_duty[57]}
+L 4 -500 -740 -500 -760 {undine_pin=pwm_duty[56]}
+L 4 -480 -740 -480 -760 {undine_pin=pwm_duty[55]}
+L 4 -460 -740 -460 -760 {undine_pin=pwm_duty[54]}
+L 4 -440 -740 -440 -760 {undine_pin=pwm_duty[53]}
+L 4 -420 -740 -420 -760 {undine_pin=pwm_duty[52]}
+L 4 -400 -740 -400 -760 {undine_pin=pwm_duty[51]}
+L 4 -380 -740 -380 -760 {undine_pin=pwm_duty[50]}
+L 4 -360 -740 -360 -760 {undine_pin=pwm_duty[49]}
+L 4 -340 -740 -340 -760 {undine_pin=pwm_duty[48]}
+L 4 -320 -740 -320 -760 {undine_pin=pwm_duty[47]}
+L 4 -300 -740 -300 -760 {undine_pin=pwm_duty[46]}
+L 4 -280 -740 -280 -760 {undine_pin=pwm_duty[45]}
+L 4 -260 -740 -260 -760 {undine_pin=pwm_duty[44]}
+L 4 -240 -740 -240 -760 {undine_pin=pwm_duty[43]}
+L 4 -220 -740 -220 -760 {undine_pin=pwm_duty[42]}
+L 4 -200 -740 -200 -760 {undine_pin=pwm_duty[41]}
+L 4 -180 -740 -180 -760 {undine_pin=pwm_duty[40]}
+L 4 -160 -740 -160 -760 {undine_pin=pwm_duty[39]}
+L 4 -140 -740 -140 -760 {undine_pin=pwm_duty[38]}
+L 4 -120 -740 -120 -760 {undine_pin=pwm_duty[37]}
+L 4 -100 -740 -100 -760 {undine_pin=pwm_duty[36]}
+L 4 -80 -740 -80 -760 {undine_pin=pwm_duty[35]}
+L 4 -60 -740 -60 -760 {undine_pin=pwm_duty[34]}
+L 4 -40 -740 -40 -760 {undine_pin=pwm_duty[33]}
+L 4 -20 -740 -20 -760 {undine_pin=pwm_duty[32]}
+L 4 0 -740 0 -760 {undine_pin=pwm_duty[31]}
+L 4 20 -740 20 -760 {undine_pin=pwm_duty[30]}
+L 4 40 -740 40 -760 {undine_pin=pwm_duty[29]}
+L 4 60 -740 60 -760 {undine_pin=pwm_duty[28]}
+L 4 80 -740 80 -760 {undine_pin=pwm_duty[27]}
+L 4 100 -740 100 -760 {undine_pin=pwm_duty[26]}
+L 4 120 -740 120 -760 {undine_pin=pwm_duty[25]}
+L 4 140 -740 140 -760 {undine_pin=pwm_duty[24]}
+L 4 160 -740 160 -760 {undine_pin=pwm_duty[23]}
+L 4 180 -740 180 -760 {undine_pin=pwm_duty[22]}
+L 4 200 -740 200 -760 {undine_pin=pwm_duty[21]}
+L 4 220 -740 220 -760 {undine_pin=pwm_duty[20]}
+L 4 240 -740 240 -760 {undine_pin=pwm_duty[19]}
+L 4 260 -740 260 -760 {undine_pin=pwm_duty[18]}
+L 4 280 -740 280 -760 {undine_pin=pwm_duty[17]}
+L 4 300 -740 300 -760 {undine_pin=pwm_duty[16]}
+L 4 320 -740 320 -760 {undine_pin=pwm_duty[15]}
+L 4 340 -740 340 -760 {undine_pin=pwm_duty[14]}
+L 4 360 -740 360 -760 {undine_pin=pwm_duty[13]}
+L 4 380 -740 380 -760 {undine_pin=pwm_duty[12]}
+L 4 400 -740 400 -760 {undine_pin=pwm_duty[11]}
+L 4 420 -740 420 -760 {undine_pin=pwm_duty[10]}
+L 4 440 -740 440 -760 {undine_pin=pwm_duty[9]}
+L 4 460 -740 460 -760 {undine_pin=pwm_duty[8]}
+L 4 480 -740 480 -760 {undine_pin=pwm_duty[7]}
+L 4 500 -740 500 -760 {undine_pin=pwm_duty[6]}
+L 4 520 -740 520 -760 {undine_pin=pwm_duty[5]}
+L 4 540 -740 540 -760 {undine_pin=pwm_duty[4]}
+L 4 560 -740 560 -760 {undine_pin=pwm_duty[3]}
+L 4 580 -740 580 -760 {undine_pin=pwm_duty[2]}
+L 4 600 -740 600 -760 {undine_pin=pwm_duty[1]}
+L 4 620 -740 620 -760 {undine_pin=pwm_duty[0]}
+L 4 660 300 680 300 {undine_pin=pwm_out[3]}
+L 4 660 320 680 320 {undine_pin=pwm_out[2]}
+L 4 660 340 680 340 {undine_pin=pwm_out[1]}
+L 4 660 360 680 360 {undine_pin=pwm_out[0]}
+L 4 640 -740 640 -760 {undine_pin=VPWR}
+L 4 0 740 0 760 {undine_pin=VGND}
+B 5 -682.5 -722.5 -677.5 -717.5 {name=clk dir=in}
+B 5 -682.5 -702.5 -677.5 -697.5 {name=rst_n dir=in}
+B 5 -682.5 -682.5 -677.5 -677.5 {name=en dir=in}
+B 5 -682.5 -662.5 -677.5 -657.5 {name=clr dir=in}
+B 5 -682.5 -642.5 -677.5 -637.5 {name=prescale[15] dir=in}
+B 5 -682.5 -622.5 -677.5 -617.5 {name=prescale[14] dir=in}
+B 5 -682.5 -602.5 -677.5 -597.5 {name=prescale[13] dir=in}
+B 5 -682.5 -582.5 -677.5 -577.5 {name=prescale[12] dir=in}
+B 5 -682.5 -562.5 -677.5 -557.5 {name=prescale[11] dir=in}
+B 5 -682.5 -542.5 -677.5 -537.5 {name=prescale[10] dir=in}
+B 5 -682.5 -522.5 -677.5 -517.5 {name=prescale[9] dir=in}
+B 5 -682.5 -502.5 -677.5 -497.5 {name=prescale[8] dir=in}
+B 5 -682.5 -482.5 -677.5 -477.5 {name=prescale[7] dir=in}
+B 5 -682.5 -462.5 -677.5 -457.5 {name=prescale[6] dir=in}
+B 5 -682.5 -442.5 -677.5 -437.5 {name=prescale[5] dir=in}
+B 5 -682.5 -422.5 -677.5 -417.5 {name=prescale[4] dir=in}
+B 5 -682.5 -402.5 -677.5 -397.5 {name=prescale[3] dir=in}
+B 5 -682.5 -382.5 -677.5 -377.5 {name=prescale[2] dir=in}
+B 5 -682.5 -362.5 -677.5 -357.5 {name=prescale[1] dir=in}
+B 5 -682.5 -342.5 -677.5 -337.5 {name=prescale[0] dir=in}
+B 5 -682.5 -322.5 -677.5 -317.5 {name=cmp[31] dir=in}
+B 5 -682.5 -302.5 -677.5 -297.5 {name=cmp[30] dir=in}
+B 5 -682.5 -282.5 -677.5 -277.5 {name=cmp[29] dir=in}
+B 5 -682.5 -262.5 -677.5 -257.5 {name=cmp[28] dir=in}
+B 5 -682.5 -242.5 -677.5 -237.5 {name=cmp[27] dir=in}
+B 5 -682.5 -222.5 -677.5 -217.5 {name=cmp[26] dir=in}
+B 5 -682.5 -202.5 -677.5 -197.5 {name=cmp[25] dir=in}
+B 5 -682.5 -182.5 -677.5 -177.5 {name=cmp[24] dir=in}
+B 5 -682.5 -162.5 -677.5 -157.5 {name=cmp[23] dir=in}
+B 5 -682.5 -142.5 -677.5 -137.5 {name=cmp[22] dir=in}
+B 5 -682.5 -122.5 -677.5 -117.5 {name=cmp[21] dir=in}
+B 5 -682.5 -102.5 -677.5 -97.5 {name=cmp[20] dir=in}
+B 5 -682.5 -82.5 -677.5 -77.5 {name=cmp[19] dir=in}
+B 5 -682.5 -62.5 -677.5 -57.5 {name=cmp[18] dir=in}
+B 5 -682.5 -42.5 -677.5 -37.5 {name=cmp[17] dir=in}
+B 5 -682.5 -22.5 -677.5 -17.5 {name=cmp[16] dir=in}
+B 5 -682.5 -2.5 -677.5 2.5 {name=cmp[15] dir=in}
+B 5 -682.5 17.5 -677.5 22.5 {name=cmp[14] dir=in}
+B 5 -682.5 37.5 -677.5 42.5 {name=cmp[13] dir=in}
+B 5 -682.5 57.5 -677.5 62.5 {name=cmp[12] dir=in}
+B 5 -682.5 77.5 -677.5 82.5 {name=cmp[11] dir=in}
+B 5 -682.5 97.5 -677.5 102.5 {name=cmp[10] dir=in}
+B 5 -682.5 117.5 -677.5 122.5 {name=cmp[9] dir=in}
+B 5 -682.5 137.5 -677.5 142.5 {name=cmp[8] dir=in}
+B 5 -682.5 157.5 -677.5 162.5 {name=cmp[7] dir=in}
+B 5 -682.5 177.5 -677.5 182.5 {name=cmp[6] dir=in}
+B 5 -682.5 197.5 -677.5 202.5 {name=cmp[5] dir=in}
+B 5 -682.5 217.5 -677.5 222.5 {name=cmp[4] dir=in}
+B 5 -682.5 237.5 -677.5 242.5 {name=cmp[3] dir=in}
+B 5 -682.5 257.5 -677.5 262.5 {name=cmp[2] dir=in}
+B 5 -682.5 277.5 -677.5 282.5 {name=cmp[1] dir=in}
+B 5 -682.5 297.5 -677.5 302.5 {name=cmp[0] dir=in}
+B 5 -682.5 317.5 -677.5 322.5 {name=auto_reload dir=in}
+B 5 677.5 -362.5 682.5 -357.5 {name=count[31] dir=out}
+B 5 677.5 -342.5 682.5 -337.5 {name=count[30] dir=out}
+B 5 677.5 -322.5 682.5 -317.5 {name=count[29] dir=out}
+B 5 677.5 -302.5 682.5 -297.5 {name=count[28] dir=out}
+B 5 677.5 -282.5 682.5 -277.5 {name=count[27] dir=out}
+B 5 677.5 -262.5 682.5 -257.5 {name=count[26] dir=out}
+B 5 677.5 -242.5 682.5 -237.5 {name=count[25] dir=out}
+B 5 677.5 -222.5 682.5 -217.5 {name=count[24] dir=out}
+B 5 677.5 -202.5 682.5 -197.5 {name=count[23] dir=out}
+B 5 677.5 -182.5 682.5 -177.5 {name=count[22] dir=out}
+B 5 677.5 -162.5 682.5 -157.5 {name=count[21] dir=out}
+B 5 677.5 -142.5 682.5 -137.5 {name=count[20] dir=out}
+B 5 677.5 -122.5 682.5 -117.5 {name=count[19] dir=out}
+B 5 677.5 -102.5 682.5 -97.5 {name=count[18] dir=out}
+B 5 677.5 -82.5 682.5 -77.5 {name=count[17] dir=out}
+B 5 677.5 -62.5 682.5 -57.5 {name=count[16] dir=out}
+B 5 677.5 -42.5 682.5 -37.5 {name=count[15] dir=out}
+B 5 677.5 -22.5 682.5 -17.5 {name=count[14] dir=out}
+B 5 677.5 -2.5 682.5 2.5 {name=count[13] dir=out}
+B 5 677.5 17.5 682.5 22.5 {name=count[12] dir=out}
+B 5 677.5 37.5 682.5 42.5 {name=count[11] dir=out}
+B 5 677.5 57.5 682.5 62.5 {name=count[10] dir=out}
+B 5 677.5 77.5 682.5 82.5 {name=count[9] dir=out}
+B 5 677.5 97.5 682.5 102.5 {name=count[8] dir=out}
+B 5 677.5 117.5 682.5 122.5 {name=count[7] dir=out}
+B 5 677.5 137.5 682.5 142.5 {name=count[6] dir=out}
+B 5 677.5 157.5 682.5 162.5 {name=count[5] dir=out}
+B 5 677.5 177.5 682.5 182.5 {name=count[4] dir=out}
+B 5 677.5 197.5 682.5 202.5 {name=count[3] dir=out}
+B 5 677.5 217.5 682.5 222.5 {name=count[2] dir=out}
+B 5 677.5 237.5 682.5 242.5 {name=count[1] dir=out}
+B 5 677.5 257.5 682.5 262.5 {name=count[0] dir=out}
+B 5 677.5 277.5 682.5 282.5 {name=match dir=out}
+B 5 -682.5 337.5 -677.5 342.5 {name=pwm_en[3] dir=in}
+B 5 -682.5 357.5 -677.5 362.5 {name=pwm_en[2] dir=in}
+B 5 -682.5 377.5 -677.5 382.5 {name=pwm_en[1] dir=in}
+B 5 -682.5 397.5 -677.5 402.5 {name=pwm_en[0] dir=in}
+B 5 -682.5 417.5 -677.5 422.5 {name=pwm_period[15] dir=in}
+B 5 -682.5 437.5 -677.5 442.5 {name=pwm_period[14] dir=in}
+B 5 -682.5 457.5 -677.5 462.5 {name=pwm_period[13] dir=in}
+B 5 -682.5 477.5 -677.5 482.5 {name=pwm_period[12] dir=in}
+B 5 -682.5 497.5 -677.5 502.5 {name=pwm_period[11] dir=in}
+B 5 -682.5 517.5 -677.5 522.5 {name=pwm_period[10] dir=in}
+B 5 -682.5 537.5 -677.5 542.5 {name=pwm_period[9] dir=in}
+B 5 -682.5 557.5 -677.5 562.5 {name=pwm_period[8] dir=in}
+B 5 -682.5 577.5 -677.5 582.5 {name=pwm_period[7] dir=in}
+B 5 -682.5 597.5 -677.5 602.5 {name=pwm_period[6] dir=in}
+B 5 -682.5 617.5 -677.5 622.5 {name=pwm_period[5] dir=in}
+B 5 -682.5 637.5 -677.5 642.5 {name=pwm_period[4] dir=in}
+B 5 -682.5 657.5 -677.5 662.5 {name=pwm_period[3] dir=in}
+B 5 -682.5 677.5 -677.5 682.5 {name=pwm_period[2] dir=in}
+B 5 -682.5 697.5 -677.5 702.5 {name=pwm_period[1] dir=in}
+B 5 -682.5 717.5 -677.5 722.5 {name=pwm_period[0] dir=in}
+B 5 -642.5 -762.5 -637.5 -757.5 {name=pwm_duty[63] dir=in}
+B 5 -622.5 -762.5 -617.5 -757.5 {name=pwm_duty[62] dir=in}
+B 5 -602.5 -762.5 -597.5 -757.5 {name=pwm_duty[61] dir=in}
+B 5 -582.5 -762.5 -577.5 -757.5 {name=pwm_duty[60] dir=in}
+B 5 -562.5 -762.5 -557.5 -757.5 {name=pwm_duty[59] dir=in}
+B 5 -542.5 -762.5 -537.5 -757.5 {name=pwm_duty[58] dir=in}
+B 5 -522.5 -762.5 -517.5 -757.5 {name=pwm_duty[57] dir=in}
+B 5 -502.5 -762.5 -497.5 -757.5 {name=pwm_duty[56] dir=in}
+B 5 -482.5 -762.5 -477.5 -757.5 {name=pwm_duty[55] dir=in}
+B 5 -462.5 -762.5 -457.5 -757.5 {name=pwm_duty[54] dir=in}
+B 5 -442.5 -762.5 -437.5 -757.5 {name=pwm_duty[53] dir=in}
+B 5 -422.5 -762.5 -417.5 -757.5 {name=pwm_duty[52] dir=in}
+B 5 -402.5 -762.5 -397.5 -757.5 {name=pwm_duty[51] dir=in}
+B 5 -382.5 -762.5 -377.5 -757.5 {name=pwm_duty[50] dir=in}
+B 5 -362.5 -762.5 -357.5 -757.5 {name=pwm_duty[49] dir=in}
+B 5 -342.5 -762.5 -337.5 -757.5 {name=pwm_duty[48] dir=in}
+B 5 -322.5 -762.5 -317.5 -757.5 {name=pwm_duty[47] dir=in}
+B 5 -302.5 -762.5 -297.5 -757.5 {name=pwm_duty[46] dir=in}
+B 5 -282.5 -762.5 -277.5 -757.5 {name=pwm_duty[45] dir=in}
+B 5 -262.5 -762.5 -257.5 -757.5 {name=pwm_duty[44] dir=in}
+B 5 -242.5 -762.5 -237.5 -757.5 {name=pwm_duty[43] dir=in}
+B 5 -222.5 -762.5 -217.5 -757.5 {name=pwm_duty[42] dir=in}
+B 5 -202.5 -762.5 -197.5 -757.5 {name=pwm_duty[41] dir=in}
+B 5 -182.5 -762.5 -177.5 -757.5 {name=pwm_duty[40] dir=in}
+B 5 -162.5 -762.5 -157.5 -757.5 {name=pwm_duty[39] dir=in}
+B 5 -142.5 -762.5 -137.5 -757.5 {name=pwm_duty[38] dir=in}
+B 5 -122.5 -762.5 -117.5 -757.5 {name=pwm_duty[37] dir=in}
+B 5 -102.5 -762.5 -97.5 -757.5 {name=pwm_duty[36] dir=in}
+B 5 -82.5 -762.5 -77.5 -757.5 {name=pwm_duty[35] dir=in}
+B 5 -62.5 -762.5 -57.5 -757.5 {name=pwm_duty[34] dir=in}
+B 5 -42.5 -762.5 -37.5 -757.5 {name=pwm_duty[33] dir=in}
+B 5 -22.5 -762.5 -17.5 -757.5 {name=pwm_duty[32] dir=in}
+B 5 -2.5 -762.5 2.5 -757.5 {name=pwm_duty[31] dir=in}
+B 5 17.5 -762.5 22.5 -757.5 {name=pwm_duty[30] dir=in}
+B 5 37.5 -762.5 42.5 -757.5 {name=pwm_duty[29] dir=in}
+B 5 57.5 -762.5 62.5 -757.5 {name=pwm_duty[28] dir=in}
+B 5 77.5 -762.5 82.5 -757.5 {name=pwm_duty[27] dir=in}
+B 5 97.5 -762.5 102.5 -757.5 {name=pwm_duty[26] dir=in}
+B 5 117.5 -762.5 122.5 -757.5 {name=pwm_duty[25] dir=in}
+B 5 137.5 -762.5 142.5 -757.5 {name=pwm_duty[24] dir=in}
+B 5 157.5 -762.5 162.5 -757.5 {name=pwm_duty[23] dir=in}
+B 5 177.5 -762.5 182.5 -757.5 {name=pwm_duty[22] dir=in}
+B 5 197.5 -762.5 202.5 -757.5 {name=pwm_duty[21] dir=in}
+B 5 217.5 -762.5 222.5 -757.5 {name=pwm_duty[20] dir=in}
+B 5 237.5 -762.5 242.5 -757.5 {name=pwm_duty[19] dir=in}
+B 5 257.5 -762.5 262.5 -757.5 {name=pwm_duty[18] dir=in}
+B 5 277.5 -762.5 282.5 -757.5 {name=pwm_duty[17] dir=in}
+B 5 297.5 -762.5 302.5 -757.5 {name=pwm_duty[16] dir=in}
+B 5 317.5 -762.5 322.5 -757.5 {name=pwm_duty[15] dir=in}
+B 5 337.5 -762.5 342.5 -757.5 {name=pwm_duty[14] dir=in}
+B 5 357.5 -762.5 362.5 -757.5 {name=pwm_duty[13] dir=in}
+B 5 377.5 -762.5 382.5 -757.5 {name=pwm_duty[12] dir=in}
+B 5 397.5 -762.5 402.5 -757.5 {name=pwm_duty[11] dir=in}
+B 5 417.5 -762.5 422.5 -757.5 {name=pwm_duty[10] dir=in}
+B 5 437.5 -762.5 442.5 -757.5 {name=pwm_duty[9] dir=in}
+B 5 457.5 -762.5 462.5 -757.5 {name=pwm_duty[8] dir=in}
+B 5 477.5 -762.5 482.5 -757.5 {name=pwm_duty[7] dir=in}
+B 5 497.5 -762.5 502.5 -757.5 {name=pwm_duty[6] dir=in}
+B 5 517.5 -762.5 522.5 -757.5 {name=pwm_duty[5] dir=in}
+B 5 537.5 -762.5 542.5 -757.5 {name=pwm_duty[4] dir=in}
+B 5 557.5 -762.5 562.5 -757.5 {name=pwm_duty[3] dir=in}
+B 5 577.5 -762.5 582.5 -757.5 {name=pwm_duty[2] dir=in}
+B 5 597.5 -762.5 602.5 -757.5 {name=pwm_duty[1] dir=in}
+B 5 617.5 -762.5 622.5 -757.5 {name=pwm_duty[0] dir=in}
+B 5 677.5 297.5 682.5 302.5 {name=pwm_out[3] dir=out}
+B 5 677.5 317.5 682.5 322.5 {name=pwm_out[2] dir=out}
+B 5 677.5 337.5 682.5 342.5 {name=pwm_out[1] dir=out}
+B 5 677.5 357.5 682.5 362.5 {name=pwm_out[0] dir=out}
+B 5 637.5 -762.5 642.5 -757.5 {name=VPWR dir=inout}
+B 5 -2.5 757.5 2.5 762.5 {name=VGND dir=inout}
+T {@symname} -660 -786 0 0 0.3 0.3 {}
+T {@name} -660 766 0 0 0.2 0.2 {}
+T {clk} -655 -726 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -655 -706 0 0 0.2 0.2 {undine_pin=rst_n}
+T {en} -655 -686 0 0 0.2 0.2 {undine_pin=en}
+T {clr} -655 -666 0 0 0.2 0.2 {undine_pin=clr}
+T {prescale[15]} -655 -646 0 0 0.2 0.2 {undine_pin=prescale[15]}
+T {prescale[14]} -655 -626 0 0 0.2 0.2 {undine_pin=prescale[14]}
+T {prescale[13]} -655 -606 0 0 0.2 0.2 {undine_pin=prescale[13]}
+T {prescale[12]} -655 -586 0 0 0.2 0.2 {undine_pin=prescale[12]}
+T {prescale[11]} -655 -566 0 0 0.2 0.2 {undine_pin=prescale[11]}
+T {prescale[10]} -655 -546 0 0 0.2 0.2 {undine_pin=prescale[10]}
+T {prescale[9]} -655 -526 0 0 0.2 0.2 {undine_pin=prescale[9]}
+T {prescale[8]} -655 -506 0 0 0.2 0.2 {undine_pin=prescale[8]}
+T {prescale[7]} -655 -486 0 0 0.2 0.2 {undine_pin=prescale[7]}
+T {prescale[6]} -655 -466 0 0 0.2 0.2 {undine_pin=prescale[6]}
+T {prescale[5]} -655 -446 0 0 0.2 0.2 {undine_pin=prescale[5]}
+T {prescale[4]} -655 -426 0 0 0.2 0.2 {undine_pin=prescale[4]}
+T {prescale[3]} -655 -406 0 0 0.2 0.2 {undine_pin=prescale[3]}
+T {prescale[2]} -655 -386 0 0 0.2 0.2 {undine_pin=prescale[2]}
+T {prescale[1]} -655 -366 0 0 0.2 0.2 {undine_pin=prescale[1]}
+T {prescale[0]} -655 -346 0 0 0.2 0.2 {undine_pin=prescale[0]}
+T {cmp[31]} -655 -326 0 0 0.2 0.2 {undine_pin=cmp[31]}
+T {cmp[30]} -655 -306 0 0 0.2 0.2 {undine_pin=cmp[30]}
+T {cmp[29]} -655 -286 0 0 0.2 0.2 {undine_pin=cmp[29]}
+T {cmp[28]} -655 -266 0 0 0.2 0.2 {undine_pin=cmp[28]}
+T {cmp[27]} -655 -246 0 0 0.2 0.2 {undine_pin=cmp[27]}
+T {cmp[26]} -655 -226 0 0 0.2 0.2 {undine_pin=cmp[26]}
+T {cmp[25]} -655 -206 0 0 0.2 0.2 {undine_pin=cmp[25]}
+T {cmp[24]} -655 -186 0 0 0.2 0.2 {undine_pin=cmp[24]}
+T {cmp[23]} -655 -166 0 0 0.2 0.2 {undine_pin=cmp[23]}
+T {cmp[22]} -655 -146 0 0 0.2 0.2 {undine_pin=cmp[22]}
+T {cmp[21]} -655 -126 0 0 0.2 0.2 {undine_pin=cmp[21]}
+T {cmp[20]} -655 -106 0 0 0.2 0.2 {undine_pin=cmp[20]}
+T {cmp[19]} -655 -86 0 0 0.2 0.2 {undine_pin=cmp[19]}
+T {cmp[18]} -655 -66 0 0 0.2 0.2 {undine_pin=cmp[18]}
+T {cmp[17]} -655 -46 0 0 0.2 0.2 {undine_pin=cmp[17]}
+T {cmp[16]} -655 -26 0 0 0.2 0.2 {undine_pin=cmp[16]}
+T {cmp[15]} -655 -6 0 0 0.2 0.2 {undine_pin=cmp[15]}
+T {cmp[14]} -655 14 0 0 0.2 0.2 {undine_pin=cmp[14]}
+T {cmp[13]} -655 34 0 0 0.2 0.2 {undine_pin=cmp[13]}
+T {cmp[12]} -655 54 0 0 0.2 0.2 {undine_pin=cmp[12]}
+T {cmp[11]} -655 74 0 0 0.2 0.2 {undine_pin=cmp[11]}
+T {cmp[10]} -655 94 0 0 0.2 0.2 {undine_pin=cmp[10]}
+T {cmp[9]} -655 114 0 0 0.2 0.2 {undine_pin=cmp[9]}
+T {cmp[8]} -655 134 0 0 0.2 0.2 {undine_pin=cmp[8]}
+T {cmp[7]} -655 154 0 0 0.2 0.2 {undine_pin=cmp[7]}
+T {cmp[6]} -655 174 0 0 0.2 0.2 {undine_pin=cmp[6]}
+T {cmp[5]} -655 194 0 0 0.2 0.2 {undine_pin=cmp[5]}
+T {cmp[4]} -655 214 0 0 0.2 0.2 {undine_pin=cmp[4]}
+T {cmp[3]} -655 234 0 0 0.2 0.2 {undine_pin=cmp[3]}
+T {cmp[2]} -655 254 0 0 0.2 0.2 {undine_pin=cmp[2]}
+T {cmp[1]} -655 274 0 0 0.2 0.2 {undine_pin=cmp[1]}
+T {cmp[0]} -655 294 0 0 0.2 0.2 {undine_pin=cmp[0]}
+T {auto_reload} -655 314 0 0 0.2 0.2 {undine_pin=auto_reload}
+T {count[31]} 655 -366 0 1 0.2 0.2 {undine_pin=count[31]}
+T {count[30]} 655 -346 0 1 0.2 0.2 {undine_pin=count[30]}
+T {count[29]} 655 -326 0 1 0.2 0.2 {undine_pin=count[29]}
+T {count[28]} 655 -306 0 1 0.2 0.2 {undine_pin=count[28]}
+T {count[27]} 655 -286 0 1 0.2 0.2 {undine_pin=count[27]}
+T {count[26]} 655 -266 0 1 0.2 0.2 {undine_pin=count[26]}
+T {count[25]} 655 -246 0 1 0.2 0.2 {undine_pin=count[25]}
+T {count[24]} 655 -226 0 1 0.2 0.2 {undine_pin=count[24]}
+T {count[23]} 655 -206 0 1 0.2 0.2 {undine_pin=count[23]}
+T {count[22]} 655 -186 0 1 0.2 0.2 {undine_pin=count[22]}
+T {count[21]} 655 -166 0 1 0.2 0.2 {undine_pin=count[21]}
+T {count[20]} 655 -146 0 1 0.2 0.2 {undine_pin=count[20]}
+T {count[19]} 655 -126 0 1 0.2 0.2 {undine_pin=count[19]}
+T {count[18]} 655 -106 0 1 0.2 0.2 {undine_pin=count[18]}
+T {count[17]} 655 -86 0 1 0.2 0.2 {undine_pin=count[17]}
+T {count[16]} 655 -66 0 1 0.2 0.2 {undine_pin=count[16]}
+T {count[15]} 655 -46 0 1 0.2 0.2 {undine_pin=count[15]}
+T {count[14]} 655 -26 0 1 0.2 0.2 {undine_pin=count[14]}
+T {count[13]} 655 -6 0 1 0.2 0.2 {undine_pin=count[13]}
+T {count[12]} 655 14 0 1 0.2 0.2 {undine_pin=count[12]}
+T {count[11]} 655 34 0 1 0.2 0.2 {undine_pin=count[11]}
+T {count[10]} 655 54 0 1 0.2 0.2 {undine_pin=count[10]}
+T {count[9]} 655 74 0 1 0.2 0.2 {undine_pin=count[9]}
+T {count[8]} 655 94 0 1 0.2 0.2 {undine_pin=count[8]}
+T {count[7]} 655 114 0 1 0.2 0.2 {undine_pin=count[7]}
+T {count[6]} 655 134 0 1 0.2 0.2 {undine_pin=count[6]}
+T {count[5]} 655 154 0 1 0.2 0.2 {undine_pin=count[5]}
+T {count[4]} 655 174 0 1 0.2 0.2 {undine_pin=count[4]}
+T {count[3]} 655 194 0 1 0.2 0.2 {undine_pin=count[3]}
+T {count[2]} 655 214 0 1 0.2 0.2 {undine_pin=count[2]}
+T {count[1]} 655 234 0 1 0.2 0.2 {undine_pin=count[1]}
+T {count[0]} 655 254 0 1 0.2 0.2 {undine_pin=count[0]}
+T {match} 655 274 0 1 0.2 0.2 {undine_pin=match}
+T {pwm_en[3]} -655 334 0 0 0.2 0.2 {undine_pin=pwm_en[3]}
+T {pwm_en[2]} -655 354 0 0 0.2 0.2 {undine_pin=pwm_en[2]}
+T {pwm_en[1]} -655 374 0 0 0.2 0.2 {undine_pin=pwm_en[1]}
+T {pwm_en[0]} -655 394 0 0 0.2 0.2 {undine_pin=pwm_en[0]}
+T {pwm_period[15]} -655 414 0 0 0.2 0.2 {undine_pin=pwm_period[15]}
+T {pwm_period[14]} -655 434 0 0 0.2 0.2 {undine_pin=pwm_period[14]}
+T {pwm_period[13]} -655 454 0 0 0.2 0.2 {undine_pin=pwm_period[13]}
+T {pwm_period[12]} -655 474 0 0 0.2 0.2 {undine_pin=pwm_period[12]}
+T {pwm_period[11]} -655 494 0 0 0.2 0.2 {undine_pin=pwm_period[11]}
+T {pwm_period[10]} -655 514 0 0 0.2 0.2 {undine_pin=pwm_period[10]}
+T {pwm_period[9]} -655 534 0 0 0.2 0.2 {undine_pin=pwm_period[9]}
+T {pwm_period[8]} -655 554 0 0 0.2 0.2 {undine_pin=pwm_period[8]}
+T {pwm_period[7]} -655 574 0 0 0.2 0.2 {undine_pin=pwm_period[7]}
+T {pwm_period[6]} -655 594 0 0 0.2 0.2 {undine_pin=pwm_period[6]}
+T {pwm_period[5]} -655 614 0 0 0.2 0.2 {undine_pin=pwm_period[5]}
+T {pwm_period[4]} -655 634 0 0 0.2 0.2 {undine_pin=pwm_period[4]}
+T {pwm_period[3]} -655 654 0 0 0.2 0.2 {undine_pin=pwm_period[3]}
+T {pwm_period[2]} -655 674 0 0 0.2 0.2 {undine_pin=pwm_period[2]}
+T {pwm_period[1]} -655 694 0 0 0.2 0.2 {undine_pin=pwm_period[1]}
+T {pwm_period[0]} -655 714 0 0 0.2 0.2 {undine_pin=pwm_period[0]}
+T {pwm_duty[63]} -634 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[63]}
+T {pwm_duty[62]} -614 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[62]}
+T {pwm_duty[61]} -594 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[61]}
+T {pwm_duty[60]} -574 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[60]}
+T {pwm_duty[59]} -554 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[59]}
+T {pwm_duty[58]} -534 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[58]}
+T {pwm_duty[57]} -514 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[57]}
+T {pwm_duty[56]} -494 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[56]}
+T {pwm_duty[55]} -474 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[55]}
+T {pwm_duty[54]} -454 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[54]}
+T {pwm_duty[53]} -434 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[53]}
+T {pwm_duty[52]} -414 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[52]}
+T {pwm_duty[51]} -394 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[51]}
+T {pwm_duty[50]} -374 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[50]}
+T {pwm_duty[49]} -354 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[49]}
+T {pwm_duty[48]} -334 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[48]}
+T {pwm_duty[47]} -314 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[47]}
+T {pwm_duty[46]} -294 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[46]}
+T {pwm_duty[45]} -274 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[45]}
+T {pwm_duty[44]} -254 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[44]}
+T {pwm_duty[43]} -234 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[43]}
+T {pwm_duty[42]} -214 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[42]}
+T {pwm_duty[41]} -194 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[41]}
+T {pwm_duty[40]} -174 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[40]}
+T {pwm_duty[39]} -154 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[39]}
+T {pwm_duty[38]} -134 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[38]}
+T {pwm_duty[37]} -114 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[37]}
+T {pwm_duty[36]} -94 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[36]}
+T {pwm_duty[35]} -74 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[35]}
+T {pwm_duty[34]} -54 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[34]}
+T {pwm_duty[33]} -34 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[33]}
+T {pwm_duty[32]} -14 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[32]}
+T {pwm_duty[31]} 6 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[31]}
+T {pwm_duty[30]} 26 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[30]}
+T {pwm_duty[29]} 46 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[29]}
+T {pwm_duty[28]} 66 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[28]}
+T {pwm_duty[27]} 86 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[27]}
+T {pwm_duty[26]} 106 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[26]}
+T {pwm_duty[25]} 126 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[25]}
+T {pwm_duty[24]} 146 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[24]}
+T {pwm_duty[23]} 166 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[23]}
+T {pwm_duty[22]} 186 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[22]}
+T {pwm_duty[21]} 206 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[21]}
+T {pwm_duty[20]} 226 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[20]}
+T {pwm_duty[19]} 246 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[19]}
+T {pwm_duty[18]} 266 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[18]}
+T {pwm_duty[17]} 286 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[17]}
+T {pwm_duty[16]} 306 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[16]}
+T {pwm_duty[15]} 326 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[15]}
+T {pwm_duty[14]} 346 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[14]}
+T {pwm_duty[13]} 366 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[13]}
+T {pwm_duty[12]} 386 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[12]}
+T {pwm_duty[11]} 406 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[11]}
+T {pwm_duty[10]} 426 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[10]}
+T {pwm_duty[9]} 446 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[9]}
+T {pwm_duty[8]} 466 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[8]}
+T {pwm_duty[7]} 486 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[7]}
+T {pwm_duty[6]} 506 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[6]}
+T {pwm_duty[5]} 526 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[5]}
+T {pwm_duty[4]} 546 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[4]}
+T {pwm_duty[3]} 566 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[3]}
+T {pwm_duty[2]} 586 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[2]}
+T {pwm_duty[1]} 606 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[1]}
+T {pwm_duty[0]} 626 -735 1 0 0.2 0.2 {undine_pin=pwm_duty[0]}
+T {pwm_out[3]} 655 294 0 1 0.2 0.2 {undine_pin=pwm_out[3]}
+T {pwm_out[2]} 655 314 0 1 0.2 0.2 {undine_pin=pwm_out[2]}
+T {pwm_out[1]} 655 334 0 1 0.2 0.2 {undine_pin=pwm_out[1]}
+T {pwm_out[0]} 655 354 0 1 0.2 0.2 {undine_pin=pwm_out[0]}
+T {VPWR} 646 -735 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 735 3 0 0.2 0.2 {undine_pin=VGND}

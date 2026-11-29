@@ -1,0 +1,109 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -70 -180 70 -180 {}
+L 4 70 -180 70 180 {}
+L 4 70 180 -70 180 {}
+L 4 -70 180 -70 -180 {}
+L 4 -70 -120 -90 -120 {undine_pin=clk}
+L 4 -70 -100 -90 -100 {undine_pin=rst_n}
+L 4 -70 -80 -90 -80 {undine_pin=clr}
+L 4 -70 -60 -90 -60 {undine_pin=wr_en}
+L 4 -70 -40 -90 -40 {undine_pin=wdata[7]}
+L 4 -70 -20 -90 -20 {undine_pin=wdata[6]}
+L 4 -70 0 -90 0 {undine_pin=wdata[5]}
+L 4 -70 20 -90 20 {undine_pin=wdata[4]}
+L 4 -70 40 -90 40 {undine_pin=wdata[3]}
+L 4 -70 60 -90 60 {undine_pin=wdata[2]}
+L 4 -70 80 -90 80 {undine_pin=wdata[1]}
+L 4 -70 100 -90 100 {undine_pin=wdata[0]}
+L 4 -70 120 -90 120 {undine_pin=rd_en}
+L 4 70 -160 90 -160 {undine_pin=rdata[7]}
+L 4 70 -140 90 -140 {undine_pin=rdata[6]}
+L 4 70 -120 90 -120 {undine_pin=rdata[5]}
+L 4 70 -100 90 -100 {undine_pin=rdata[4]}
+L 4 70 -80 90 -80 {undine_pin=rdata[3]}
+L 4 70 -60 90 -60 {undine_pin=rdata[2]}
+L 4 70 -40 90 -40 {undine_pin=rdata[1]}
+L 4 70 -20 90 -20 {undine_pin=rdata[0]}
+L 4 70 0 90 0 {undine_pin=full}
+L 4 70 20 90 20 {undine_pin=empty}
+L 4 70 40 90 40 {undine_pin=count[4]}
+L 4 70 60 90 60 {undine_pin=count[3]}
+L 4 70 80 90 80 {undine_pin=count[2]}
+L 4 70 100 90 100 {undine_pin=count[1]}
+L 4 70 120 90 120 {undine_pin=count[0]}
+L 4 70 140 90 140 {undine_pin=overflow}
+L 4 70 160 90 160 {undine_pin=underflow}
+L 4 0 -180 0 -200 {undine_pin=VPWR}
+L 4 0 180 0 200 {undine_pin=VGND}
+B 5 -92.5 -122.5 -87.5 -117.5 {name=clk dir=in}
+B 5 -92.5 -102.5 -87.5 -97.5 {name=rst_n dir=in}
+B 5 -92.5 -82.5 -87.5 -77.5 {name=clr dir=in}
+B 5 -92.5 -62.5 -87.5 -57.5 {name=wr_en dir=in}
+B 5 -92.5 -42.5 -87.5 -37.5 {name=wdata[7] dir=in}
+B 5 -92.5 -22.5 -87.5 -17.5 {name=wdata[6] dir=in}
+B 5 -92.5 -2.5 -87.5 2.5 {name=wdata[5] dir=in}
+B 5 -92.5 17.5 -87.5 22.5 {name=wdata[4] dir=in}
+B 5 -92.5 37.5 -87.5 42.5 {name=wdata[3] dir=in}
+B 5 -92.5 57.5 -87.5 62.5 {name=wdata[2] dir=in}
+B 5 -92.5 77.5 -87.5 82.5 {name=wdata[1] dir=in}
+B 5 -92.5 97.5 -87.5 102.5 {name=wdata[0] dir=in}
+B 5 -92.5 117.5 -87.5 122.5 {name=rd_en dir=in}
+B 5 87.5 -162.5 92.5 -157.5 {name=rdata[7] dir=out}
+B 5 87.5 -142.5 92.5 -137.5 {name=rdata[6] dir=out}
+B 5 87.5 -122.5 92.5 -117.5 {name=rdata[5] dir=out}
+B 5 87.5 -102.5 92.5 -97.5 {name=rdata[4] dir=out}
+B 5 87.5 -82.5 92.5 -77.5 {name=rdata[3] dir=out}
+B 5 87.5 -62.5 92.5 -57.5 {name=rdata[2] dir=out}
+B 5 87.5 -42.5 92.5 -37.5 {name=rdata[1] dir=out}
+B 5 87.5 -22.5 92.5 -17.5 {name=rdata[0] dir=out}
+B 5 87.5 -2.5 92.5 2.5 {name=full dir=out}
+B 5 87.5 17.5 92.5 22.5 {name=empty dir=out}
+B 5 87.5 37.5 92.5 42.5 {name=count[4] dir=out}
+B 5 87.5 57.5 92.5 62.5 {name=count[3] dir=out}
+B 5 87.5 77.5 92.5 82.5 {name=count[2] dir=out}
+B 5 87.5 97.5 92.5 102.5 {name=count[1] dir=out}
+B 5 87.5 117.5 92.5 122.5 {name=count[0] dir=out}
+B 5 87.5 137.5 92.5 142.5 {name=overflow dir=out}
+B 5 87.5 157.5 92.5 162.5 {name=underflow dir=out}
+B 5 -2.5 -202.5 2.5 -197.5 {name=VPWR dir=inout}
+B 5 -2.5 197.5 2.5 202.5 {name=VGND dir=inout}
+T {@symname} -70 -226 0 0 0.3 0.3 {}
+T {@name} -70 206 0 0 0.2 0.2 {}
+T {clk} -65 -126 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -65 -106 0 0 0.2 0.2 {undine_pin=rst_n}
+T {clr} -65 -86 0 0 0.2 0.2 {undine_pin=clr}
+T {wr_en} -65 -66 0 0 0.2 0.2 {undine_pin=wr_en}
+T {wdata[7]} -65 -46 0 0 0.2 0.2 {undine_pin=wdata[7]}
+T {wdata[6]} -65 -26 0 0 0.2 0.2 {undine_pin=wdata[6]}
+T {wdata[5]} -65 -6 0 0 0.2 0.2 {undine_pin=wdata[5]}
+T {wdata[4]} -65 14 0 0 0.2 0.2 {undine_pin=wdata[4]}
+T {wdata[3]} -65 34 0 0 0.2 0.2 {undine_pin=wdata[3]}
+T {wdata[2]} -65 54 0 0 0.2 0.2 {undine_pin=wdata[2]}
+T {wdata[1]} -65 74 0 0 0.2 0.2 {undine_pin=wdata[1]}
+T {wdata[0]} -65 94 0 0 0.2 0.2 {undine_pin=wdata[0]}
+T {rd_en} -65 114 0 0 0.2 0.2 {undine_pin=rd_en}
+T {rdata[7]} 65 -166 0 1 0.2 0.2 {undine_pin=rdata[7]}
+T {rdata[6]} 65 -146 0 1 0.2 0.2 {undine_pin=rdata[6]}
+T {rdata[5]} 65 -126 0 1 0.2 0.2 {undine_pin=rdata[5]}
+T {rdata[4]} 65 -106 0 1 0.2 0.2 {undine_pin=rdata[4]}
+T {rdata[3]} 65 -86 0 1 0.2 0.2 {undine_pin=rdata[3]}
+T {rdata[2]} 65 -66 0 1 0.2 0.2 {undine_pin=rdata[2]}
+T {rdata[1]} 65 -46 0 1 0.2 0.2 {undine_pin=rdata[1]}
+T {rdata[0]} 65 -26 0 1 0.2 0.2 {undine_pin=rdata[0]}
+T {full} 65 -6 0 1 0.2 0.2 {undine_pin=full}
+T {empty} 65 14 0 1 0.2 0.2 {undine_pin=empty}
+T {count[4]} 65 34 0 1 0.2 0.2 {undine_pin=count[4]}
+T {count[3]} 65 54 0 1 0.2 0.2 {undine_pin=count[3]}
+T {count[2]} 65 74 0 1 0.2 0.2 {undine_pin=count[2]}
+T {count[1]} 65 94 0 1 0.2 0.2 {undine_pin=count[1]}
+T {count[0]} 65 114 0 1 0.2 0.2 {undine_pin=count[0]}
+T {overflow} 65 134 0 1 0.2 0.2 {undine_pin=overflow}
+T {underflow} 65 154 0 1 0.2 0.2 {undine_pin=underflow}
+T {VPWR} 6 -175 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 175 3 0 0.2 0.2 {undine_pin=VGND}

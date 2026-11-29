@@ -1,0 +1,163 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -80 -350 80 -350 {}
+L 4 80 -350 80 350 {}
+L 4 80 350 -80 350 {}
+L 4 -80 350 -80 -350 {}
+L 4 -80 -330 -100 -330 {undine_pin=clk}
+L 4 -80 -310 -100 -310 {undine_pin=rst_n}
+L 4 -80 -290 -100 -290 {undine_pin=prescale[15]}
+L 4 -80 -270 -100 -270 {undine_pin=prescale[14]}
+L 4 -80 -250 -100 -250 {undine_pin=prescale[13]}
+L 4 -80 -230 -100 -230 {undine_pin=prescale[12]}
+L 4 -80 -210 -100 -210 {undine_pin=prescale[11]}
+L 4 -80 -190 -100 -190 {undine_pin=prescale[10]}
+L 4 -80 -170 -100 -170 {undine_pin=prescale[9]}
+L 4 -80 -150 -100 -150 {undine_pin=prescale[8]}
+L 4 -80 -130 -100 -130 {undine_pin=prescale[7]}
+L 4 -80 -110 -100 -110 {undine_pin=prescale[6]}
+L 4 -80 -90 -100 -90 {undine_pin=prescale[5]}
+L 4 -80 -70 -100 -70 {undine_pin=prescale[4]}
+L 4 -80 -50 -100 -50 {undine_pin=prescale[3]}
+L 4 -80 -30 -100 -30 {undine_pin=prescale[2]}
+L 4 -80 -10 -100 -10 {undine_pin=prescale[1]}
+L 4 -80 10 -100 10 {undine_pin=prescale[0]}
+L 4 -80 30 -100 30 {undine_pin=cmd_valid}
+L 4 -80 50 -100 50 {undine_pin=cmd_start}
+L 4 -80 70 -100 70 {undine_pin=cmd_stop}
+L 4 -80 90 -100 90 {undine_pin=cmd_write}
+L 4 -80 110 -100 110 {undine_pin=cmd_read}
+L 4 -80 130 -100 130 {undine_pin=cmd_nack}
+L 4 -80 150 -100 150 {undine_pin=tx_data[7]}
+L 4 -80 170 -100 170 {undine_pin=tx_data[6]}
+L 4 -80 190 -100 190 {undine_pin=tx_data[5]}
+L 4 -80 210 -100 210 {undine_pin=tx_data[4]}
+L 4 -80 230 -100 230 {undine_pin=tx_data[3]}
+L 4 -80 250 -100 250 {undine_pin=tx_data[2]}
+L 4 -80 270 -100 270 {undine_pin=tx_data[1]}
+L 4 -80 290 -100 290 {undine_pin=tx_data[0]}
+L 4 80 -130 100 -130 {undine_pin=rx_data[7]}
+L 4 80 -110 100 -110 {undine_pin=rx_data[6]}
+L 4 80 -90 100 -90 {undine_pin=rx_data[5]}
+L 4 80 -70 100 -70 {undine_pin=rx_data[4]}
+L 4 80 -50 100 -50 {undine_pin=rx_data[3]}
+L 4 80 -30 100 -30 {undine_pin=rx_data[2]}
+L 4 80 -10 100 -10 {undine_pin=rx_data[1]}
+L 4 80 10 100 10 {undine_pin=rx_data[0]}
+L 4 80 30 100 30 {undine_pin=rx_nack}
+L 4 80 50 100 50 {undine_pin=busy}
+L 4 80 70 100 70 {undine_pin=done}
+L 4 80 90 100 90 {undine_pin=arb_lost}
+L 4 -80 310 -100 310 {undine_pin=scl_i}
+L 4 80 110 100 110 {undine_pin=scl_o_en}
+L 4 -80 330 -100 330 {undine_pin=sda_i}
+L 4 80 130 100 130 {undine_pin=sda_o_en}
+L 4 0 -350 0 -370 {undine_pin=VPWR}
+L 4 0 350 0 370 {undine_pin=VGND}
+B 5 -102.5 -332.5 -97.5 -327.5 {name=clk dir=in}
+B 5 -102.5 -312.5 -97.5 -307.5 {name=rst_n dir=in}
+B 5 -102.5 -292.5 -97.5 -287.5 {name=prescale[15] dir=in}
+B 5 -102.5 -272.5 -97.5 -267.5 {name=prescale[14] dir=in}
+B 5 -102.5 -252.5 -97.5 -247.5 {name=prescale[13] dir=in}
+B 5 -102.5 -232.5 -97.5 -227.5 {name=prescale[12] dir=in}
+B 5 -102.5 -212.5 -97.5 -207.5 {name=prescale[11] dir=in}
+B 5 -102.5 -192.5 -97.5 -187.5 {name=prescale[10] dir=in}
+B 5 -102.5 -172.5 -97.5 -167.5 {name=prescale[9] dir=in}
+B 5 -102.5 -152.5 -97.5 -147.5 {name=prescale[8] dir=in}
+B 5 -102.5 -132.5 -97.5 -127.5 {name=prescale[7] dir=in}
+B 5 -102.5 -112.5 -97.5 -107.5 {name=prescale[6] dir=in}
+B 5 -102.5 -92.5 -97.5 -87.5 {name=prescale[5] dir=in}
+B 5 -102.5 -72.5 -97.5 -67.5 {name=prescale[4] dir=in}
+B 5 -102.5 -52.5 -97.5 -47.5 {name=prescale[3] dir=in}
+B 5 -102.5 -32.5 -97.5 -27.5 {name=prescale[2] dir=in}
+B 5 -102.5 -12.5 -97.5 -7.5 {name=prescale[1] dir=in}
+B 5 -102.5 7.5 -97.5 12.5 {name=prescale[0] dir=in}
+B 5 -102.5 27.5 -97.5 32.5 {name=cmd_valid dir=in}
+B 5 -102.5 47.5 -97.5 52.5 {name=cmd_start dir=in}
+B 5 -102.5 67.5 -97.5 72.5 {name=cmd_stop dir=in}
+B 5 -102.5 87.5 -97.5 92.5 {name=cmd_write dir=in}
+B 5 -102.5 107.5 -97.5 112.5 {name=cmd_read dir=in}
+B 5 -102.5 127.5 -97.5 132.5 {name=cmd_nack dir=in}
+B 5 -102.5 147.5 -97.5 152.5 {name=tx_data[7] dir=in}
+B 5 -102.5 167.5 -97.5 172.5 {name=tx_data[6] dir=in}
+B 5 -102.5 187.5 -97.5 192.5 {name=tx_data[5] dir=in}
+B 5 -102.5 207.5 -97.5 212.5 {name=tx_data[4] dir=in}
+B 5 -102.5 227.5 -97.5 232.5 {name=tx_data[3] dir=in}
+B 5 -102.5 247.5 -97.5 252.5 {name=tx_data[2] dir=in}
+B 5 -102.5 267.5 -97.5 272.5 {name=tx_data[1] dir=in}
+B 5 -102.5 287.5 -97.5 292.5 {name=tx_data[0] dir=in}
+B 5 97.5 -132.5 102.5 -127.5 {name=rx_data[7] dir=out}
+B 5 97.5 -112.5 102.5 -107.5 {name=rx_data[6] dir=out}
+B 5 97.5 -92.5 102.5 -87.5 {name=rx_data[5] dir=out}
+B 5 97.5 -72.5 102.5 -67.5 {name=rx_data[4] dir=out}
+B 5 97.5 -52.5 102.5 -47.5 {name=rx_data[3] dir=out}
+B 5 97.5 -32.5 102.5 -27.5 {name=rx_data[2] dir=out}
+B 5 97.5 -12.5 102.5 -7.5 {name=rx_data[1] dir=out}
+B 5 97.5 7.5 102.5 12.5 {name=rx_data[0] dir=out}
+B 5 97.5 27.5 102.5 32.5 {name=rx_nack dir=out}
+B 5 97.5 47.5 102.5 52.5 {name=busy dir=out}
+B 5 97.5 67.5 102.5 72.5 {name=done dir=out}
+B 5 97.5 87.5 102.5 92.5 {name=arb_lost dir=out}
+B 5 -102.5 307.5 -97.5 312.5 {name=scl_i dir=in}
+B 5 97.5 107.5 102.5 112.5 {name=scl_o_en dir=out}
+B 5 -102.5 327.5 -97.5 332.5 {name=sda_i dir=in}
+B 5 97.5 127.5 102.5 132.5 {name=sda_o_en dir=out}
+B 5 -2.5 -372.5 2.5 -367.5 {name=VPWR dir=inout}
+B 5 -2.5 367.5 2.5 372.5 {name=VGND dir=inout}
+T {@symname} -80 -396 0 0 0.3 0.3 {}
+T {@name} -80 376 0 0 0.2 0.2 {}
+T {clk} -75 -336 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -75 -316 0 0 0.2 0.2 {undine_pin=rst_n}
+T {prescale[15]} -75 -296 0 0 0.2 0.2 {undine_pin=prescale[15]}
+T {prescale[14]} -75 -276 0 0 0.2 0.2 {undine_pin=prescale[14]}
+T {prescale[13]} -75 -256 0 0 0.2 0.2 {undine_pin=prescale[13]}
+T {prescale[12]} -75 -236 0 0 0.2 0.2 {undine_pin=prescale[12]}
+T {prescale[11]} -75 -216 0 0 0.2 0.2 {undine_pin=prescale[11]}
+T {prescale[10]} -75 -196 0 0 0.2 0.2 {undine_pin=prescale[10]}
+T {prescale[9]} -75 -176 0 0 0.2 0.2 {undine_pin=prescale[9]}
+T {prescale[8]} -75 -156 0 0 0.2 0.2 {undine_pin=prescale[8]}
+T {prescale[7]} -75 -136 0 0 0.2 0.2 {undine_pin=prescale[7]}
+T {prescale[6]} -75 -116 0 0 0.2 0.2 {undine_pin=prescale[6]}
+T {prescale[5]} -75 -96 0 0 0.2 0.2 {undine_pin=prescale[5]}
+T {prescale[4]} -75 -76 0 0 0.2 0.2 {undine_pin=prescale[4]}
+T {prescale[3]} -75 -56 0 0 0.2 0.2 {undine_pin=prescale[3]}
+T {prescale[2]} -75 -36 0 0 0.2 0.2 {undine_pin=prescale[2]}
+T {prescale[1]} -75 -16 0 0 0.2 0.2 {undine_pin=prescale[1]}
+T {prescale[0]} -75 4 0 0 0.2 0.2 {undine_pin=prescale[0]}
+T {cmd_valid} -75 24 0 0 0.2 0.2 {undine_pin=cmd_valid}
+T {cmd_start} -75 44 0 0 0.2 0.2 {undine_pin=cmd_start}
+T {cmd_stop} -75 64 0 0 0.2 0.2 {undine_pin=cmd_stop}
+T {cmd_write} -75 84 0 0 0.2 0.2 {undine_pin=cmd_write}
+T {cmd_read} -75 104 0 0 0.2 0.2 {undine_pin=cmd_read}
+T {cmd_nack} -75 124 0 0 0.2 0.2 {undine_pin=cmd_nack}
+T {tx_data[7]} -75 144 0 0 0.2 0.2 {undine_pin=tx_data[7]}
+T {tx_data[6]} -75 164 0 0 0.2 0.2 {undine_pin=tx_data[6]}
+T {tx_data[5]} -75 184 0 0 0.2 0.2 {undine_pin=tx_data[5]}
+T {tx_data[4]} -75 204 0 0 0.2 0.2 {undine_pin=tx_data[4]}
+T {tx_data[3]} -75 224 0 0 0.2 0.2 {undine_pin=tx_data[3]}
+T {tx_data[2]} -75 244 0 0 0.2 0.2 {undine_pin=tx_data[2]}
+T {tx_data[1]} -75 264 0 0 0.2 0.2 {undine_pin=tx_data[1]}
+T {tx_data[0]} -75 284 0 0 0.2 0.2 {undine_pin=tx_data[0]}
+T {rx_data[7]} 75 -136 0 1 0.2 0.2 {undine_pin=rx_data[7]}
+T {rx_data[6]} 75 -116 0 1 0.2 0.2 {undine_pin=rx_data[6]}
+T {rx_data[5]} 75 -96 0 1 0.2 0.2 {undine_pin=rx_data[5]}
+T {rx_data[4]} 75 -76 0 1 0.2 0.2 {undine_pin=rx_data[4]}
+T {rx_data[3]} 75 -56 0 1 0.2 0.2 {undine_pin=rx_data[3]}
+T {rx_data[2]} 75 -36 0 1 0.2 0.2 {undine_pin=rx_data[2]}
+T {rx_data[1]} 75 -16 0 1 0.2 0.2 {undine_pin=rx_data[1]}
+T {rx_data[0]} 75 4 0 1 0.2 0.2 {undine_pin=rx_data[0]}
+T {rx_nack} 75 24 0 1 0.2 0.2 {undine_pin=rx_nack}
+T {busy} 75 44 0 1 0.2 0.2 {undine_pin=busy}
+T {done} 75 64 0 1 0.2 0.2 {undine_pin=done}
+T {arb_lost} 75 84 0 1 0.2 0.2 {undine_pin=arb_lost}
+T {scl_i} -75 304 0 0 0.2 0.2 {undine_pin=scl_i}
+T {scl_o_en} 75 104 0 1 0.2 0.2 {undine_pin=scl_o_en}
+T {sda_i} -75 324 0 0 0.2 0.2 {undine_pin=sda_i}
+T {sda_o_en} 75 124 0 1 0.2 0.2 {undine_pin=sda_o_en}
+T {VPWR} 6 -345 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 345 3 0 0.2 0.2 {undine_pin=VGND}

@@ -1,0 +1,40 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -70 -60 70 -60 {}
+L 4 70 -60 70 60 {}
+L 4 70 60 -70 60 {}
+L 4 -70 60 -70 -60 {}
+L 4 -70 -40 -90 -40 {undine_pin=src_clk}
+L 4 -70 -20 -90 -20 {undine_pin=src_rst_n}
+L 4 -70 0 -90 0 {undine_pin=src_pulse}
+L 4 70 -10 90 -10 {undine_pin=src_busy}
+L 4 -70 20 -90 20 {undine_pin=dst_clk}
+L 4 -70 40 -90 40 {undine_pin=dst_rst_n}
+L 4 70 10 90 10 {undine_pin=dst_pulse}
+L 4 0 -60 0 -80 {undine_pin=VPWR}
+L 4 0 60 0 80 {undine_pin=VGND}
+B 5 -92.5 -42.5 -87.5 -37.5 {name=src_clk dir=in}
+B 5 -92.5 -22.5 -87.5 -17.5 {name=src_rst_n dir=in}
+B 5 -92.5 -2.5 -87.5 2.5 {name=src_pulse dir=in}
+B 5 87.5 -12.5 92.5 -7.5 {name=src_busy dir=out}
+B 5 -92.5 17.5 -87.5 22.5 {name=dst_clk dir=in}
+B 5 -92.5 37.5 -87.5 42.5 {name=dst_rst_n dir=in}
+B 5 87.5 7.5 92.5 12.5 {name=dst_pulse dir=out}
+B 5 -2.5 -82.5 2.5 -77.5 {name=VPWR dir=inout}
+B 5 -2.5 77.5 2.5 82.5 {name=VGND dir=inout}
+T {@symname} -70 -106 0 0 0.3 0.3 {}
+T {@name} -70 86 0 0 0.2 0.2 {}
+T {src_clk} -65 -46 0 0 0.2 0.2 {undine_pin=src_clk}
+T {src_rst_n} -65 -26 0 0 0.2 0.2 {undine_pin=src_rst_n}
+T {src_pulse} -65 -6 0 0 0.2 0.2 {undine_pin=src_pulse}
+T {src_busy} 65 -16 0 1 0.2 0.2 {undine_pin=src_busy}
+T {dst_clk} -65 14 0 0 0.2 0.2 {undine_pin=dst_clk}
+T {dst_rst_n} -65 34 0 0 0.2 0.2 {undine_pin=dst_rst_n}
+T {dst_pulse} 65 4 0 1 0.2 0.2 {undine_pin=dst_pulse}
+T {VPWR} 6 -55 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 55 3 0 0.2 0.2 {undine_pin=VGND}

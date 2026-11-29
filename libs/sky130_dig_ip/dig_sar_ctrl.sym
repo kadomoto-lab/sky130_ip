@@ -1,0 +1,88 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -60 -200 60 -200 {}
+L 4 60 -200 60 200 {}
+L 4 60 200 -60 200 {}
+L 4 -60 200 -60 -200 {}
+L 4 -60 -30 -80 -30 {undine_pin=clk}
+L 4 -60 -10 -80 -10 {undine_pin=rst_n}
+L 4 -60 10 -80 10 {undine_pin=start}
+L 4 -60 30 -80 30 {undine_pin=cmp}
+L 4 60 -180 80 -180 {undine_pin=sample}
+L 4 60 -160 80 -160 {undine_pin=dac[7]}
+L 4 60 -140 80 -140 {undine_pin=dac[6]}
+L 4 60 -120 80 -120 {undine_pin=dac[5]}
+L 4 60 -100 80 -100 {undine_pin=dac[4]}
+L 4 60 -80 80 -80 {undine_pin=dac[3]}
+L 4 60 -60 80 -60 {undine_pin=dac[2]}
+L 4 60 -40 80 -40 {undine_pin=dac[1]}
+L 4 60 -20 80 -20 {undine_pin=dac[0]}
+L 4 60 0 80 0 {undine_pin=dout[7]}
+L 4 60 20 80 20 {undine_pin=dout[6]}
+L 4 60 40 80 40 {undine_pin=dout[5]}
+L 4 60 60 80 60 {undine_pin=dout[4]}
+L 4 60 80 80 80 {undine_pin=dout[3]}
+L 4 60 100 80 100 {undine_pin=dout[2]}
+L 4 60 120 80 120 {undine_pin=dout[1]}
+L 4 60 140 80 140 {undine_pin=dout[0]}
+L 4 60 160 80 160 {undine_pin=done}
+L 4 60 180 80 180 {undine_pin=busy}
+L 4 0 -200 0 -220 {undine_pin=VPWR}
+L 4 0 200 0 220 {undine_pin=VGND}
+B 5 -82.5 -32.5 -77.5 -27.5 {name=clk dir=in}
+B 5 -82.5 -12.5 -77.5 -7.5 {name=rst_n dir=in}
+B 5 -82.5 7.5 -77.5 12.5 {name=start dir=in}
+B 5 -82.5 27.5 -77.5 32.5 {name=cmp dir=in}
+B 5 77.5 -182.5 82.5 -177.5 {name=sample dir=out}
+B 5 77.5 -162.5 82.5 -157.5 {name=dac[7] dir=out}
+B 5 77.5 -142.5 82.5 -137.5 {name=dac[6] dir=out}
+B 5 77.5 -122.5 82.5 -117.5 {name=dac[5] dir=out}
+B 5 77.5 -102.5 82.5 -97.5 {name=dac[4] dir=out}
+B 5 77.5 -82.5 82.5 -77.5 {name=dac[3] dir=out}
+B 5 77.5 -62.5 82.5 -57.5 {name=dac[2] dir=out}
+B 5 77.5 -42.5 82.5 -37.5 {name=dac[1] dir=out}
+B 5 77.5 -22.5 82.5 -17.5 {name=dac[0] dir=out}
+B 5 77.5 -2.5 82.5 2.5 {name=dout[7] dir=out}
+B 5 77.5 17.5 82.5 22.5 {name=dout[6] dir=out}
+B 5 77.5 37.5 82.5 42.5 {name=dout[5] dir=out}
+B 5 77.5 57.5 82.5 62.5 {name=dout[4] dir=out}
+B 5 77.5 77.5 82.5 82.5 {name=dout[3] dir=out}
+B 5 77.5 97.5 82.5 102.5 {name=dout[2] dir=out}
+B 5 77.5 117.5 82.5 122.5 {name=dout[1] dir=out}
+B 5 77.5 137.5 82.5 142.5 {name=dout[0] dir=out}
+B 5 77.5 157.5 82.5 162.5 {name=done dir=out}
+B 5 77.5 177.5 82.5 182.5 {name=busy dir=out}
+B 5 -2.5 -222.5 2.5 -217.5 {name=VPWR dir=inout}
+B 5 -2.5 217.5 2.5 222.5 {name=VGND dir=inout}
+T {@symname} -60 -246 0 0 0.3 0.3 {}
+T {@name} -60 226 0 0 0.2 0.2 {}
+T {clk} -55 -36 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -55 -16 0 0 0.2 0.2 {undine_pin=rst_n}
+T {start} -55 4 0 0 0.2 0.2 {undine_pin=start}
+T {cmp} -55 24 0 0 0.2 0.2 {undine_pin=cmp}
+T {sample} 55 -186 0 1 0.2 0.2 {undine_pin=sample}
+T {dac[7]} 55 -166 0 1 0.2 0.2 {undine_pin=dac[7]}
+T {dac[6]} 55 -146 0 1 0.2 0.2 {undine_pin=dac[6]}
+T {dac[5]} 55 -126 0 1 0.2 0.2 {undine_pin=dac[5]}
+T {dac[4]} 55 -106 0 1 0.2 0.2 {undine_pin=dac[4]}
+T {dac[3]} 55 -86 0 1 0.2 0.2 {undine_pin=dac[3]}
+T {dac[2]} 55 -66 0 1 0.2 0.2 {undine_pin=dac[2]}
+T {dac[1]} 55 -46 0 1 0.2 0.2 {undine_pin=dac[1]}
+T {dac[0]} 55 -26 0 1 0.2 0.2 {undine_pin=dac[0]}
+T {dout[7]} 55 -6 0 1 0.2 0.2 {undine_pin=dout[7]}
+T {dout[6]} 55 14 0 1 0.2 0.2 {undine_pin=dout[6]}
+T {dout[5]} 55 34 0 1 0.2 0.2 {undine_pin=dout[5]}
+T {dout[4]} 55 54 0 1 0.2 0.2 {undine_pin=dout[4]}
+T {dout[3]} 55 74 0 1 0.2 0.2 {undine_pin=dout[3]}
+T {dout[2]} 55 94 0 1 0.2 0.2 {undine_pin=dout[2]}
+T {dout[1]} 55 114 0 1 0.2 0.2 {undine_pin=dout[1]}
+T {dout[0]} 55 134 0 1 0.2 0.2 {undine_pin=dout[0]}
+T {done} 55 154 0 1 0.2 0.2 {undine_pin=done}
+T {busy} 55 174 0 1 0.2 0.2 {undine_pin=busy}
+T {VPWR} 6 -195 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 195 3 0 0.2 0.2 {undine_pin=VGND}

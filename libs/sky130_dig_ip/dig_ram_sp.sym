@@ -1,0 +1,256 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -70 -480 70 -480 {}
+L 4 70 -480 70 480 {}
+L 4 70 480 -70 480 {}
+L 4 -70 480 -70 -480 {}
+L 4 -70 -460 -90 -460 {undine_pin=clk}
+L 4 -70 -440 -90 -440 {undine_pin=cs}
+L 4 -70 -420 -90 -420 {undine_pin=we}
+L 4 -70 -400 -90 -400 {undine_pin=be[3]}
+L 4 -70 -380 -90 -380 {undine_pin=be[2]}
+L 4 -70 -360 -90 -360 {undine_pin=be[1]}
+L 4 -70 -340 -90 -340 {undine_pin=be[0]}
+L 4 -70 -320 -90 -320 {undine_pin=addr[7]}
+L 4 -70 -300 -90 -300 {undine_pin=addr[6]}
+L 4 -70 -280 -90 -280 {undine_pin=addr[5]}
+L 4 -70 -260 -90 -260 {undine_pin=addr[4]}
+L 4 -70 -240 -90 -240 {undine_pin=addr[3]}
+L 4 -70 -220 -90 -220 {undine_pin=addr[2]}
+L 4 -70 -200 -90 -200 {undine_pin=addr[1]}
+L 4 -70 -180 -90 -180 {undine_pin=addr[0]}
+L 4 -70 -160 -90 -160 {undine_pin=wdata[31]}
+L 4 -70 -140 -90 -140 {undine_pin=wdata[30]}
+L 4 -70 -120 -90 -120 {undine_pin=wdata[29]}
+L 4 -70 -100 -90 -100 {undine_pin=wdata[28]}
+L 4 -70 -80 -90 -80 {undine_pin=wdata[27]}
+L 4 -70 -60 -90 -60 {undine_pin=wdata[26]}
+L 4 -70 -40 -90 -40 {undine_pin=wdata[25]}
+L 4 -70 -20 -90 -20 {undine_pin=wdata[24]}
+L 4 -70 0 -90 0 {undine_pin=wdata[23]}
+L 4 -70 20 -90 20 {undine_pin=wdata[22]}
+L 4 -70 40 -90 40 {undine_pin=wdata[21]}
+L 4 -70 60 -90 60 {undine_pin=wdata[20]}
+L 4 -70 80 -90 80 {undine_pin=wdata[19]}
+L 4 -70 100 -90 100 {undine_pin=wdata[18]}
+L 4 -70 120 -90 120 {undine_pin=wdata[17]}
+L 4 -70 140 -90 140 {undine_pin=wdata[16]}
+L 4 -70 160 -90 160 {undine_pin=wdata[15]}
+L 4 -70 180 -90 180 {undine_pin=wdata[14]}
+L 4 -70 200 -90 200 {undine_pin=wdata[13]}
+L 4 -70 220 -90 220 {undine_pin=wdata[12]}
+L 4 -70 240 -90 240 {undine_pin=wdata[11]}
+L 4 -70 260 -90 260 {undine_pin=wdata[10]}
+L 4 -70 280 -90 280 {undine_pin=wdata[9]}
+L 4 -70 300 -90 300 {undine_pin=wdata[8]}
+L 4 -70 320 -90 320 {undine_pin=wdata[7]}
+L 4 -70 340 -90 340 {undine_pin=wdata[6]}
+L 4 -70 360 -90 360 {undine_pin=wdata[5]}
+L 4 -70 380 -90 380 {undine_pin=wdata[4]}
+L 4 -70 400 -90 400 {undine_pin=wdata[3]}
+L 4 -70 420 -90 420 {undine_pin=wdata[2]}
+L 4 -70 440 -90 440 {undine_pin=wdata[1]}
+L 4 -70 460 -90 460 {undine_pin=wdata[0]}
+L 4 70 -310 90 -310 {undine_pin=rdata[31]}
+L 4 70 -290 90 -290 {undine_pin=rdata[30]}
+L 4 70 -270 90 -270 {undine_pin=rdata[29]}
+L 4 70 -250 90 -250 {undine_pin=rdata[28]}
+L 4 70 -230 90 -230 {undine_pin=rdata[27]}
+L 4 70 -210 90 -210 {undine_pin=rdata[26]}
+L 4 70 -190 90 -190 {undine_pin=rdata[25]}
+L 4 70 -170 90 -170 {undine_pin=rdata[24]}
+L 4 70 -150 90 -150 {undine_pin=rdata[23]}
+L 4 70 -130 90 -130 {undine_pin=rdata[22]}
+L 4 70 -110 90 -110 {undine_pin=rdata[21]}
+L 4 70 -90 90 -90 {undine_pin=rdata[20]}
+L 4 70 -70 90 -70 {undine_pin=rdata[19]}
+L 4 70 -50 90 -50 {undine_pin=rdata[18]}
+L 4 70 -30 90 -30 {undine_pin=rdata[17]}
+L 4 70 -10 90 -10 {undine_pin=rdata[16]}
+L 4 70 10 90 10 {undine_pin=rdata[15]}
+L 4 70 30 90 30 {undine_pin=rdata[14]}
+L 4 70 50 90 50 {undine_pin=rdata[13]}
+L 4 70 70 90 70 {undine_pin=rdata[12]}
+L 4 70 90 90 90 {undine_pin=rdata[11]}
+L 4 70 110 90 110 {undine_pin=rdata[10]}
+L 4 70 130 90 130 {undine_pin=rdata[9]}
+L 4 70 150 90 150 {undine_pin=rdata[8]}
+L 4 70 170 90 170 {undine_pin=rdata[7]}
+L 4 70 190 90 190 {undine_pin=rdata[6]}
+L 4 70 210 90 210 {undine_pin=rdata[5]}
+L 4 70 230 90 230 {undine_pin=rdata[4]}
+L 4 70 250 90 250 {undine_pin=rdata[3]}
+L 4 70 270 90 270 {undine_pin=rdata[2]}
+L 4 70 290 90 290 {undine_pin=rdata[1]}
+L 4 70 310 90 310 {undine_pin=rdata[0]}
+L 4 0 -480 0 -500 {undine_pin=VPWR}
+L 4 0 480 0 500 {undine_pin=VGND}
+B 5 -92.5 -462.5 -87.5 -457.5 {name=clk dir=in}
+B 5 -92.5 -442.5 -87.5 -437.5 {name=cs dir=in}
+B 5 -92.5 -422.5 -87.5 -417.5 {name=we dir=in}
+B 5 -92.5 -402.5 -87.5 -397.5 {name=be[3] dir=in}
+B 5 -92.5 -382.5 -87.5 -377.5 {name=be[2] dir=in}
+B 5 -92.5 -362.5 -87.5 -357.5 {name=be[1] dir=in}
+B 5 -92.5 -342.5 -87.5 -337.5 {name=be[0] dir=in}
+B 5 -92.5 -322.5 -87.5 -317.5 {name=addr[7] dir=in}
+B 5 -92.5 -302.5 -87.5 -297.5 {name=addr[6] dir=in}
+B 5 -92.5 -282.5 -87.5 -277.5 {name=addr[5] dir=in}
+B 5 -92.5 -262.5 -87.5 -257.5 {name=addr[4] dir=in}
+B 5 -92.5 -242.5 -87.5 -237.5 {name=addr[3] dir=in}
+B 5 -92.5 -222.5 -87.5 -217.5 {name=addr[2] dir=in}
+B 5 -92.5 -202.5 -87.5 -197.5 {name=addr[1] dir=in}
+B 5 -92.5 -182.5 -87.5 -177.5 {name=addr[0] dir=in}
+B 5 -92.5 -162.5 -87.5 -157.5 {name=wdata[31] dir=in}
+B 5 -92.5 -142.5 -87.5 -137.5 {name=wdata[30] dir=in}
+B 5 -92.5 -122.5 -87.5 -117.5 {name=wdata[29] dir=in}
+B 5 -92.5 -102.5 -87.5 -97.5 {name=wdata[28] dir=in}
+B 5 -92.5 -82.5 -87.5 -77.5 {name=wdata[27] dir=in}
+B 5 -92.5 -62.5 -87.5 -57.5 {name=wdata[26] dir=in}
+B 5 -92.5 -42.5 -87.5 -37.5 {name=wdata[25] dir=in}
+B 5 -92.5 -22.5 -87.5 -17.5 {name=wdata[24] dir=in}
+B 5 -92.5 -2.5 -87.5 2.5 {name=wdata[23] dir=in}
+B 5 -92.5 17.5 -87.5 22.5 {name=wdata[22] dir=in}
+B 5 -92.5 37.5 -87.5 42.5 {name=wdata[21] dir=in}
+B 5 -92.5 57.5 -87.5 62.5 {name=wdata[20] dir=in}
+B 5 -92.5 77.5 -87.5 82.5 {name=wdata[19] dir=in}
+B 5 -92.5 97.5 -87.5 102.5 {name=wdata[18] dir=in}
+B 5 -92.5 117.5 -87.5 122.5 {name=wdata[17] dir=in}
+B 5 -92.5 137.5 -87.5 142.5 {name=wdata[16] dir=in}
+B 5 -92.5 157.5 -87.5 162.5 {name=wdata[15] dir=in}
+B 5 -92.5 177.5 -87.5 182.5 {name=wdata[14] dir=in}
+B 5 -92.5 197.5 -87.5 202.5 {name=wdata[13] dir=in}
+B 5 -92.5 217.5 -87.5 222.5 {name=wdata[12] dir=in}
+B 5 -92.5 237.5 -87.5 242.5 {name=wdata[11] dir=in}
+B 5 -92.5 257.5 -87.5 262.5 {name=wdata[10] dir=in}
+B 5 -92.5 277.5 -87.5 282.5 {name=wdata[9] dir=in}
+B 5 -92.5 297.5 -87.5 302.5 {name=wdata[8] dir=in}
+B 5 -92.5 317.5 -87.5 322.5 {name=wdata[7] dir=in}
+B 5 -92.5 337.5 -87.5 342.5 {name=wdata[6] dir=in}
+B 5 -92.5 357.5 -87.5 362.5 {name=wdata[5] dir=in}
+B 5 -92.5 377.5 -87.5 382.5 {name=wdata[4] dir=in}
+B 5 -92.5 397.5 -87.5 402.5 {name=wdata[3] dir=in}
+B 5 -92.5 417.5 -87.5 422.5 {name=wdata[2] dir=in}
+B 5 -92.5 437.5 -87.5 442.5 {name=wdata[1] dir=in}
+B 5 -92.5 457.5 -87.5 462.5 {name=wdata[0] dir=in}
+B 5 87.5 -312.5 92.5 -307.5 {name=rdata[31] dir=out}
+B 5 87.5 -292.5 92.5 -287.5 {name=rdata[30] dir=out}
+B 5 87.5 -272.5 92.5 -267.5 {name=rdata[29] dir=out}
+B 5 87.5 -252.5 92.5 -247.5 {name=rdata[28] dir=out}
+B 5 87.5 -232.5 92.5 -227.5 {name=rdata[27] dir=out}
+B 5 87.5 -212.5 92.5 -207.5 {name=rdata[26] dir=out}
+B 5 87.5 -192.5 92.5 -187.5 {name=rdata[25] dir=out}
+B 5 87.5 -172.5 92.5 -167.5 {name=rdata[24] dir=out}
+B 5 87.5 -152.5 92.5 -147.5 {name=rdata[23] dir=out}
+B 5 87.5 -132.5 92.5 -127.5 {name=rdata[22] dir=out}
+B 5 87.5 -112.5 92.5 -107.5 {name=rdata[21] dir=out}
+B 5 87.5 -92.5 92.5 -87.5 {name=rdata[20] dir=out}
+B 5 87.5 -72.5 92.5 -67.5 {name=rdata[19] dir=out}
+B 5 87.5 -52.5 92.5 -47.5 {name=rdata[18] dir=out}
+B 5 87.5 -32.5 92.5 -27.5 {name=rdata[17] dir=out}
+B 5 87.5 -12.5 92.5 -7.5 {name=rdata[16] dir=out}
+B 5 87.5 7.5 92.5 12.5 {name=rdata[15] dir=out}
+B 5 87.5 27.5 92.5 32.5 {name=rdata[14] dir=out}
+B 5 87.5 47.5 92.5 52.5 {name=rdata[13] dir=out}
+B 5 87.5 67.5 92.5 72.5 {name=rdata[12] dir=out}
+B 5 87.5 87.5 92.5 92.5 {name=rdata[11] dir=out}
+B 5 87.5 107.5 92.5 112.5 {name=rdata[10] dir=out}
+B 5 87.5 127.5 92.5 132.5 {name=rdata[9] dir=out}
+B 5 87.5 147.5 92.5 152.5 {name=rdata[8] dir=out}
+B 5 87.5 167.5 92.5 172.5 {name=rdata[7] dir=out}
+B 5 87.5 187.5 92.5 192.5 {name=rdata[6] dir=out}
+B 5 87.5 207.5 92.5 212.5 {name=rdata[5] dir=out}
+B 5 87.5 227.5 92.5 232.5 {name=rdata[4] dir=out}
+B 5 87.5 247.5 92.5 252.5 {name=rdata[3] dir=out}
+B 5 87.5 267.5 92.5 272.5 {name=rdata[2] dir=out}
+B 5 87.5 287.5 92.5 292.5 {name=rdata[1] dir=out}
+B 5 87.5 307.5 92.5 312.5 {name=rdata[0] dir=out}
+B 5 -2.5 -502.5 2.5 -497.5 {name=VPWR dir=inout}
+B 5 -2.5 497.5 2.5 502.5 {name=VGND dir=inout}
+T {@symname} -70 -526 0 0 0.3 0.3 {}
+T {@name} -70 506 0 0 0.2 0.2 {}
+T {clk} -65 -466 0 0 0.2 0.2 {undine_pin=clk}
+T {cs} -65 -446 0 0 0.2 0.2 {undine_pin=cs}
+T {we} -65 -426 0 0 0.2 0.2 {undine_pin=we}
+T {be[3]} -65 -406 0 0 0.2 0.2 {undine_pin=be[3]}
+T {be[2]} -65 -386 0 0 0.2 0.2 {undine_pin=be[2]}
+T {be[1]} -65 -366 0 0 0.2 0.2 {undine_pin=be[1]}
+T {be[0]} -65 -346 0 0 0.2 0.2 {undine_pin=be[0]}
+T {addr[7]} -65 -326 0 0 0.2 0.2 {undine_pin=addr[7]}
+T {addr[6]} -65 -306 0 0 0.2 0.2 {undine_pin=addr[6]}
+T {addr[5]} -65 -286 0 0 0.2 0.2 {undine_pin=addr[5]}
+T {addr[4]} -65 -266 0 0 0.2 0.2 {undine_pin=addr[4]}
+T {addr[3]} -65 -246 0 0 0.2 0.2 {undine_pin=addr[3]}
+T {addr[2]} -65 -226 0 0 0.2 0.2 {undine_pin=addr[2]}
+T {addr[1]} -65 -206 0 0 0.2 0.2 {undine_pin=addr[1]}
+T {addr[0]} -65 -186 0 0 0.2 0.2 {undine_pin=addr[0]}
+T {wdata[31]} -65 -166 0 0 0.2 0.2 {undine_pin=wdata[31]}
+T {wdata[30]} -65 -146 0 0 0.2 0.2 {undine_pin=wdata[30]}
+T {wdata[29]} -65 -126 0 0 0.2 0.2 {undine_pin=wdata[29]}
+T {wdata[28]} -65 -106 0 0 0.2 0.2 {undine_pin=wdata[28]}
+T {wdata[27]} -65 -86 0 0 0.2 0.2 {undine_pin=wdata[27]}
+T {wdata[26]} -65 -66 0 0 0.2 0.2 {undine_pin=wdata[26]}
+T {wdata[25]} -65 -46 0 0 0.2 0.2 {undine_pin=wdata[25]}
+T {wdata[24]} -65 -26 0 0 0.2 0.2 {undine_pin=wdata[24]}
+T {wdata[23]} -65 -6 0 0 0.2 0.2 {undine_pin=wdata[23]}
+T {wdata[22]} -65 14 0 0 0.2 0.2 {undine_pin=wdata[22]}
+T {wdata[21]} -65 34 0 0 0.2 0.2 {undine_pin=wdata[21]}
+T {wdata[20]} -65 54 0 0 0.2 0.2 {undine_pin=wdata[20]}
+T {wdata[19]} -65 74 0 0 0.2 0.2 {undine_pin=wdata[19]}
+T {wdata[18]} -65 94 0 0 0.2 0.2 {undine_pin=wdata[18]}
+T {wdata[17]} -65 114 0 0 0.2 0.2 {undine_pin=wdata[17]}
+T {wdata[16]} -65 134 0 0 0.2 0.2 {undine_pin=wdata[16]}
+T {wdata[15]} -65 154 0 0 0.2 0.2 {undine_pin=wdata[15]}
+T {wdata[14]} -65 174 0 0 0.2 0.2 {undine_pin=wdata[14]}
+T {wdata[13]} -65 194 0 0 0.2 0.2 {undine_pin=wdata[13]}
+T {wdata[12]} -65 214 0 0 0.2 0.2 {undine_pin=wdata[12]}
+T {wdata[11]} -65 234 0 0 0.2 0.2 {undine_pin=wdata[11]}
+T {wdata[10]} -65 254 0 0 0.2 0.2 {undine_pin=wdata[10]}
+T {wdata[9]} -65 274 0 0 0.2 0.2 {undine_pin=wdata[9]}
+T {wdata[8]} -65 294 0 0 0.2 0.2 {undine_pin=wdata[8]}
+T {wdata[7]} -65 314 0 0 0.2 0.2 {undine_pin=wdata[7]}
+T {wdata[6]} -65 334 0 0 0.2 0.2 {undine_pin=wdata[6]}
+T {wdata[5]} -65 354 0 0 0.2 0.2 {undine_pin=wdata[5]}
+T {wdata[4]} -65 374 0 0 0.2 0.2 {undine_pin=wdata[4]}
+T {wdata[3]} -65 394 0 0 0.2 0.2 {undine_pin=wdata[3]}
+T {wdata[2]} -65 414 0 0 0.2 0.2 {undine_pin=wdata[2]}
+T {wdata[1]} -65 434 0 0 0.2 0.2 {undine_pin=wdata[1]}
+T {wdata[0]} -65 454 0 0 0.2 0.2 {undine_pin=wdata[0]}
+T {rdata[31]} 65 -316 0 1 0.2 0.2 {undine_pin=rdata[31]}
+T {rdata[30]} 65 -296 0 1 0.2 0.2 {undine_pin=rdata[30]}
+T {rdata[29]} 65 -276 0 1 0.2 0.2 {undine_pin=rdata[29]}
+T {rdata[28]} 65 -256 0 1 0.2 0.2 {undine_pin=rdata[28]}
+T {rdata[27]} 65 -236 0 1 0.2 0.2 {undine_pin=rdata[27]}
+T {rdata[26]} 65 -216 0 1 0.2 0.2 {undine_pin=rdata[26]}
+T {rdata[25]} 65 -196 0 1 0.2 0.2 {undine_pin=rdata[25]}
+T {rdata[24]} 65 -176 0 1 0.2 0.2 {undine_pin=rdata[24]}
+T {rdata[23]} 65 -156 0 1 0.2 0.2 {undine_pin=rdata[23]}
+T {rdata[22]} 65 -136 0 1 0.2 0.2 {undine_pin=rdata[22]}
+T {rdata[21]} 65 -116 0 1 0.2 0.2 {undine_pin=rdata[21]}
+T {rdata[20]} 65 -96 0 1 0.2 0.2 {undine_pin=rdata[20]}
+T {rdata[19]} 65 -76 0 1 0.2 0.2 {undine_pin=rdata[19]}
+T {rdata[18]} 65 -56 0 1 0.2 0.2 {undine_pin=rdata[18]}
+T {rdata[17]} 65 -36 0 1 0.2 0.2 {undine_pin=rdata[17]}
+T {rdata[16]} 65 -16 0 1 0.2 0.2 {undine_pin=rdata[16]}
+T {rdata[15]} 65 4 0 1 0.2 0.2 {undine_pin=rdata[15]}
+T {rdata[14]} 65 24 0 1 0.2 0.2 {undine_pin=rdata[14]}
+T {rdata[13]} 65 44 0 1 0.2 0.2 {undine_pin=rdata[13]}
+T {rdata[12]} 65 64 0 1 0.2 0.2 {undine_pin=rdata[12]}
+T {rdata[11]} 65 84 0 1 0.2 0.2 {undine_pin=rdata[11]}
+T {rdata[10]} 65 104 0 1 0.2 0.2 {undine_pin=rdata[10]}
+T {rdata[9]} 65 124 0 1 0.2 0.2 {undine_pin=rdata[9]}
+T {rdata[8]} 65 144 0 1 0.2 0.2 {undine_pin=rdata[8]}
+T {rdata[7]} 65 164 0 1 0.2 0.2 {undine_pin=rdata[7]}
+T {rdata[6]} 65 184 0 1 0.2 0.2 {undine_pin=rdata[6]}
+T {rdata[5]} 65 204 0 1 0.2 0.2 {undine_pin=rdata[5]}
+T {rdata[4]} 65 224 0 1 0.2 0.2 {undine_pin=rdata[4]}
+T {rdata[3]} 65 244 0 1 0.2 0.2 {undine_pin=rdata[3]}
+T {rdata[2]} 65 264 0 1 0.2 0.2 {undine_pin=rdata[2]}
+T {rdata[1]} 65 284 0 1 0.2 0.2 {undine_pin=rdata[1]}
+T {rdata[0]} 65 304 0 1 0.2 0.2 {undine_pin=rdata[0]}
+T {VPWR} 6 -475 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 475 3 0 0.2 0.2 {undine_pin=VGND}

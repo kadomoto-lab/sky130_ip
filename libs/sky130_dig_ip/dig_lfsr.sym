@@ -1,0 +1,109 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -100 -200 100 -200 {}
+L 4 100 -200 100 200 {}
+L 4 100 200 -100 200 {}
+L 4 -100 200 -100 -200 {}
+L 4 -100 -100 -120 -100 {undine_pin=clk}
+L 4 -100 -80 -120 -80 {undine_pin=rst_n}
+L 4 -100 -60 -120 -60 {undine_pin=sel[1]}
+L 4 -100 -40 -120 -40 {undine_pin=sel[0]}
+L 4 -100 -20 -120 -20 {undine_pin=gen_en}
+L 4 -100 0 -120 0 {undine_pin=gen_init}
+L 4 -100 20 -120 20 {undine_pin=gen_inv}
+L 4 100 -180 120 -180 {undine_pin=gen_out}
+L 4 -100 40 -120 40 {undine_pin=chk_en}
+L 4 -100 60 -120 60 {undine_pin=chk_in}
+L 4 -100 80 -120 80 {undine_pin=chk_inv}
+L 4 -100 100 -120 100 {undine_pin=chk_clr}
+L 4 100 -160 120 -160 {undine_pin=chk_err}
+L 4 100 -140 120 -140 {undine_pin=chk_lock}
+L 4 100 -120 120 -120 {undine_pin=chk_err_cnt[15]}
+L 4 100 -100 120 -100 {undine_pin=chk_err_cnt[14]}
+L 4 100 -80 120 -80 {undine_pin=chk_err_cnt[13]}
+L 4 100 -60 120 -60 {undine_pin=chk_err_cnt[12]}
+L 4 100 -40 120 -40 {undine_pin=chk_err_cnt[11]}
+L 4 100 -20 120 -20 {undine_pin=chk_err_cnt[10]}
+L 4 100 0 120 0 {undine_pin=chk_err_cnt[9]}
+L 4 100 20 120 20 {undine_pin=chk_err_cnt[8]}
+L 4 100 40 120 40 {undine_pin=chk_err_cnt[7]}
+L 4 100 60 120 60 {undine_pin=chk_err_cnt[6]}
+L 4 100 80 120 80 {undine_pin=chk_err_cnt[5]}
+L 4 100 100 120 100 {undine_pin=chk_err_cnt[4]}
+L 4 100 120 120 120 {undine_pin=chk_err_cnt[3]}
+L 4 100 140 120 140 {undine_pin=chk_err_cnt[2]}
+L 4 100 160 120 160 {undine_pin=chk_err_cnt[1]}
+L 4 100 180 120 180 {undine_pin=chk_err_cnt[0]}
+L 4 0 -200 0 -220 {undine_pin=VPWR}
+L 4 0 200 0 220 {undine_pin=VGND}
+B 5 -122.5 -102.5 -117.5 -97.5 {name=clk dir=in}
+B 5 -122.5 -82.5 -117.5 -77.5 {name=rst_n dir=in}
+B 5 -122.5 -62.5 -117.5 -57.5 {name=sel[1] dir=in}
+B 5 -122.5 -42.5 -117.5 -37.5 {name=sel[0] dir=in}
+B 5 -122.5 -22.5 -117.5 -17.5 {name=gen_en dir=in}
+B 5 -122.5 -2.5 -117.5 2.5 {name=gen_init dir=in}
+B 5 -122.5 17.5 -117.5 22.5 {name=gen_inv dir=in}
+B 5 117.5 -182.5 122.5 -177.5 {name=gen_out dir=out}
+B 5 -122.5 37.5 -117.5 42.5 {name=chk_en dir=in}
+B 5 -122.5 57.5 -117.5 62.5 {name=chk_in dir=in}
+B 5 -122.5 77.5 -117.5 82.5 {name=chk_inv dir=in}
+B 5 -122.5 97.5 -117.5 102.5 {name=chk_clr dir=in}
+B 5 117.5 -162.5 122.5 -157.5 {name=chk_err dir=out}
+B 5 117.5 -142.5 122.5 -137.5 {name=chk_lock dir=out}
+B 5 117.5 -122.5 122.5 -117.5 {name=chk_err_cnt[15] dir=out}
+B 5 117.5 -102.5 122.5 -97.5 {name=chk_err_cnt[14] dir=out}
+B 5 117.5 -82.5 122.5 -77.5 {name=chk_err_cnt[13] dir=out}
+B 5 117.5 -62.5 122.5 -57.5 {name=chk_err_cnt[12] dir=out}
+B 5 117.5 -42.5 122.5 -37.5 {name=chk_err_cnt[11] dir=out}
+B 5 117.5 -22.5 122.5 -17.5 {name=chk_err_cnt[10] dir=out}
+B 5 117.5 -2.5 122.5 2.5 {name=chk_err_cnt[9] dir=out}
+B 5 117.5 17.5 122.5 22.5 {name=chk_err_cnt[8] dir=out}
+B 5 117.5 37.5 122.5 42.5 {name=chk_err_cnt[7] dir=out}
+B 5 117.5 57.5 122.5 62.5 {name=chk_err_cnt[6] dir=out}
+B 5 117.5 77.5 122.5 82.5 {name=chk_err_cnt[5] dir=out}
+B 5 117.5 97.5 122.5 102.5 {name=chk_err_cnt[4] dir=out}
+B 5 117.5 117.5 122.5 122.5 {name=chk_err_cnt[3] dir=out}
+B 5 117.5 137.5 122.5 142.5 {name=chk_err_cnt[2] dir=out}
+B 5 117.5 157.5 122.5 162.5 {name=chk_err_cnt[1] dir=out}
+B 5 117.5 177.5 122.5 182.5 {name=chk_err_cnt[0] dir=out}
+B 5 -2.5 -222.5 2.5 -217.5 {name=VPWR dir=inout}
+B 5 -2.5 217.5 2.5 222.5 {name=VGND dir=inout}
+T {@symname} -100 -246 0 0 0.3 0.3 {}
+T {@name} -100 226 0 0 0.2 0.2 {}
+T {clk} -95 -106 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -95 -86 0 0 0.2 0.2 {undine_pin=rst_n}
+T {sel[1]} -95 -66 0 0 0.2 0.2 {undine_pin=sel[1]}
+T {sel[0]} -95 -46 0 0 0.2 0.2 {undine_pin=sel[0]}
+T {gen_en} -95 -26 0 0 0.2 0.2 {undine_pin=gen_en}
+T {gen_init} -95 -6 0 0 0.2 0.2 {undine_pin=gen_init}
+T {gen_inv} -95 14 0 0 0.2 0.2 {undine_pin=gen_inv}
+T {gen_out} 95 -186 0 1 0.2 0.2 {undine_pin=gen_out}
+T {chk_en} -95 34 0 0 0.2 0.2 {undine_pin=chk_en}
+T {chk_in} -95 54 0 0 0.2 0.2 {undine_pin=chk_in}
+T {chk_inv} -95 74 0 0 0.2 0.2 {undine_pin=chk_inv}
+T {chk_clr} -95 94 0 0 0.2 0.2 {undine_pin=chk_clr}
+T {chk_err} 95 -166 0 1 0.2 0.2 {undine_pin=chk_err}
+T {chk_lock} 95 -146 0 1 0.2 0.2 {undine_pin=chk_lock}
+T {chk_err_cnt[15]} 95 -126 0 1 0.2 0.2 {undine_pin=chk_err_cnt[15]}
+T {chk_err_cnt[14]} 95 -106 0 1 0.2 0.2 {undine_pin=chk_err_cnt[14]}
+T {chk_err_cnt[13]} 95 -86 0 1 0.2 0.2 {undine_pin=chk_err_cnt[13]}
+T {chk_err_cnt[12]} 95 -66 0 1 0.2 0.2 {undine_pin=chk_err_cnt[12]}
+T {chk_err_cnt[11]} 95 -46 0 1 0.2 0.2 {undine_pin=chk_err_cnt[11]}
+T {chk_err_cnt[10]} 95 -26 0 1 0.2 0.2 {undine_pin=chk_err_cnt[10]}
+T {chk_err_cnt[9]} 95 -6 0 1 0.2 0.2 {undine_pin=chk_err_cnt[9]}
+T {chk_err_cnt[8]} 95 14 0 1 0.2 0.2 {undine_pin=chk_err_cnt[8]}
+T {chk_err_cnt[7]} 95 34 0 1 0.2 0.2 {undine_pin=chk_err_cnt[7]}
+T {chk_err_cnt[6]} 95 54 0 1 0.2 0.2 {undine_pin=chk_err_cnt[6]}
+T {chk_err_cnt[5]} 95 74 0 1 0.2 0.2 {undine_pin=chk_err_cnt[5]}
+T {chk_err_cnt[4]} 95 94 0 1 0.2 0.2 {undine_pin=chk_err_cnt[4]}
+T {chk_err_cnt[3]} 95 114 0 1 0.2 0.2 {undine_pin=chk_err_cnt[3]}
+T {chk_err_cnt[2]} 95 134 0 1 0.2 0.2 {undine_pin=chk_err_cnt[2]}
+T {chk_err_cnt[1]} 95 154 0 1 0.2 0.2 {undine_pin=chk_err_cnt[1]}
+T {chk_err_cnt[0]} 95 174 0 1 0.2 0.2 {undine_pin=chk_err_cnt[0]}
+T {VPWR} 6 -195 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 195 3 0 0.2 0.2 {undine_pin=VGND}

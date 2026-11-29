@@ -1,0 +1,166 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+}
+L 4 -90 -340 90 -340 {}
+L 4 90 -340 90 340 {}
+L 4 90 340 -90 340 {}
+L 4 -90 340 -90 -340 {}
+L 4 -90 -320 -110 -320 {undine_pin=clk}
+L 4 -90 -300 -110 -300 {undine_pin=rst_n}
+L 4 -90 -280 -110 -280 {undine_pin=baud_div[15]}
+L 4 -90 -260 -110 -260 {undine_pin=baud_div[14]}
+L 4 -90 -240 -110 -240 {undine_pin=baud_div[13]}
+L 4 -90 -220 -110 -220 {undine_pin=baud_div[12]}
+L 4 -90 -200 -110 -200 {undine_pin=baud_div[11]}
+L 4 -90 -180 -110 -180 {undine_pin=baud_div[10]}
+L 4 -90 -160 -110 -160 {undine_pin=baud_div[9]}
+L 4 -90 -140 -110 -140 {undine_pin=baud_div[8]}
+L 4 -90 -120 -110 -120 {undine_pin=baud_div[7]}
+L 4 -90 -100 -110 -100 {undine_pin=baud_div[6]}
+L 4 -90 -80 -110 -80 {undine_pin=baud_div[5]}
+L 4 -90 -60 -110 -60 {undine_pin=baud_div[4]}
+L 4 -90 -40 -110 -40 {undine_pin=baud_div[3]}
+L 4 -90 -20 -110 -20 {undine_pin=baud_div[2]}
+L 4 -90 0 -110 0 {undine_pin=baud_div[1]}
+L 4 -90 20 -110 20 {undine_pin=baud_div[0]}
+L 4 -90 40 -110 40 {undine_pin=tx_en}
+L 4 -90 60 -110 60 {undine_pin=rx_en}
+L 4 -90 80 -110 80 {undine_pin=tx_wdata[7]}
+L 4 -90 100 -110 100 {undine_pin=tx_wdata[6]}
+L 4 -90 120 -110 120 {undine_pin=tx_wdata[5]}
+L 4 -90 140 -110 140 {undine_pin=tx_wdata[4]}
+L 4 -90 160 -110 160 {undine_pin=tx_wdata[3]}
+L 4 -90 180 -110 180 {undine_pin=tx_wdata[2]}
+L 4 -90 200 -110 200 {undine_pin=tx_wdata[1]}
+L 4 -90 220 -110 220 {undine_pin=tx_wdata[0]}
+L 4 -90 240 -110 240 {undine_pin=tx_push}
+L 4 90 -150 110 -150 {undine_pin=tx_full}
+L 4 90 -130 110 -130 {undine_pin=tx_empty}
+L 4 90 -110 110 -110 {undine_pin=tx_idle}
+L 4 90 -90 110 -90 {undine_pin=rx_rdata[7]}
+L 4 90 -70 110 -70 {undine_pin=rx_rdata[6]}
+L 4 90 -50 110 -50 {undine_pin=rx_rdata[5]}
+L 4 90 -30 110 -30 {undine_pin=rx_rdata[4]}
+L 4 90 -10 110 -10 {undine_pin=rx_rdata[3]}
+L 4 90 10 110 10 {undine_pin=rx_rdata[2]}
+L 4 90 30 110 30 {undine_pin=rx_rdata[1]}
+L 4 90 50 110 50 {undine_pin=rx_rdata[0]}
+L 4 -90 260 -110 260 {undine_pin=rx_pop}
+L 4 90 70 110 70 {undine_pin=rx_empty}
+L 4 90 90 110 90 {undine_pin=rx_full}
+L 4 90 110 110 110 {undine_pin=frame_err}
+L 4 90 130 110 130 {undine_pin=overrun}
+L 4 -90 280 -110 280 {undine_pin=frame_err_clr}
+L 4 -90 300 -110 300 {undine_pin=overrun_clr}
+L 4 90 150 110 150 {undine_pin=txd}
+L 4 -90 320 -110 320 {undine_pin=rxd}
+L 4 0 -340 0 -360 {undine_pin=VPWR}
+L 4 0 340 0 360 {undine_pin=VGND}
+B 5 -112.5 -322.5 -107.5 -317.5 {name=clk dir=in}
+B 5 -112.5 -302.5 -107.5 -297.5 {name=rst_n dir=in}
+B 5 -112.5 -282.5 -107.5 -277.5 {name=baud_div[15] dir=in}
+B 5 -112.5 -262.5 -107.5 -257.5 {name=baud_div[14] dir=in}
+B 5 -112.5 -242.5 -107.5 -237.5 {name=baud_div[13] dir=in}
+B 5 -112.5 -222.5 -107.5 -217.5 {name=baud_div[12] dir=in}
+B 5 -112.5 -202.5 -107.5 -197.5 {name=baud_div[11] dir=in}
+B 5 -112.5 -182.5 -107.5 -177.5 {name=baud_div[10] dir=in}
+B 5 -112.5 -162.5 -107.5 -157.5 {name=baud_div[9] dir=in}
+B 5 -112.5 -142.5 -107.5 -137.5 {name=baud_div[8] dir=in}
+B 5 -112.5 -122.5 -107.5 -117.5 {name=baud_div[7] dir=in}
+B 5 -112.5 -102.5 -107.5 -97.5 {name=baud_div[6] dir=in}
+B 5 -112.5 -82.5 -107.5 -77.5 {name=baud_div[5] dir=in}
+B 5 -112.5 -62.5 -107.5 -57.5 {name=baud_div[4] dir=in}
+B 5 -112.5 -42.5 -107.5 -37.5 {name=baud_div[3] dir=in}
+B 5 -112.5 -22.5 -107.5 -17.5 {name=baud_div[2] dir=in}
+B 5 -112.5 -2.5 -107.5 2.5 {name=baud_div[1] dir=in}
+B 5 -112.5 17.5 -107.5 22.5 {name=baud_div[0] dir=in}
+B 5 -112.5 37.5 -107.5 42.5 {name=tx_en dir=in}
+B 5 -112.5 57.5 -107.5 62.5 {name=rx_en dir=in}
+B 5 -112.5 77.5 -107.5 82.5 {name=tx_wdata[7] dir=in}
+B 5 -112.5 97.5 -107.5 102.5 {name=tx_wdata[6] dir=in}
+B 5 -112.5 117.5 -107.5 122.5 {name=tx_wdata[5] dir=in}
+B 5 -112.5 137.5 -107.5 142.5 {name=tx_wdata[4] dir=in}
+B 5 -112.5 157.5 -107.5 162.5 {name=tx_wdata[3] dir=in}
+B 5 -112.5 177.5 -107.5 182.5 {name=tx_wdata[2] dir=in}
+B 5 -112.5 197.5 -107.5 202.5 {name=tx_wdata[1] dir=in}
+B 5 -112.5 217.5 -107.5 222.5 {name=tx_wdata[0] dir=in}
+B 5 -112.5 237.5 -107.5 242.5 {name=tx_push dir=in}
+B 5 107.5 -152.5 112.5 -147.5 {name=tx_full dir=out}
+B 5 107.5 -132.5 112.5 -127.5 {name=tx_empty dir=out}
+B 5 107.5 -112.5 112.5 -107.5 {name=tx_idle dir=out}
+B 5 107.5 -92.5 112.5 -87.5 {name=rx_rdata[7] dir=out}
+B 5 107.5 -72.5 112.5 -67.5 {name=rx_rdata[6] dir=out}
+B 5 107.5 -52.5 112.5 -47.5 {name=rx_rdata[5] dir=out}
+B 5 107.5 -32.5 112.5 -27.5 {name=rx_rdata[4] dir=out}
+B 5 107.5 -12.5 112.5 -7.5 {name=rx_rdata[3] dir=out}
+B 5 107.5 7.5 112.5 12.5 {name=rx_rdata[2] dir=out}
+B 5 107.5 27.5 112.5 32.5 {name=rx_rdata[1] dir=out}
+B 5 107.5 47.5 112.5 52.5 {name=rx_rdata[0] dir=out}
+B 5 -112.5 257.5 -107.5 262.5 {name=rx_pop dir=in}
+B 5 107.5 67.5 112.5 72.5 {name=rx_empty dir=out}
+B 5 107.5 87.5 112.5 92.5 {name=rx_full dir=out}
+B 5 107.5 107.5 112.5 112.5 {name=frame_err dir=out}
+B 5 107.5 127.5 112.5 132.5 {name=overrun dir=out}
+B 5 -112.5 277.5 -107.5 282.5 {name=frame_err_clr dir=in}
+B 5 -112.5 297.5 -107.5 302.5 {name=overrun_clr dir=in}
+B 5 107.5 147.5 112.5 152.5 {name=txd dir=out}
+B 5 -112.5 317.5 -107.5 322.5 {name=rxd dir=in}
+B 5 -2.5 -362.5 2.5 -357.5 {name=VPWR dir=inout}
+B 5 -2.5 357.5 2.5 362.5 {name=VGND dir=inout}
+T {@symname} -90 -386 0 0 0.3 0.3 {}
+T {@name} -90 366 0 0 0.2 0.2 {}
+T {clk} -85 -326 0 0 0.2 0.2 {undine_pin=clk}
+T {rst_n} -85 -306 0 0 0.2 0.2 {undine_pin=rst_n}
+T {baud_div[15]} -85 -286 0 0 0.2 0.2 {undine_pin=baud_div[15]}
+T {baud_div[14]} -85 -266 0 0 0.2 0.2 {undine_pin=baud_div[14]}
+T {baud_div[13]} -85 -246 0 0 0.2 0.2 {undine_pin=baud_div[13]}
+T {baud_div[12]} -85 -226 0 0 0.2 0.2 {undine_pin=baud_div[12]}
+T {baud_div[11]} -85 -206 0 0 0.2 0.2 {undine_pin=baud_div[11]}
+T {baud_div[10]} -85 -186 0 0 0.2 0.2 {undine_pin=baud_div[10]}
+T {baud_div[9]} -85 -166 0 0 0.2 0.2 {undine_pin=baud_div[9]}
+T {baud_div[8]} -85 -146 0 0 0.2 0.2 {undine_pin=baud_div[8]}
+T {baud_div[7]} -85 -126 0 0 0.2 0.2 {undine_pin=baud_div[7]}
+T {baud_div[6]} -85 -106 0 0 0.2 0.2 {undine_pin=baud_div[6]}
+T {baud_div[5]} -85 -86 0 0 0.2 0.2 {undine_pin=baud_div[5]}
+T {baud_div[4]} -85 -66 0 0 0.2 0.2 {undine_pin=baud_div[4]}
+T {baud_div[3]} -85 -46 0 0 0.2 0.2 {undine_pin=baud_div[3]}
+T {baud_div[2]} -85 -26 0 0 0.2 0.2 {undine_pin=baud_div[2]}
+T {baud_div[1]} -85 -6 0 0 0.2 0.2 {undine_pin=baud_div[1]}
+T {baud_div[0]} -85 14 0 0 0.2 0.2 {undine_pin=baud_div[0]}
+T {tx_en} -85 34 0 0 0.2 0.2 {undine_pin=tx_en}
+T {rx_en} -85 54 0 0 0.2 0.2 {undine_pin=rx_en}
+T {tx_wdata[7]} -85 74 0 0 0.2 0.2 {undine_pin=tx_wdata[7]}
+T {tx_wdata[6]} -85 94 0 0 0.2 0.2 {undine_pin=tx_wdata[6]}
+T {tx_wdata[5]} -85 114 0 0 0.2 0.2 {undine_pin=tx_wdata[5]}
+T {tx_wdata[4]} -85 134 0 0 0.2 0.2 {undine_pin=tx_wdata[4]}
+T {tx_wdata[3]} -85 154 0 0 0.2 0.2 {undine_pin=tx_wdata[3]}
+T {tx_wdata[2]} -85 174 0 0 0.2 0.2 {undine_pin=tx_wdata[2]}
+T {tx_wdata[1]} -85 194 0 0 0.2 0.2 {undine_pin=tx_wdata[1]}
+T {tx_wdata[0]} -85 214 0 0 0.2 0.2 {undine_pin=tx_wdata[0]}
+T {tx_push} -85 234 0 0 0.2 0.2 {undine_pin=tx_push}
+T {tx_full} 85 -156 0 1 0.2 0.2 {undine_pin=tx_full}
+T {tx_empty} 85 -136 0 1 0.2 0.2 {undine_pin=tx_empty}
+T {tx_idle} 85 -116 0 1 0.2 0.2 {undine_pin=tx_idle}
+T {rx_rdata[7]} 85 -96 0 1 0.2 0.2 {undine_pin=rx_rdata[7]}
+T {rx_rdata[6]} 85 -76 0 1 0.2 0.2 {undine_pin=rx_rdata[6]}
+T {rx_rdata[5]} 85 -56 0 1 0.2 0.2 {undine_pin=rx_rdata[5]}
+T {rx_rdata[4]} 85 -36 0 1 0.2 0.2 {undine_pin=rx_rdata[4]}
+T {rx_rdata[3]} 85 -16 0 1 0.2 0.2 {undine_pin=rx_rdata[3]}
+T {rx_rdata[2]} 85 4 0 1 0.2 0.2 {undine_pin=rx_rdata[2]}
+T {rx_rdata[1]} 85 24 0 1 0.2 0.2 {undine_pin=rx_rdata[1]}
+T {rx_rdata[0]} 85 44 0 1 0.2 0.2 {undine_pin=rx_rdata[0]}
+T {rx_pop} -85 254 0 0 0.2 0.2 {undine_pin=rx_pop}
+T {rx_empty} 85 64 0 1 0.2 0.2 {undine_pin=rx_empty}
+T {rx_full} 85 84 0 1 0.2 0.2 {undine_pin=rx_full}
+T {frame_err} 85 104 0 1 0.2 0.2 {undine_pin=frame_err}
+T {overrun} 85 124 0 1 0.2 0.2 {undine_pin=overrun}
+T {frame_err_clr} -85 274 0 0 0.2 0.2 {undine_pin=frame_err_clr}
+T {overrun_clr} -85 294 0 0 0.2 0.2 {undine_pin=overrun_clr}
+T {txd} 85 144 0 1 0.2 0.2 {undine_pin=txd}
+T {rxd} -85 314 0 0 0.2 0.2 {undine_pin=rxd}
+T {VPWR} 6 -335 1 0 0.2 0.2 {undine_pin=VPWR}
+T {VGND} -6 335 3 0 0.2 0.2 {undine_pin=VGND}

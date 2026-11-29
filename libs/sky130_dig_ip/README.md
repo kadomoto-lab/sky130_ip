@@ -6,7 +6,7 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 
 | | |
 |---|---|
-| Package | `sky130_dig_ip` 0.1.1, Apache-2.0 |
+| Package | `sky130_dig_ip` 0.1.2, Apache-2.0 |
 | PDK | SKY130A, standard cells `sky130_fd_sc_hd`, PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`) |
 | Language | Verilog-2005-compatible SystemVerilog subset that both Yosys and Verilator accept. One module per file, named like the file; no `include`, no `$readmem` in synthesizable cells |
 | Sibling package | `sky130_ana_ip` (analog `ana_*` cells, same repository, `libs/sky130_ana_ip`) |
@@ -26,6 +26,11 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 - **`dig_ram_sp` is a flop RAM**: it synthesizes to flip-flops. Its layout (256 x 32, 0.88 x 0.89 mm, 42 mW) is
   clean, but in a real chip use an SRAM macro (`sky130_sram_macros` / OpenRAM) or DFFRAM.
 
+**Changes in 0.1.2**: every hardened macro now has a symbol (`<cell>.sym`), so it can be placed in a schematic.
+The 30 macros with at most 3000 standard cells also ship a gate-level schematic (`<cell>.sch`, drawn from the
+LibreLane netlist with the PDK's `sky130_stdcells` symbols), and Undine's own LVS matches all 30 against their layouts.
+The three large macros (`dig_ram_sp`, `dig_cpu_rv32i`, `dig_soc_top_1k`) have a symbol only.
+
 **Changes in 0.1.1**: 20 more cells hardened and exported (the cores, FIFOs, CDC cells, utilities, `dig_regbank`,
 `dig_soc_irqctl` and `dig_ram_sp`), so 33 of the 34 cells now ship a layout.
 
@@ -35,22 +40,22 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 
 ```sh
 # from the Undine checkout (pixi environment)
-pixi run python -m undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.1 --subdir libs/sky130_dig_ip
+pixi run python -m undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.2 --subdir libs/sky130_dig_ip
 # once the package is published in a package index:
 pixi run python -m undine pkg add <project> sky130_dig_ip
 ```
 
 The repository holds two packages (`sky130_ana_ip` and `sky130_dig_ip`), so Undine names the release tag
-`<name>-v<version>`: this release is `sky130_dig_ip-v0.1.1`, not `v0.1.1`.
+`<name>-v<version>`: this release is `sky130_dig_ip-v0.1.2`, not `v0.1.2`.
 
 The cells are RTL modules. To use one, instantiate it by module name in your own `.sv`. Undine's `lint_rtl` and
 `run_rtl_sim` read the dependency's RTL automatically, so you don't copy any files. Wrapper cells instantiate their
 cores (for example, `dig_apb_uart` uses `dig_uart`, which uses `dig_comms_fifo`), so everything a cell needs is in
 the package. Cell names carry the `dig_` prefix so they never clash with `sky130_ana_ip` or the PDK.
 
-**Exported and internal cells.** Undine exports only cells that have a `.sym`, `.sch` or `.oas` file. This package
-has no symbols or schematics, so `[exports]` in `undine-package.toml` lists the 33 hardened macros, which have an
-`.oas` layout (section 6). Undine marks the cells without a layout (`dig_soc_top` and the `tb_dig_*` testbenches)
+**Exported and internal cells.** Undine exports only cells that have a `.sym`, `.sch` or `.oas` file.
+`[exports]` in `undine-package.toml` lists the 33 hardened macros, which have an `.oas` layout and a `.sym` symbol
+(section 6). Undine marks the cells without a layout (`dig_soc_top` and the `tb_dig_*` testbenches)
 `internal`. That only hides the cell from the symbol picker and `list_symbols`. The RTL is still installed, and
 you use it the same way: instantiate the module by name, and `lint_rtl`, `run_rtl_sim` and a LibreLane flow
 read it. The `sky130_fd_sc_hd__*.oas` files are copies of the standard-cell layouts that the macro layouts
@@ -528,7 +533,21 @@ references.
 - **Checks**:
   - In LibreLane, every macro has Magic DRC 0, KLayout DRC 0, routing DRC 0, antenna 0, and netgen LVS clean.
   - After the import into this library, Undine `run_checks` gives KLayout DRC 0 and Magic DRC 0 on every macro.
-  - Undine has no LVS of its own here, because the cells are RTL and have no schematic.
+  - Undine LVS (KLayout, deep mode) matches each of the 30 macros that have a gate-level schematic against its
+    layout. The schematic is the LibreLane netlist drawn with the PDK's standard-cell symbols. Fill, decap, tap
+    and diode cells are not drawn, and Undine's standard-cell LVS leaves them out of the layout side too. This
+    needs an Undine with the standard-cell macro LVS fixes (tie cells on ports, `or4b_2` / scan-flop implants,
+    the `nand4b_*` symbols). With an older Undine, 16 of the 30 are refused or do not match.
+  - The three large macros (`dig_ram_sp`, `dig_cpu_rv32i`, `dig_soc_top_1k`) have a symbol but no schematic, so
+    Undine checks their DRC only.
+
+**Symbols and schematics**
+- Each `<cell>.sym` has one pin per port bit, MSB first, plus the supplies `VPWR` and `VGND`. The pin sides follow
+  the cell's intent file.
+- Each `<cell>.sch` connects the standard cells by net labels. `<cell>.netlist.yaml` is the same netlist in
+  Undine's form. Both are generated by `scripts/gen_dig_gatesch.py` in the sky130_ip repository, outside the package.
+- The schematics are for LVS and for reading the structure, not for editing: if you change the RTL, re-harden the
+  macro and regenerate the schematic.
 
 **What is not in the package**
 - **Abstracts and timing models**: LEF, Liberty and gate-level netlists are not included.
@@ -661,7 +680,8 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
   - `tb_dig_cpu_rv32i_isa` (2101 checks with random wait states, 66691 cycles)
   - `tb_dig_soc_top` (full system, ~19.9k cycles)
 - **Hardened macros**: all 33 layouts are LibreLane-signoff clean (routing DRC 0, Magic DRC 0, KLayout DRC 0, netgen
-  LVS clean, antenna 0, 9-corner STA). The 20 cells added in 0.1.1 meet 20 ns (50 MHz) setup and hold at all 9
+  LVS clean, antenna 0, 9-corner STA). Undine LVS matches the 30 macros that have a gate-level schematic
+  (0.1.2). The 20 cells added in 0.1.1 meet 20 ns (50 MHz) setup and hold at all 9
   corners. After the import into this library, Undine `run_checks` gives KLayout DRC 0 and Magic DRC 0 on every
   macro. Timing exceptions are listed in sections 6 and 7.
 - **Lint**: every RTL cell is clean in `lint_rtl` (Verilator -Wall) except `dig_soc_top`, which has the single
@@ -687,10 +707,11 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
 `sky130_dig_ip` は SKY130A (`sky130_fd_sc_hd`、PDK コミット 8afc8346a57f) 向けのデジタル IP 集で、SystemVerilog RTL で書かれています。
 
 - **内容**: RV32I CPU、APB3 ブリッジ、SPI / I2C / UART、GPIO、タイマ / PWM、WDT、FIFO、CDC、CRC / PRBS、SAR ADC コントローラ、アナログトリム用レジスタバンク、サンプル SoC (`dig_soc_top`)。
-- **導入**: `undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.1 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
+- **導入**: `undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.2 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
 - **規約**: クロックは `clk`、リセットは非同期 Low アクティブの `rst_n`、バスは APB3 (待ちなし、32 ビットアクセスのみ)。
 - **検証状況**: 56 本のテストベンチがすべて PASS (2026-11-23)。Lint は `dig_soc_top` の SYNCASYNCNET 1 件 (誤検出) を除いてクリーンです。
 - **ハード化**: 33 セルを LibreLane 3.0.17 で配置配線しました (`.oas` 同梱、`[exports]` はこの 33 セル)。0.1.1 で、コア、FIFO、CDC セル、ユーティリティ、`dig_regbank`、`dig_soc_irqctl`、`dig_ram_sp` の 20 セルを追加しました。いずれも DRC / LVS はクリーンで、取り込み後の Undine `run_checks` でも KLayout DRC 0 / Magic DRC 0 です。ハード化していないのは `dig_soc_top` (RAM 4 KiB) だけで、`internal` 扱いですが、モジュール名でインスタンスすればそのまま使えます (1 KiB 版の `dig_soc_top_1k` はハード化済み)。
+- **シンボルと回路図 (0.1.2)**: ハード化した 33 マクロすべてにシンボル (`.sym`) を付けました。標準セル 3000 個以下の 30 マクロには、LibreLane のネットリストから作ったゲートレベル回路図 (`.sch`) も付けています。この 30 個は Undine の LVS でレイアウトと一致します。この LVS には、標準セルマクロの LVS を修正した Undine が必要です。大きい 3 マクロ (`dig_ram_sp`、`dig_cpu_rv32i`、`dig_soc_top_1k`) はシンボルだけです。
 - **タイミング**:
   - 0.1.1 で追加した 20 セルは、9 コーナすべてで 20 ns (50 MHz) を満たします。
   - `dig_cpu_rv32i` が 20 ns を満たすのは tt / ff だけです。ss 100C では約 24 ns が必要です。
