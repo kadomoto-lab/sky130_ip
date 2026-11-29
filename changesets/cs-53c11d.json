@@ -1,0 +1,75 @@
+{
+  "id": "cs-53c11d",
+  "project": "sky130_ip",
+  "title": "Harden dig_reset_sync",
+  "reason": "LibreLane hardening of dig_reset_sync (RTL-only cell)",
+  "actor": "agent:undine-cli/harden-dig_reset_sync",
+  "created": "2026-11-29T11:44:10+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-53c11d",
+  "baseline": "sky130_ip~cs-53c11d~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-53c11d",
+    "base": "f58080635ed1e42926fefbc3ea5f9c50c925b70b",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "7d4b1d568177894b35e7860a2fdd9449d50abb6e",
+    "ref": "refs/undine/changesets/sky130_ip/cs-53c11d",
+    "commits": 2
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_reset_sync",
+      "project": "sky130_ip~cs-53c11d",
+      "reused": false,
+      "job": "20261129-121805-001b"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_reset_sync",
+      "project": "sky130_ip~cs-53c11d",
+      "reused": false,
+      "job": "20261129-121805-0025"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:05:56+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_reset_sync.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_reset_sync.intent.yaml",
+      "libs/sky130_dig_ip/dig_reset_sync.oas"
+    ],
+    "tip": "7d4b1d568177894b35e7860a2fdd9449d50abb6e"
+  },
+  "evidence": {
+    "path": "changesets/cs-53c11d/evidence",
+    "captured": "2026-11-29T14:05:54+0900",
+    "jobs": 5,
+    "bytes": 117954443
+  }
+}

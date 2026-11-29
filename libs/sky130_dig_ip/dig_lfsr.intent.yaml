@@ -1,38 +1,59 @@
 version: 1
-notes: |
-  dig_lfsr: PRBS generator and checker, PRBS7 / PRBS15 / PRBS31 selectable.
-    sel = 0: PRBS7  x^7  + x^6  + 1
-    sel = 1: PRBS15 x^15 + x^14 + 1
-    sel = 2/3: PRBS31 x^31 + x^28 + 1
-  Generator: one bit per clock while gen_en = 1 on gen_out (Fibonacci LFSR,
-  seed all ones; gen_init reloads the seed). gen_inv inverts the output (ITU
-  convention for PRBS15/31 is inverted).
-  Checker: self-synchronizing. Received bits chk_in (qualified by chk_en) are
-  shifted into a local LFSR and compared with the bit predicted from it.
-  The checker predicts with the plain tap XOR (no all-zero escape), so one
-  channel bit error always gives exactly 3 mismatches (the bit itself and the
-  two taps that use it later), also when it turns the window all zero.
-  chk_lock rises after 32 consecutive correct bits; it drops when 4 errors are
-  seen without a run of 32 correct bits in between. Bits received while the
-  checker window (last N bits) is all zero are not counted as correct, so a
-  constant line never locks. Dead link: after 63 consecutive received zeros
-  (more than any valid PRBS run plus one bit error, 2N-1 <= 61) the checker
-  predicts 1, so every further zero is an error and the lock drops.
-  chk_err pulses for every mismatching bit; chk_err_cnt counts them while
-  locked (saturating), cleared by chk_clr.
-  chk_inv must match the transmitter's inversion.
+notes: "dig_lfsr: PRBS generator and checker, PRBS7 / PRBS15 / PRBS31 selectable.\n  sel = 0: PRBS7  x^7  + x^6  + 1\n  sel\
+  \ = 1: PRBS15 x^15 + x^14 + 1\n  sel = 2/3: PRBS31 x^31 + x^28 + 1\nGenerator: one bit per clock while gen_en = 1 on gen_out\
+  \ (Fibonacci LFSR,\nseed all ones; gen_init reloads the seed). gen_inv inverts the output (ITU\nconvention for PRBS15/31\
+  \ is inverted).\nChecker: self-synchronizing. Received bits chk_in (qualified by chk_en) are\nshifted into a local LFSR\
+  \ and compared with the bit predicted from it.\nThe checker predicts with the plain tap XOR (no all-zero escape), so one\n\
+  channel bit error always gives exactly 3 mismatches (the bit itself and the\ntwo taps that use it later), also when it turns\
+  \ the window all zero.\nchk_lock rises after 32 consecutive correct bits; it drops when 4 errors are\nseen without a run\
+  \ of 32 correct bits in between. Bits received while the\nchecker window (last N bits) is all zero are not counted as correct,\
+  \ so a\nconstant line never locks. Dead link: after 63 consecutive received zeros\n(more than any valid PRBS run plus one\
+  \ bit error, 2N-1 <= 61) the checker\npredicts 1, so every further zero is an error and the lock drops.\nchk_err pulses\
+  \ for every mismatching bit; chk_err_cnt counts them while\nlocked (saturating), cleared by chk_clr.\nchk_inv must match\
+  \ the transmitter's inversion.\n"
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  sel: {kind: signal_in, side: W}
-  gen_en: {kind: signal_in, side: W}
-  gen_init: {kind: signal_in, side: W}
-  gen_inv: {kind: signal_in, side: W}
-  gen_out: {kind: signal_out, side: E}
-  chk_en: {kind: signal_in, side: W}
-  chk_in: {kind: signal_in, side: W}
-  chk_inv: {kind: signal_in, side: W}
-  chk_clr: {kind: signal_in, side: W}
-  chk_err: {kind: signal_out, side: E}
-  chk_lock: {kind: signal_out, side: E}
-  chk_err_cnt: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  sel:
+    kind: signal_in
+    side: W
+  gen_en:
+    kind: signal_in
+    side: W
+  gen_init:
+    kind: signal_in
+    side: W
+  gen_inv:
+    kind: signal_in
+    side: W
+  gen_out:
+    kind: signal_out
+    side: E
+  chk_en:
+    kind: signal_in
+    side: W
+  chk_in:
+    kind: signal_in
+    side: W
+  chk_inv:
+    kind: signal_in
+    side: W
+  chk_clr:
+    kind: signal_in
+    side: W
+  chk_err:
+    kind: signal_out
+    side: E
+  chk_lock:
+    kind: signal_out
+    side: E
+  chk_err_cnt:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

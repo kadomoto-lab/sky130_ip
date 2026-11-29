@@ -1,27 +1,34 @@
 version: 1
-notes: |
-  dig_ram_sp: behavioural single-port RAM with byte enables, synchronous read.
-
-  SIMULATION / SMALL-MEMORY MODEL ONLY. Synthesized as is it becomes WORDS x DW
-  flip-flops plus a large read mux (very large in area). For a real chip
-  replace this cell with a hard macro with the same behaviour, e.g. an
-  OpenRAM macro from sky130_sram_macros (sky130_sram_1kbyte_1rw1r_32x256_8,
-  sky130_sram_2kbyte_1rw1r_32x512_8: csb0 = ~cs, web0 = ~we, wmask0 = be,
-  addr0, din0, dout0) or a DFFRAM macro (EN0 = cs, WE0 = be & {NB{we}},
-  A0, Di0, Do0).
-
-  Interface (one access per clock):
-    cs = 1, we = 1: write wdata to word addr for each byte lane with be[i] = 1.
-    cs = 1, we = 0: read; rdata shows mem[addr] after the next rising edge
-                    (one cycle latency) and holds until the next read.
-  There is no reset: contents and rdata are undefined after power-up.
-
-  Replace with a sky130 SRAM macro (sky130_sram_macros / OpenRAM) or DFFRAM for real designs.
+notes: "dig_ram_sp: behavioural single-port RAM with byte enables, synchronous read.\n\nSIMULATION / SMALL-MEMORY MODEL ONLY.\
+  \ Synthesized as is it becomes WORDS x DW\nflip-flops plus a large read mux (very large in area). For a real chip\nreplace\
+  \ this cell with a hard macro with the same behaviour, e.g. an\nOpenRAM macro from sky130_sram_macros (sky130_sram_1kbyte_1rw1r_32x256_8,\n\
+  sky130_sram_2kbyte_1rw1r_32x512_8: csb0 = ~cs, web0 = ~we, wmask0 = be,\naddr0, din0, dout0) or a DFFRAM macro (EN0 = cs,\
+  \ WE0 = be & {NB{we}},\nA0, Di0, Do0).\n\nInterface (one access per clock):\n  cs = 1, we = 1: write wdata to word addr\
+  \ for each byte lane with be[i] = 1.\n  cs = 1, we = 0: read; rdata shows mem[addr] after the next rising edge\n       \
+  \           (one cycle latency) and holds until the next read.\nThere is no reset: contents and rdata are undefined after\
+  \ power-up.\n\nReplace with a sky130 SRAM macro (sky130_sram_macros / OpenRAM) or DFFRAM for real designs.\n"
 ports:
-  clk: {kind: clock, side: W}
-  cs: {kind: signal_in, side: W}
-  we: {kind: signal_in, side: W}
-  be: {kind: signal_in, side: W}
-  addr: {kind: signal_in, side: W}
-  wdata: {kind: signal_in, side: W}
-  rdata: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  cs:
+    kind: signal_in
+    side: W
+  we:
+    kind: signal_in
+    side: W
+  be:
+    kind: signal_in
+    side: W
+  addr:
+    kind: signal_in
+    side: W
+  wdata:
+    kind: signal_in
+    side: W
+  rdata:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

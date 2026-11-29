@@ -1,0 +1,75 @@
+{
+  "id": "cs-fc2e38",
+  "project": "sky130_ip",
+  "title": "Harden dig_debounce",
+  "reason": "LibreLane hardening of dig_debounce (RTL-only cell) to signoff",
+  "actor": "agent:undine-cli/harden-dig_debounce",
+  "created": "2026-11-29T11:44:48+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-fc2e38",
+  "baseline": "sky130_ip~cs-fc2e38~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-fc2e38",
+    "base": "0510de6de92840db758e3aa2c2a811f7bb3932c8",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "0e8610ee24d873483e1cc14b92b517ce8af6c637",
+    "ref": "refs/undine/changesets/sky130_ip/cs-fc2e38",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_debounce",
+      "project": "sky130_ip~cs-fc2e38",
+      "reused": false,
+      "job": "20261129-121755-000b"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_debounce",
+      "project": "sky130_ip~cs-fc2e38",
+      "reused": false,
+      "job": "20261129-121755-0013"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:06:03+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_debounce.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_debounce.intent.yaml",
+      "libs/sky130_dig_ip/dig_debounce.oas"
+    ],
+    "tip": "0e8610ee24d873483e1cc14b92b517ce8af6c637"
+  },
+  "evidence": {
+    "path": "changesets/cs-fc2e38/evidence",
+    "captured": "2026-11-29T14:06:02+0900",
+    "jobs": 5,
+    "bytes": 125586099
+  }
+}

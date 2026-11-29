@@ -1,0 +1,75 @@
+{
+  "id": "cs-0c7feb",
+  "project": "sky130_ip",
+  "title": "Harden dig_lfsr",
+  "reason": "LibreLane hardening of the RTL-only cell dig_lfsr",
+  "actor": "agent:undine-cli/harden-dig_lfsr",
+  "created": "2026-11-29T11:43:53+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-0c7feb",
+  "baseline": "sky130_ip~cs-0c7feb~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-0c7feb",
+    "base": "bd72e81a07b591fbe563147a0fcf70469104f904",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "05a7dad812f979cca53206d68d4bc08e5b23fab8",
+    "ref": "refs/undine/changesets/sky130_ip/cs-0c7feb",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_lfsr",
+      "project": "sky130_ip~cs-0c7feb",
+      "reused": false,
+      "job": "20261129-121822-0007"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_lfsr",
+      "project": "sky130_ip~cs-0c7feb",
+      "reused": false,
+      "job": "20261129-121822-0017"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:06:13+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_lfsr.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_lfsr.intent.yaml",
+      "libs/sky130_dig_ip/dig_lfsr.oas"
+    ],
+    "tip": "05a7dad812f979cca53206d68d4bc08e5b23fab8"
+  },
+  "evidence": {
+    "path": "changesets/cs-0c7feb/evidence",
+    "captured": "2026-11-29T14:06:11+0900",
+    "jobs": 11,
+    "bytes": 753322022
+  }
+}

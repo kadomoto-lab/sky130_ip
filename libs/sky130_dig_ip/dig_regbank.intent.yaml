@@ -1,41 +1,54 @@
 version: 1
-notes: |
-  dig_regbank: bank of NREG x 8-bit configuration / trim registers plus NSTAT
-  x 8-bit read-only status inputs, on the simple register bus that the
-  dig_spi_slave / dig_i2c_slave cells drive (addr, wdata, we, re, rdata).
-
-  Register map (byte addresses on the reg bus):
-    0x00 .. NREG-1               : CFG[i]   read / write, reset value RST_VAL[8i+7:8i]
-    STAT_BASE .. STAT_BASE+NSTAT-1: STAT[j]  read only (writes ignored)
-    anything else                : reads 0, writes ignored
-  Timing: we is a one-cycle strobe; the register updates at that clock edge.
-  RD_REG selects the read path:
-    RD_REG = 0: rdata is combinational from addr (and the registers); valid in
-      the re cycle only for as long as addr is held. Use for zero-wait buses
-      (dig_apb_regbank) and slaves that sample rdata while addr is still valid.
-    RD_REG = 1: rdata is registered on re (rdata <= reg[addr] at the edge that
-      ends the re cycle) and held until the next re. REQUIRED behind
-      dig_spi_slave: it samples reg_rdata two edges after raising reg_re and
-      moves reg_addr in between (back-to-back candidate reads). Also correct
-      behind dig_i2c_slave (which holds reg_addr). One read-latency cycle.
-  cfg_wr[i] pulses for one cycle when CFG[i] is written (for "apply" actions).
-  stat_rd[j] pulses when STAT[j] is read (re with addr = STAT_BASE+j). Behind
-  dig_spi_slave it is NOT usable for clear-on-read status: the slave's
-  read-ahead also reads the unused candidate register, re-reads A+1 for even
-  A, and fetches up to two registers past the last byte (N+3 reads for an
-  N-byte read). Behind dig_i2c_slave (one read per byte sent) and APB (one
-  read per access) it pulses exactly once per register read.
-  STAT_SYNC = 1 passes stat through a 2-flop synchronizer (status coming from
-  analog blocks or other clock domains); 0 if stat is already synchronous.
+notes: "dig_regbank: bank of NREG x 8-bit configuration / trim registers plus NSTAT\nx 8-bit read-only status inputs, on the\
+  \ simple register bus that the\ndig_spi_slave / dig_i2c_slave cells drive (addr, wdata, we, re, rdata).\n\nRegister map\
+  \ (byte addresses on the reg bus):\n  0x00 .. NREG-1               : CFG[i]   read / write, reset value RST_VAL[8i+7:8i]\n\
+  \  STAT_BASE .. STAT_BASE+NSTAT-1: STAT[j]  read only (writes ignored)\n  anything else                : reads 0, writes\
+  \ ignored\nTiming: we is a one-cycle strobe; the register updates at that clock edge.\nRD_REG selects the read path:\n \
+  \ RD_REG = 0: rdata is combinational from addr (and the registers); valid in\n    the re cycle only for as long as addr\
+  \ is held. Use for zero-wait buses\n    (dig_apb_regbank) and slaves that sample rdata while addr is still valid.\n  RD_REG\
+  \ = 1: rdata is registered on re (rdata <= reg[addr] at the edge that\n    ends the re cycle) and held until the next re.\
+  \ REQUIRED behind\n    dig_spi_slave: it samples reg_rdata two edges after raising reg_re and\n    moves reg_addr in between\
+  \ (back-to-back candidate reads). Also correct\n    behind dig_i2c_slave (which holds reg_addr). One read-latency cycle.\n\
+  cfg_wr[i] pulses for one cycle when CFG[i] is written (for \"apply\" actions).\nstat_rd[j] pulses when STAT[j] is read (re\
+  \ with addr = STAT_BASE+j). Behind\ndig_spi_slave it is NOT usable for clear-on-read status: the slave's\nread-ahead also\
+  \ reads the unused candidate register, re-reads A+1 for even\nA, and fetches up to two registers past the last byte (N+3\
+  \ reads for an\nN-byte read). Behind dig_i2c_slave (one read per byte sent) and APB (one\nread per access) it pulses exactly\
+  \ once per register read.\nSTAT_SYNC = 1 passes stat through a 2-flop synchronizer (status coming from\nanalog blocks or\
+  \ other clock domains); 0 if stat is already synchronous.\n"
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  addr: {kind: signal_in, side: W}
-  wdata: {kind: signal_in, side: W}
-  we: {kind: signal_in, side: W}
-  re: {kind: signal_in, side: W}
-  rdata: {kind: signal_out, side: E}
-  cfg: {kind: signal_out, side: E}
-  cfg_wr: {kind: signal_out, side: E}
-  stat: {kind: signal_in, side: W}
-  stat_rd: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  addr:
+    kind: signal_in
+    side: W
+  wdata:
+    kind: signal_in
+    side: W
+  we:
+    kind: signal_in
+    side: W
+  re:
+    kind: signal_in
+    side: W
+  rdata:
+    kind: signal_out
+    side: E
+  cfg:
+    kind: signal_out
+    side: N
+  cfg_wr:
+    kind: signal_out
+    side: E
+  stat:
+    kind: signal_in
+    side: S
+  stat_rd:
+    kind: signal_out
+    side: S
+supplies:
+  VPWR: supply
+  VGND: ground

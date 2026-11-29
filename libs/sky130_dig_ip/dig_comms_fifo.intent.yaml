@@ -1,20 +1,50 @@
 version: 1
-notes: |
-  dig_comms_fifo: small synchronous FIFO shared by the dig-comms peripherals
+notes: 'dig_comms_fifo: small synchronous FIFO shared by the dig-comms peripherals
+
   (SPI master APB wrapper, UART). First-word-fall-through: rdata shows the
+
   head entry whenever empty == 0. Pop when empty is ignored; push when full
+
   is ignored unless a pop happens in the same clk (then both take effect and
+
   count stays DEPTH). DEPTH must be a power of two (>= 2).
+
   Test: tb_dig_comms_fifo. Helper of the dig-comms peripherals (APB SPI master, UART).
+
   Single clock clk (rising edge), asynchronous active-low reset rst_n.
+
+  '
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  clr: {kind: signal_in, side: W}
-  push: {kind: signal_in, side: W}
-  wdata: {kind: signal_in, side: W}
-  pop: {kind: signal_in, side: W}
-  rdata: {kind: signal_out, side: E}
-  full: {kind: signal_out, side: E}
-  empty: {kind: signal_out, side: E}
-  count: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  clr:
+    kind: signal_in
+    side: W
+  push:
+    kind: signal_in
+    side: W
+  wdata:
+    kind: signal_in
+    side: W
+  pop:
+    kind: signal_in
+    side: W
+  rdata:
+    kind: signal_out
+    side: E
+  full:
+    kind: signal_out
+    side: E
+  empty:
+    kind: signal_out
+    side: E
+  count:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

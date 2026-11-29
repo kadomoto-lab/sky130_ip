@@ -1,10 +1,24 @@
 version: 1
-notes: |
-  dig_sync2: parameterized-width 2-flop synchronizer (level signals only).
+notes: 'dig_sync2: parameterized-width 2-flop synchronizer (level signals only).
+
   Each bit is synchronized independently: use only for single-bit levels or
+
   gray-coded buses. Reset is async active-low in the destination domain.
+
+  '
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  d: {kind: signal_in, side: W}
-  q: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  d:
+    kind: signal_in
+    side: W
+  q:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

@@ -1,34 +1,55 @@
 version: 1
-notes: |
-  dig_timer: 32-bit timer with prescaler and compare, plus NPWM PWM channels.
-
-  Prescaler: while en = 1, a tick occurs every (prescale + 1) clk cycles.
-  Timer: count increments on every tick. On a tick with count == cmp, match
-    pulses for one clk cycle and count goes to 0 if auto_reload = 1 (period =
-    cmp + 1 ticks), else it keeps counting (wraps at 2^32). With
-    auto_reload = 1 the compare is count >= cmp, so lowering cmp below the
-    running count gives a match / reload on the next tick (no 2^32 run).
-    With auto_reload = 0 there is no one-shot mode: the timer keeps running
-    and matches again after 2^32 ticks; clear en in the match handler.
-    clr (one cycle) clears count and the prescaler. en = 0 holds count.
-  PWM: a shared 16-bit counter pcnt counts 0 .. period on ticks (period + 1
-    ticks per PWM period). Channel i output is high while pcnt < duty[i]:
-    duty = 0 -> always low, duty > period -> always high (so 100 % duty needs
-    period <= 0xFFFE; with period = 0xFFFF the maximum is 65535/65536). period and duty are
-    taken into shadow registers at the end of each PWM period (glitch free
-    updates) and continuously while en = 0. pwm_out is registered; a disabled
-    channel (pwm_en[i] = 0) or en = 0 drives 0.
+notes: "dig_timer: 32-bit timer with prescaler and compare, plus NPWM PWM channels.\n\nPrescaler: while en = 1, a tick occurs\
+  \ every (prescale + 1) clk cycles.\nTimer: count increments on every tick. On a tick with count == cmp, match\n  pulses\
+  \ for one clk cycle and count goes to 0 if auto_reload = 1 (period =\n  cmp + 1 ticks), else it keeps counting (wraps at\
+  \ 2^32). With\n  auto_reload = 1 the compare is count >= cmp, so lowering cmp below the\n  running count gives a match /\
+  \ reload on the next tick (no 2^32 run).\n  With auto_reload = 0 there is no one-shot mode: the timer keeps running\n  and\
+  \ matches again after 2^32 ticks; clear en in the match handler.\n  clr (one cycle) clears count and the prescaler. en =\
+  \ 0 holds count.\nPWM: a shared 16-bit counter pcnt counts 0 .. period on ticks (period + 1\n  ticks per PWM period). Channel\
+  \ i output is high while pcnt < duty[i]:\n  duty = 0 -> always low, duty > period -> always high (so 100 % duty needs\n\
+  \  period <= 0xFFFE; with period = 0xFFFF the maximum is 65535/65536). period and duty are\n  taken into shadow registers\
+  \ at the end of each PWM period (glitch free\n  updates) and continuously while en = 0. pwm_out is registered; a disabled\n\
+  \  channel (pwm_en[i] = 0) or en = 0 drives 0.\n"
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  en: {kind: signal_in, side: W}
-  clr: {kind: signal_in, side: W}
-  prescale: {kind: signal_in, side: W}
-  cmp: {kind: signal_in, side: W}
-  auto_reload: {kind: signal_in, side: W}
-  count: {kind: signal_out, side: E}
-  match: {kind: signal_out, side: E}
-  pwm_en: {kind: signal_in, side: W}
-  pwm_period: {kind: signal_in, side: W}
-  pwm_duty: {kind: signal_in, side: W}
-  pwm_out: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  en:
+    kind: signal_in
+    side: W
+  clr:
+    kind: signal_in
+    side: W
+  prescale:
+    kind: signal_in
+    side: W
+  cmp:
+    kind: signal_in
+    side: W
+  auto_reload:
+    kind: signal_in
+    side: W
+  count:
+    kind: signal_out
+    side: E
+  match:
+    kind: signal_out
+    side: E
+  pwm_en:
+    kind: signal_in
+    side: W
+  pwm_period:
+    kind: signal_in
+    side: W
+  pwm_duty:
+    kind: signal_in
+    side: N
+  pwm_out:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

@@ -1,24 +1,113 @@
 version: 1
-notes: |
-  dig_gpio: GPIO core (pad side + input synchronizer + edge interrupts).
+notes: 'dig_gpio: GPIO core (pad side + input synchronizer + edge interrupts).
+
   gpio_out / gpio_oe are driven from dout / doe (pass-through, kept in the
+
   core so the pad interface is the same with or without the bus wrapper).
+
   gpio_in is asynchronous: it is synchronized by two flops; din is the
+
   synchronized value. A rising (falling) edge of din on a bit with rise_ie
+
   (fall_ie) set latches irq_pend for that bit; irq_clr (one-cycle, per bit)
+
   clears it (a new edge in the same cycle wins). irq = |irq_pend.
+
   Latency gpio_in -> din: 2 cycles; -> irq_pend: 3 cycles.
+
+  '
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  gpio_in: {kind: signal_in, side: W}
-  gpio_out: {kind: signal_out, side: E}
-  gpio_oe: {kind: signal_out, side: E}
-  dout: {kind: signal_in, side: W}
-  doe: {kind: signal_in, side: W}
-  rise_ie: {kind: signal_in, side: W}
-  fall_ie: {kind: signal_in, side: W}
-  irq_clr: {kind: signal_in, side: W}
-  din: {kind: signal_out, side: E}
-  irq_pend: {kind: signal_out, side: E}
-  irq: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  rst_n:
+    kind: signal_in
+    side: W
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  gpio_in:
+    kind: signal_in
+    side: N
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  gpio_out:
+    kind: signal_out
+    side: E
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  gpio_oe:
+    kind: signal_out
+    side: E
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  dout:
+    kind: signal_in
+    side: W
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  doe:
+    kind: signal_in
+    side: W
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  rise_ie:
+    kind: signal_in
+    side: N
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  fall_ie:
+    kind: signal_in
+    side: N
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  irq_clr:
+    kind: signal_in
+    side: S
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  din:
+    kind: signal_out
+    side: S
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  irq_pend:
+    kind: signal_out
+    side: S
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+  irq:
+    kind: signal_out
+    side: E
+    reason: '323 signal pins (10 x 32-bit buses + clk, rst_n, irq): W/E-only placement would put the 194 inputs on W and need
+      a ~270 um tall die; spread over all 4 sides for routing locality (per-bit logic touches only N and S, pass-throughs
+      go W -> E): N gpio_in, rise_ie, fall_ie (96); S irq_clr, din, irq_pend (96); W clk, rst_n, dout, doe (66); E gpio_out,
+      gpio_oe, irq (65); the cell closes on a 115 um square die'
+supplies:
+  VPWR: supply
+  VGND: ground

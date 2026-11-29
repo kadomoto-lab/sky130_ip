@@ -1,0 +1,75 @@
+{
+  "id": "cs-456c46",
+  "project": "sky130_ip",
+  "title": "Harden dig_soc_irqctl",
+  "reason": "LibreLane hardening of the SoC interrupt controller (RTL-only cell)",
+  "actor": "agent:undine-cli/harden-dig_soc_irqctl",
+  "created": "2026-11-29T11:47:32+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-456c46",
+  "baseline": "sky130_ip~cs-456c46~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-456c46",
+    "base": "80ecb5b422d330f84e810583471268178ef059a2",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "4298e38356fb2065b04f739222e7195a61acfdf3",
+    "ref": "refs/undine/changesets/sky130_ip/cs-456c46",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_soc_irqctl",
+      "project": "sky130_ip~cs-456c46",
+      "reused": false,
+      "job": "20261129-121214-002e"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_soc_irqctl",
+      "project": "sky130_ip~cs-456c46",
+      "reused": false,
+      "job": "20261129-121214-0036"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:07:01+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_soc_irqctl.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_soc_irqctl.intent.yaml",
+      "libs/sky130_dig_ip/dig_soc_irqctl.oas"
+    ],
+    "tip": "4298e38356fb2065b04f739222e7195a61acfdf3"
+  },
+  "evidence": {
+    "path": "changesets/cs-456c46/evidence",
+    "captured": "2026-11-29T14:06:59+0900",
+    "jobs": 8,
+    "bytes": 289375399
+  }
+}

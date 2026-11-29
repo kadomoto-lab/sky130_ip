@@ -1,0 +1,75 @@
+{
+  "id": "cs-4d3c8f",
+  "project": "sky130_ip",
+  "title": "Harden dig_gpio",
+  "reason": "LibreLane hardening of the GPIO core dig_gpio (RTL-only cell)",
+  "actor": "agent:undine-cli/harden-dig_gpio",
+  "created": "2026-11-29T11:44:22+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-4d3c8f",
+  "baseline": "sky130_ip~cs-4d3c8f~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-4d3c8f",
+    "base": "9c036f9987a572e106c72d4910f114a160d895db",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "4acc55db60ffecffb387c3d124bb70b501b8ac1a",
+    "ref": "refs/undine/changesets/sky130_ip/cs-4d3c8f",
+    "commits": 2
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_gpio",
+      "project": "sky130_ip~cs-4d3c8f",
+      "reused": false,
+      "job": "20261129-121935-0007"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_gpio",
+      "project": "sky130_ip~cs-4d3c8f",
+      "reused": false,
+      "job": "20261129-121935-001e"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:15:54+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_gpio.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_gpio.intent.yaml",
+      "libs/sky130_dig_ip/dig_gpio.oas"
+    ],
+    "tip": "4acc55db60ffecffb387c3d124bb70b501b8ac1a"
+  },
+  "evidence": {
+    "path": "changesets/cs-4d3c8f/evidence",
+    "captured": "2026-11-29T14:15:33+0900",
+    "jobs": 13,
+    "bytes": 900827308
+  }
+}

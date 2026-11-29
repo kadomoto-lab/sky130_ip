@@ -1,0 +1,46 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_ram_sp
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  core_util: 45.0
+variables:
+  RT_MAX_LAYER: met4
+  FP_PDN_MULTILAYER: false
+  PL_TARGET_DENSITY_PCT: 55
+  DRT_THREADS: 16
+  ROUTING_CORES: 16
+  GRT_ANTENNA_REPAIR_ITERS: 10
+  DRT_ANTENNA_REPAIR_ITERS: 10
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  RUN_POST_GRT_RESIZER_TIMING: true
+  DESIGN_REPAIR_MAX_SLEW_PCT: 30
+  DESIGN_REPAIR_MAX_CAP_PCT: 30
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 30
+  GRT_DESIGN_REPAIR_MAX_CAP_PCT: 30
+  CTS_SINK_CLUSTERING_SIZE: 8
+  MAX_FANOUT_CONSTRAINT: 10
+  RSZ_CORNERS:
+  - nom_tt_025C_1v80
+  - max_ss_100C_1v60
+  - min_ff_n40C_1v95
+  DESIGN_REPAIR_MAX_WIRE_LENGTH: 150
+  GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH: 150
+  EXTRA_EXCLUDED_CELLS:
+  - sky130_fd_sc_hd__clkdlybuf4s*
+  - sky130_fd_sc_hd__dlygate*
+  - sky130_fd_sc_hd__dlymetal*
+  - sky130_fd_sc_hd__buf_1
+  - sky130_fd_sc_hd__clkbuf_1
+  - sky130_fd_sc_hd__buf_2
+  - sky130_fd_sc_hd__clkbuf_2
+  - sky130_fd_sc_hd__nor2_1
+  - sky130_fd_sc_hd__nor2_2
+  - sky130_fd_sc_hd__nand2_1
+  CTS_CLK_MAX_WIRE_LENGTH: 150
+  CTS_MAX_CAP: 0.15
+  PNR_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_ram_sp_pnr.sdc
+  SIGNOFF_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_ram_sp_signoff.sdc

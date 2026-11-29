@@ -1,17 +1,40 @@
 version: 1
-notes: |
-  dig_clk_div: programmable integer clock divider.
+notes: 'dig_clk_div: programmable integer clock divider.
+
   clk_out period = div clk cycles (div < 2 is treated as 2). For even div the
+
   duty cycle is exactly 50 %; for odd div clk_out is high for (div-1)/2 and low
+
   for (div+1)/2 cycles. clk_out comes straight from a flop (glitch free).
+
   tick is a one-cycle pulse in the clk domain once per output period (at the
+
   rising edge of clk_out); prefer using tick as a clock enable over clocking
+
   logic with clk_out. While en = 0, clk_out is held low and the counter is
+
   cleared. A new div takes effect at the end of the current period.
+
+  '
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  en: {kind: signal_in, side: W}
-  div: {kind: signal_in, side: W}
-  clk_out: {kind: signal_out, side: E}
-  tick: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  en:
+    kind: signal_in
+    side: W
+  div:
+    kind: signal_in
+    side: W
+  clk_out:
+    kind: signal_out
+    side: E
+  tick:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground

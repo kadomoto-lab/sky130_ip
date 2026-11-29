@@ -6,7 +6,7 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 
 | | |
 |---|---|
-| Package | `sky130_dig_ip` 0.1.0, Apache-2.0 |
+| Package | `sky130_dig_ip` 0.1.1, Apache-2.0 |
 | PDK | SKY130A, standard cells `sky130_fd_sc_hd`, PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`) |
 | Language | Verilog-2005-compatible SystemVerilog subset that both Yosys and Verilator accept. One module per file, named like the file; no `include`, no `$readmem` in synthesizable cells |
 | Sibling package | `sky130_ana_ip` (analog `ana_*` cells, same repository, `libs/sky130_ana_ip`) |
@@ -16,13 +16,18 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 - **RTL**: every cell has a self-checking testbench (`tb_dig_*.sv`; the `dig_soc_top_1k` wrapper is covered by
   `tb_dig_soc_top`), and they all run in Undine (`run_rtl_sim`, Verilator).
 - **Synthesis**: Yosys maps every synthesizable cell to `sky130_fd_sc_hd` (tt_025C_1v80). The areas in section 2 come from that run.
-- **Hardened macros**: 13 cells were hardened with LibreLane 3.0.17 (place and route, 9-corner STA, DRC, LVS) and ship
-  an `.oas` layout. All 13 are DRC and LVS clean. Two have timing caveats: `dig_cpu_rv32i` misses its 20 ns target at
-  the ss corners, and `dig_soc_top_1k` meets all corners only with its clock relaxed to 35 ns. See [section 6](#6-hardened-macros) and
+- **Hardened macros**: 33 cells were hardened with LibreLane 3.0.17 (place and route, 9-corner STA, DRC, LVS) and ship
+  an `.oas` layout. All 33 are DRC and LVS clean. Two have timing caveats: `dig_cpu_rv32i` misses its 20 ns target at
+  the ss corners, and `dig_soc_top_1k` meets all corners only with its clock relaxed to 35 ns. The other 31 meet their
+  target (20 ns, 50 MHz; 10 ns for `dig_sar_ctrl`) at all 9 corners. See [section 6](#6-hardened-macros) and
   [section 7](#7-limitations).
-- **Not hardened**: the other cells (FIFOs, CDC cells, utilities, cores without an APB wrapper, `dig_ram_sp`,
-  `dig_soc_top` with its 4 KiB RAM) are RTL only. They have no layout and have not been timed.
-- **`dig_ram_sp` is a model only**: it synthesizes to flip-flops. Use an SRAM macro (`sky130_sram_macros` / OpenRAM) or DFFRAM in a real chip.
+- **Not hardened**: only `dig_soc_top` with its default 4 KiB RAM. It is RTL only, has no layout and has not been
+  timed. Its 1 KiB variant `dig_soc_top_1k` is hardened.
+- **`dig_ram_sp` is a flop RAM**: it synthesizes to flip-flops. Its layout (256 x 32, 0.88 x 0.89 mm, 42 mW) is
+  clean, but in a real chip use an SRAM macro (`sky130_sram_macros` / OpenRAM) or DFFRAM.
+
+**Changes in 0.1.1**: 20 more cells hardened and exported (the cores, FIFOs, CDC cells, utilities, `dig_regbank`,
+`dig_soc_irqctl` and `dig_ram_sp`), so 33 of the 34 cells now ship a layout.
 
 ---
 
@@ -30,13 +35,13 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 
 ```sh
 # from the Undine checkout (pixi environment)
-pixi run python -m undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.0 --subdir libs/sky130_dig_ip
+pixi run python -m undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.1 --subdir libs/sky130_dig_ip
 # once the package is published in a package index:
 pixi run python -m undine pkg add <project> sky130_dig_ip
 ```
 
 The repository holds two packages (`sky130_ana_ip` and `sky130_dig_ip`), so Undine names the release tag
-`<name>-v<version>`: this release is `sky130_dig_ip-v0.1.0`, not `v0.1.0`.
+`<name>-v<version>`: this release is `sky130_dig_ip-v0.1.1`, not `v0.1.1`.
 
 The cells are RTL modules. To use one, instantiate it by module name in your own `.sv`. Undine's `lint_rtl` and
 `run_rtl_sim` read the dependency's RTL automatically, so you don't copy any files. Wrapper cells instantiate their
@@ -44,8 +49,8 @@ cores (for example, `dig_apb_uart` uses `dig_uart`, which uses `dig_comms_fifo`)
 the package. Cell names carry the `dig_` prefix so they never clash with `sky130_ana_ip` or the PDK.
 
 **Exported and internal cells.** Undine exports only cells that have a `.sym`, `.sch` or `.oas` file. This package
-has no symbols or schematics, so `[exports]` in `undine-package.toml` lists the 13 hardened macros, which have an
-`.oas` layout (section 6). Undine marks every RTL-only cell (`dig_sync_fifo`, `dig_uart`, `dig_sync2`, `dig_soc_top`, ...)
+has no symbols or schematics, so `[exports]` in `undine-package.toml` lists the 33 hardened macros, which have an
+`.oas` layout (section 6). Undine marks the cells without a layout (`dig_soc_top` and the `tb_dig_*` testbenches)
 `internal`. That only hides the cell from the symbol picker and `list_symbols`. The RTL is still installed, and
 you use it the same way: instantiate the module by name, and `lint_rtl`, `run_rtl_sim` and a LibreLane flow
 read it. The `sky130_fd_sc_hd__*.oas` files are copies of the standard-cell layouts that the macro layouts
@@ -86,7 +91,9 @@ dig_apb_uart u_uart (.clk, .rst_n, .psel(psel[0]), .penable, .pwrite, .paddr, .p
 
 Area and cell counts come from Yosys (`synth -flatten; dfflibmap; abc; stat`) against `sky130_fd_sc_hd__tt_025C_1v80.lib`,
 with default parameters unless noted. They are **pre-P&R estimates**: no buffering, clock tree or fill, and abc
-was run without a dont_use list, so expect +/- a few %. APB wrappers include their core and FIFOs.
+was run without a dont_use list, so expect +/- a few %. APB wrappers include their core and FIFOs. Every cell in
+these tables except `dig_soc_top` also ships a LibreLane layout of its default parameters; section 6 has the die
+sizes and the signoff timing.
 
 ### CPU and bus
 
@@ -99,7 +106,7 @@ was run without a dont_use list, so expect +/- a few %. APB wrappers include the
 
 | Cell | Purpose | Key ports / parameters | Area um^2 | Cells | Testbenches |
 |---|---|---|---|---|---|
-| `dig_ram_sp` | Behavioural single-port RAM with byte enables and synchronous read (**model only**) | `cs, we, be, addr, wdata, rdata`; `WORDS` (256), `DW` (32) | 309249 (256x32, flops) | 16061 | `tb_dig_ram_sp` |
+| `dig_ram_sp` | Behavioural single-port RAM with byte enables and synchronous read (**flop RAM**; use an SRAM macro in a real chip) | `cs, we, be, addr, wdata, rdata`; `WORDS` (256), `DW` (32) | 309249 (256x32, flops) | 16061 | `tb_dig_ram_sp` |
 | `dig_sync_fifo` | Synchronous FIFO, first-word-fall-through (FWFT), any depth >= 2 | `clr, wr_en, wdata, rd_en, rdata, full, empty, count, overflow, underflow`; `WIDTH` (8), `DEPTH` (16) | 5600 (8x16) | 330 | `tb_dig_sync_fifo`, `tb_dig_sync_fifo_stress` |
 | `dig_async_fifo` | Dual-clock FIFO with gray pointers, FWFT, depth 2^AW | `wclk, wrst_n, winc, wdata, wfull, wlevel`; `rclk, rrst_n, rinc, rdata, rempty, rlevel`; `WIDTH` (8), `AW` (4, >= 2) | 6497 (8x16) | 322 | `tb_dig_async_fifo`, `tb_dig_async_fifo_stress` |
 | `dig_comms_fifo` | Small FWFT FIFO used by the SPI master and UART (DEPTH a power of 2) | `push, wdata, pop, rdata, full, empty, count, clr`; `WIDTH` (8), `DEPTH` (8) | 2932 (8x8) | 201 | `tb_dig_comms_fifo` |
@@ -420,8 +427,8 @@ pixi run python -m undine call run_rtl_sim lib=sky130_dig_ip cell=tb_dig_soc_top
 
 **General**
 - The areas in section 2 are pre-P&R Yosys estimates, and the abc mapping includes a few `lpflow_isobufsrc` cells
-  that LibreLane would exclude. Only the 13 macros in section 6 are placed, routed and timed. Their limitations
-  are in section 7.
+  that LibreLane would exclude. The placed, routed and timed results of the 33 macros are in section 6, and
+  their limitations in section 7. Only `dig_soc_top` (4 KiB RAM) has not been placed, routed or timed.
 - APB wrappers have no pslverr and ignore `paddr[1:0]`. Unmapped offsets read 0. Only 32-bit accesses are supported (APB3 has no strobes).
 
 **CPU / SoC**
@@ -430,7 +437,8 @@ pixi run python -m undine call run_rtl_sim lib=sky130_dig_ip cell=tb_dig_soc_top
 - The register file is in flops (~37k um^2, about half the CPU). The critical path (regfile, 32-bit adder, branch
   compare / address) meets 20 ns at tt and ff but not at ss_100C_1v60. See section 7.
 - The CPU has no bus-error input. The bridge's `err` is unused in the SoC, so unmapped accesses return 0 silently.
-- `dig_ram_sp` is a flop model (309k um^2 for 1 KiB; 1.24M um^2 for the SoC's 4 KiB). Replace it with
+- `dig_ram_sp` is a flop model (309k um^2 for 1 KiB; 1.24M um^2 for the SoC's 4 KiB). The hardened 1 KiB layout
+  is 0.88 x 0.89 mm and takes 42 mW (section 6). Replace it with
   `sky130_sram_1kbyte_1rw1r_32x256_8` / `sky130_sram_2kbyte_1rw1r_32x512_8` (`csb0 = ~cs, web0 = ~we, wmask0 = be`)
   or DFFRAM (`EN0 = cs, WE0 = be & {NB{we}}`). It has no reset and no initialization. In the SoC, a RAM read holds
   `cs` for 2 cycles, so a write is repeated once with the same data (harmless).
@@ -498,7 +506,8 @@ pixi run python -m undine call run_rtl_sim lib=sky130_dig_ip cell=tb_dig_soc_top
 
 ## 6. Hardened macros
 
-Thirteen cells were hardened with LibreLane 3.0.17 (SKY130A, `sky130_fd_sc_hd`, PDK `8afc8346a57f`). Each one ships
+Thirty-three cells were hardened with LibreLane 3.0.17 (SKY130A, `sky130_fd_sc_hd`, PDK `8afc8346a57f`): 13 in 0.1.0
+and 20 more in 0.1.1 (the cores, FIFOs, CDC cells, utilities, `dig_regbank`, `dig_soc_irqctl` and `dig_ram_sp`). Each one ships
 as `<cell>.oas` (top cell = the module name), together with the `sky130_fd_sc_hd__*.oas` standard-cell layouts it
 references.
 
@@ -506,7 +515,14 @@ references.
 - **Power**: macro PDN with met4 straps only (`FP_PDN_MULTILAYER false`, `RT_MAX_LAYER met4`), so a macro can sit
   under a met5 grid. Supplies `VPWR` / `VGND`.
 - **SDC**: LibreLane's generic SDC: 0.25 ns clock uncertainty, 0.75 ns max transition, 0.2 pF max cap, and generic
-  I/O delays. Re-time each macro with your own SDC before you integrate it.
+  I/O delays. Re-time each macro with your own SDC before you integrate it. Three cells have their own SDC files,
+  based on LibreLane's `base.sdc`:
+  - `dig_async_fifo` (`flows/dig_async_fifo.sdc`) and `dig_pulse_sync` (`flows/dig_pulse_sync.sdc`) have two clocks
+    (`wclk` / `rclk`, `src_clk` / `dst_clk`), both 20 ns, declared `set_clock_groups -asynchronous`, with the I/O
+    delays of each port taken against its own domain. CTS builds one tree per clock.
+  - `dig_ram_sp` uses `flows/dig_ram_sp_pnr.sdc` for place and route (max fanout 8 instead of 10, to leave room for
+    the antenna diodes added after repair) and `flows/dig_ram_sp_signoff.sdc` (`base.sdc` unchanged, max fanout 10)
+    for signoff.
 - **Signoff**: the timing is from the LibreLane signoff STA over 9 corners (nom/min/max x tt_025C_1v80 / ss_100C_1v60 /
   ff_n40C_1v95).
 - **Checks**:
@@ -516,8 +532,8 @@ references.
 
 **What is not in the package**
 - **Abstracts and timing models**: LEF, Liberty and gate-level netlists are not included.
-- **Flow configs and run reports**: the LibreLane flow configs (`flows/<cell>.yaml`) and the run reports are in
-  the sky130_ip repository, outside the package. The design notes are in `notes/harden/<cell>.md`.
+- **Flow configs, SDC files and run reports**: the LibreLane flow configs (`flows/<cell>.yaml`), the custom SDC files
+  (`flows/*.sdc`) and the run reports are in the sky130_ip repository, outside the package. The design notes are in `notes/harden/<cell>.md`.
 
 | Cell | Die (um) | Clock target | Utilisation | DRC / LVS | Setup WNS | Hold WNS | Timing status | Other signoff notes |
 |---|---|---|---|---|---|---|---|---|
@@ -529,14 +545,35 @@ references.
 | `dig_apb_timer` | 200 x 200 | 20 ns | 58.8 % | clean / clean | +4.23 ns (max_ss); tt +8.35 ns | +0.107 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
 | `dig_apb_uart` | 177.7 x 188.5 | 20 ns | 60 % (std cells) | clean / clean | +5.37 ns (max_ss); tt +8.75, ff +9.85 ns | +0.107 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
 | `dig_apb_wdt` | 138.33 x 149.05 | 20 ns | 40 % floorplan target (final not recorded) | clean / clean | +3.72 ns (worst corner) | +0.108 ns | met, all 9 corners | 1 fanout warning: clock-tree root (16 buffers) |
+| `dig_async_fifo` | 130 x 130 | 20 ns on `wclk` and `rclk` (asynchronous groups) | 86.6 % (std cells) | clean / clean | +7.28 ns (max_ss) | +0.118 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root `clkbuf_0_wclk` (16 > 10); custom two-clock SDC `flows/dig_async_fifo.sdc` |
+| `dig_clk_div` | 80 x 80 | 20 ns | 77.7 % (std cells) | clean / clean | +7.71 ns (max_ss); tt +13.6, ff +14.5 ns | +0.112 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0; `clk_out` timed as a data output |
+| `dig_comms_fifo` | 90 x 90 | 20 ns | 88.6 % (std cells) | clean / clean | +8.72 ns (max_ss); tt +12.0, ff +13.3 ns | +0.116 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 10) |
 | `dig_cpu_rv32i` | 513.9 x 524.6 | 20 ns | 51 % (std cells) | clean / clean | tt +7.22..+8.13 ns, ff +10.8 ns; **ss_100C_1v60 -2.4..-4.07 ns** | +0.063 ns (max_ff) | **tt / ff only**; ss needs ~24 ns | max slew 79-291 at ss (worst ~1.2 ns); 1 max cap (clock root); 10 fanout (clock-tree buffers) |
+| `dig_crc` | 80 x 80 | 20 ns | 91.5 % (std cells) | clean / clean | +9.32 ns (max_ss) | +0.116 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0; CRC-32 parameters |
+| `dig_debounce` | 45 x 50 | 20 ns | 66 % (std cells) | clean / clean | +11.55 ns (max_ss) | +0.115 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
+| `dig_edge_detect` | 40 x 40 | 20 ns | 60 % (std cells) | clean / clean | +14.05 ns (max_ss) | +0.425 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0; WIDTH 1, SYNC 0 |
+| `dig_gpio` | 115 x 115 (pin / wiring-limited, 323 pins) | 20 ns | 80 % (std cells) | clean / clean | +9.13 ns (max_ss); tt +11.4, ff +11.5 ns | +0.114 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 8); **no I/O port buffers** |
+| `dig_i2c_master` | 100 x 100 | 20 ns | 78 % (std cells) | clean / clean | +6.60 ns (max_ss); tt +11.4, ff +13.1 ns | +0.117 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
 | `dig_i2c_slave` | 100 x 100 | 20 ns | 82 % (instances) | clean / clean | +10.93 ns (ss) | +0.105 ns (ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 10) |
+| `dig_lfsr` | 100 x 100 | 20 ns | 86 % (std cells) | clean / clean | +7.55 ns (max_ss); tt +9.96, ff +10.66 ns | +0.104 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 10) |
+| `dig_pulse_sync` | 40 x 40 | 20 ns on `src_clk` and `dst_clk` (asynchronous groups) | 77 % (std cells) | clean / clean | +13.63 ns (max_ss); tt +14.6, ff +15.0 ns | +0.310 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0; custom two-clock SDC `flows/dig_pulse_sync.sdc`; small CTS buffers (clkbuf_4 / clkbuf_2) |
+| `dig_ram_sp` | 878.19 x 888.91 (256 x 32 flop RAM) | 20 ns | 74 % (std cells) | clean / clean | +4.27 ns (max_ss); tt +10.06..+10.26, ff +12.1..+12.3 ns | +0.065 ns (max_ff) | met, all 9 corners | slew / cap / fanout 0; separate PnR (max fanout 8) and signoff SDC |
+| `dig_regbank` | 145 x 145 (pin-limited, 207 pins) | 20 ns | 79.7 % (std cells) | clean / clean | +3.57 ns (max_ss); tt +7.7, ff +9.3 ns | +0.292 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 (MAX_FANOUT_CONSTRAINT 8); RD_REG 0 |
+| `dig_reset_sync` | 40 x 40 | 20 ns | 36 % (std cells) | clean / clean | +14.05 ns (max_ss) | +0.301 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
 | `dig_sar_ctrl` | 90 x 90 | 10 ns | 41 % | clean / clean | +3.86 ns (worst corner) | +0.116 ns | met, all 9 corners | slew / cap / fanout 0 |
+| `dig_soc_irqctl` | 55 x 55 (pin-limited; `pwdata` on N) | 20 ns | 85 % (std cells) | clean / clean | +7.46 ns (max_ss) | +0.122 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
 | `dig_soc_top_1k` | 1071.86 x 1082.58 | **35 ns** (relaxed from 20 ns) | 62 % (std cells) | clean / clean | +4.42 ns (max_ss); tt +19.2..+20.6, ff +24.2 ns | +0.051 ns (min_ff) | met, all 9 corners at 35 ns | max slew 428 (tt) / 6214 (max_ss); max cap 30 / 49; max fanout 529 (mostly clock-tree leaves) |
+| `dig_spi_master` | 144.03 x 154.75 | 20 ns | 67.7 % (std cells) | clean / clean | +3.75 ns (max_ss); tt +10.7, ff +11.0 ns | +0.106 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 10) |
 | `dig_spi_slave` | 102.9 x 113.7 | 20 ns | 66.6 % | clean / clean | +9.99 ns (max_ss) | +0.106 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 10) |
+| `dig_sync2` | 35 x 35 | 20 ns | 64 % (std cells) | clean / clean | +14.08 ns (max_ss) | +0.319 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
+| `dig_sync_fifo` | 117.8 x 128.5 | 20 ns | 77.3 % (std cells) | clean / clean | +5.77 ns (max_ss); tt +10.8, ff +12.5 ns | +0.110 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 10) |
+| `dig_timer` | 145 x 145 (pin-limited, 174 pins; `pwm_duty` on N) | 20 ns | 75.8 % (std cells) | clean / clean | +9.16 ns (max_ss); tt +12.40, ff +13.72 ns | +0.107 ns (min_ff) | met, all 9 corners | 1 fanout warning: clock-tree root (16 > 10) |
+| `dig_uart` | 147.1 x 157.8 | 20 ns | 82 % (std cells) | clean / clean | +6.41 ns (max_ss); tt +11.3, ff +13.0 ns | +0.102 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
+| `dig_wdt` | 83.69 x 94.41 (pin-limited on W) | 20 ns | 86 % (std cells) | clean / clean | +7.83 ns (max_ss); tt +13.0 ns | +0.125 ns (min_ff) | met, all 9 corners | slew / cap / fanout 0 |
 
-Power at tt with LibreLane's default activity is 0.5-2.7 mW for the peripherals, 17 mW for the CPU and 26 mW for
-the SoC.
+Power at tt with LibreLane's default activity is 0.5-2.7 mW for the APB peripherals, 0.04-1.9 mW for the cores,
+single-clock FIFOs, CDC cells, utilities, `dig_regbank` and `dig_soc_irqctl` (`dig_reset_sync` 0.038 mW to `dig_uart` 1.85 mW), 3.1 mW for
+`dig_async_fifo` (both clocks running), 42 mW for `dig_ram_sp`, 17 mW for the CPU and 26 mW for the SoC.
 
 ---
 
@@ -563,23 +600,56 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
     - The STA includes these slews and still closes, but they were not fixed.
   - It is the 1 KiB variant (`RAM_WORDS = 256`). The default `dig_soc_top` (4 KiB) was not hardened.
 - **`dig_ram_sp` is a flop RAM.**
+  - The standalone `dig_ram_sp` macro (256 x 32) is clean at 20 ns, but it is 878.19 x 888.91 um (0.78 mm^2 of die),
+    has 57 390 std cells (8224 flops, 23 474 repair buffers) and takes 42 mW at tt. Closing its slews needed a
+    150 um max wire length, extra excluded cells and a CTS max cap of 0.15 pF (see `notes/harden/dig_ram_sp.md`).
   - In `dig_soc_top_1k` the flop RAM takes most of the area, and causes most of the ~26k hold / repair buffers and
     of the slew problems.
-  - For a real chip, replace it with an SRAM macro (`sky130_sram_*` / OpenRAM) or DFFRAM, then harden the SoC again.
+  - For a real chip, replace it with an SRAM macro (`sky130_sram_*` / OpenRAM, e.g.
+    `sky130_sram_1kbyte_1rw1r_32x256_8`) or DFFRAM, then harden the SoC again. Use the `dig_ram_sp` layout only
+    where its area and power are acceptable.
+- **Two-clock cells (`dig_async_fifo`, `dig_pulse_sync`).**
+  - Their SDC files (`flows/dig_async_fifo.sdc`, `flows/dig_pulse_sync.sdc`) are in the sky130_ip repository, not in
+    the package. Both clocks are 20 ns and declared asynchronous, so no path between the domains is timed: the gray
+    pointers / toggle flag into the 2-FF synchronizers and the FIFO's memory read `mem[rbin] -> rdata` are not
+    checked by STA.
+  - The integrator must re-do the multi-clock and CDC constraints at the top level: declare both clocks at the
+    macro pins with their real periods, keep them in asynchronous clock groups (or false-path the crossings), and
+    set the I/O delays of each port against its own domain. Check the crossings structurally (synchronizers, gray
+    coding, the usage rules in section 5), not with STA.
+  - `dig_sync2`, `dig_reset_sync` and `dig_debounce` were hardened with the generic single-clock SDC. Their `d` /
+    `rst_n` / `din` inputs are asynchronous, so the default input delay on them is not meaningful.
+- **`dig_clk_div` `clk_out`** is a flop output that is timed as data inside the macro. If the parent clocks logic
+  with it, declare a generated clock on the macro's `clk_out` pin (`create_generated_clock -divide_by 2`, the
+  fastest ratio). Using `tick` as a clock enable avoids this.
+- **`dig_gpio` has no I/O port buffers.** With 323 ports, the port buffers made placement and routing fail, so
+  `DESIGN_REPAIR_BUFFER_INPUT_PORTS` / `DESIGN_REPAIR_BUFFER_OUTPUT_PORTS` are off: the inputs drive the internal
+  logic directly, and the outputs come straight from internal cells. It was timed with LibreLane's default port
+  driving cell and load. In the parent, drive its inputs and load its outputs moderately, or add buffers there.
+- **Pin placement.** Some layouts are pin-limited and have pins on more than two sides: `dig_gpio` on all four sides,
+  `dig_regbank` with `cfg` on N and `stat` / `stat_rd` on S, `dig_timer` with `pwm_duty` on N, `dig_soc_irqctl`
+  with `pwdata` on N. The pin sides are in each cell's intent and in `notes/harden/<cell>.md`.
 - **Clock-tree root fanout warnings.**
   - The signoff reports one max-fanout violation, on `clkbuf_0_clk` (the CTS H-tree root, clkbuf_16 driving 16
-    clock buffers), for `dig_apb_i2c_master`, `dig_apb_spi_master`, `dig_apb_wdt`, `dig_i2c_slave` and
-    `dig_spi_slave`. Its slew and cap are within limits, so these were accepted.
+    clock buffers), for `dig_apb_i2c_master`, `dig_apb_spi_master`, `dig_apb_wdt`, `dig_comms_fifo`, `dig_i2c_slave`,
+    `dig_lfsr`, `dig_spi_master`, `dig_spi_slave`, `dig_sync_fifo` and `dig_timer` (limit 10), on `clkbuf_0_wclk` for
+    `dig_async_fifo` (limit 10), and on `clkbuf_0_clk` for `dig_gpio` (limit 8). Its slew and cap are within limits,
+    so these were accepted.
   - `dig_cpu_rv32i` has 10 such warnings on clock-tree buffers (fanout 11-16), plus one max-cap warning on its
     clock root (0.26-0.31 pF vs 0.2 pF).
   - `dig_soc_top_1k` has 529, mostly CTS leaf buffers.
-- **Generic constraints**: the I/O delays and the SDC are LibreLane's defaults, not the ones of a real
-  integration. For example, the asynchronous `scl_i` / `sda_i` of `dig_i2c_slave` go through internal
-  synchronizers, so their input timing is not meaningful.
+- **Generic constraints**: the I/O delays and the SDC are LibreLane's defaults (or, for the two-clock cells and
+  `dig_ram_sp`, small edits of them), not the ones of a real integration. For example, the asynchronous
+  `scl_i` / `sda_i` of `dig_i2c_slave` go through internal synchronizers, so their input timing is not meaningful.
 - **No LEF / Liberty in the package.** To place a macro in a LibreLane top level, regenerate the LEF and the Liberty
   from the flow configs in the source repository.
 - **Fixed parameters**: each layout is for the cell's default parameters. For example, `dig_sar_ctrl` is N = 8 and
-  SAMPLE_CYCLES = 2. Other parameter values need their own hardening.
+  SAMPLE_CYCLES = 2, `dig_crc` is CRC-32, `dig_ram_sp` is 256 x 32, `dig_sync_fifo` is 8 x 16, `dig_async_fifo` is
+  WIDTH 8 / AW 4, `dig_comms_fifo` is 8 x 8, `dig_edge_detect` is WIDTH 1 with SYNC 0, `dig_sync2` is WIDTH 1,
+  `dig_reset_sync` is STAGES 2, `dig_timer` is NPWM 4, `dig_gpio` is W 32 and `dig_soc_irqctl` is NIRQ 8. Other
+  parameter values need their own hardening.
+  - The `dig_regbank` layout is `RD_REG = 0` (combinational `rdata`), so it is not suitable behind `dig_spi_slave`,
+    which needs `RD_REG = 1` (section 5). That combination needs its own hardening.
 
 ---
 
@@ -590,6 +660,10 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
   - `tb_dig_cpu_rv32i` (assembly + C self-test, 12959 cycles)
   - `tb_dig_cpu_rv32i_isa` (2101 checks with random wait states, 66691 cycles)
   - `tb_dig_soc_top` (full system, ~19.9k cycles)
+- **Hardened macros**: all 33 layouts are LibreLane-signoff clean (routing DRC 0, Magic DRC 0, KLayout DRC 0, netgen
+  LVS clean, antenna 0, 9-corner STA). The 20 cells added in 0.1.1 meet 20 ns (50 MHz) setup and hold at all 9
+  corners. After the import into this library, Undine `run_checks` gives KLayout DRC 0 and Magic DRC 0 on every
+  macro. Timing exceptions are listed in sections 6 and 7.
 - **Lint**: every RTL cell is clean in `lint_rtl` (Verilator -Wall) except `dig_soc_top`, which has the single
   `SYNCASYNCNET` false positive described above. Testbenches show only tb-style warnings (`ZERODLY` for variable
   delays, `BLKSEQ` / `PROCASSINIT`).
@@ -613,17 +687,21 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
 `sky130_dig_ip` は SKY130A (`sky130_fd_sc_hd`、PDK コミット 8afc8346a57f) 向けのデジタル IP 集で、SystemVerilog RTL で書かれています。
 
 - **内容**: RV32I CPU、APB3 ブリッジ、SPI / I2C / UART、GPIO、タイマ / PWM、WDT、FIFO、CDC、CRC / PRBS、SAR ADC コントローラ、アナログトリム用レジスタバンク、サンプル SoC (`dig_soc_top`)。
-- **導入**: `undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.0 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
+- **導入**: `undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.1 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
 - **規約**: クロックは `clk`、リセットは非同期 Low アクティブの `rst_n`、バスは APB3 (待ちなし、32 ビットアクセスのみ)。
 - **検証状況**: 56 本のテストベンチがすべて PASS (2026-11-23)。Lint は `dig_soc_top` の SYNCASYNCNET 1 件 (誤検出) を除いてクリーンです。
-- **ハード化**: 13 セルを LibreLane 3.0.17 で配置配線しました (`.oas` 同梱、`[exports]` はこの 13 セル)。いずれも DRC / LVS はクリーンです。そのほかの RTL のみのセルは `internal` 扱いですが、モジュール名でインスタンスすればそのまま使えます。
+- **ハード化**: 33 セルを LibreLane 3.0.17 で配置配線しました (`.oas` 同梱、`[exports]` はこの 33 セル)。0.1.1 で、コア、FIFO、CDC セル、ユーティリティ、`dig_regbank`、`dig_soc_irqctl`、`dig_ram_sp` の 20 セルを追加しました。いずれも DRC / LVS はクリーンで、取り込み後の Undine `run_checks` でも KLayout DRC 0 / Magic DRC 0 です。ハード化していないのは `dig_soc_top` (RAM 4 KiB) だけで、`internal` 扱いですが、モジュール名でインスタンスすればそのまま使えます (1 KiB 版の `dig_soc_top_1k` はハード化済み)。
 - **タイミング**:
+  - 0.1.1 で追加した 20 セルは、9 コーナすべてで 20 ns (50 MHz) を満たします。
   - `dig_cpu_rv32i` が 20 ns を満たすのは tt / ff だけです。ss 100C では約 24 ns が必要です。
   - `dig_soc_top_1k` (RAM 1 KiB) はクロックを 35 ns に緩めています。
   - 数セルで、CTS ルートバッファのファンアウト警告を許容しています。
-- **未実施**: ハード化していないセルの面積は、Yosys による配置配線前の見積もりです。LEF / Liberty はパッケージに含みません。
+  - 2 クロックのセル (`dig_async_fifo`、`dig_pulse_sync`) は、両クロックを非同期グループにした専用 SDC (`flows/` 内、パッケージ外) で STA しています。マルチクロック / CDC の制約は、統合する側でトップレベルに合わせて作り直してください。
+  - `dig_gpio` は 323 ピンのため入出力ポートバッファを入れていません。
+- **未実施**: `dig_soc_top` (4 KiB) の面積は、Yosys による配置配線前の見積もりです。LEF / Liberty はパッケージに含みません。
 - **注意点**:
-  - `dig_ram_sp` はフリップフロップによるモデルです。実チップでは SRAM マクロか DFFRAM に置き換えてください。
+  - `dig_ram_sp` はフリップフロップによる RAM です。256 x 32 のレイアウト (0.88 x 0.89 mm、42 mW) はクリーンですが、実チップでは SRAM マクロか DFFRAM に置き換えてください。
+  - レイアウトはデフォルトパラメータ用です。`dig_regbank` のレイアウトは `RD_REG = 0` なので、`dig_spi_slave` の後ろには使えません。
   - `dig_spi_slave` の後ろに `dig_regbank` を置くときは `RD_REG = 1` が必須です (先読みのため N+3 回読み出します)。
   - I2C の Fast-mode は 50 MHz で約 360 kHz が上限です。
   - CPU に乗除算はなく、UART にパリティはありません。

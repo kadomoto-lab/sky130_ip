@@ -1,0 +1,75 @@
+{
+  "id": "cs-f391ec",
+  "project": "sky130_ip",
+  "title": "Harden dig_ram_sp",
+  "reason": "LibreLane hardening of the flop-based single-port RAM (256x32) for sky130_dig_ip",
+  "actor": "agent:undine-cli/harden-dig_ram_sp",
+  "created": "2026-11-29T11:47:54+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-f391ec",
+  "baseline": "sky130_ip~cs-f391ec~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-f391ec",
+    "base": "3cdef22b7efa0c971bd1813c6692e8bfd640f039",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "7acf1a1232876bdb975c86ad3f34ff203dac9a53",
+    "ref": "refs/undine/changesets/sky130_ip/cs-f391ec",
+    "commits": 2
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_ram_sp",
+      "project": "sky130_ip~cs-f391ec",
+      "reused": true,
+      "job": "20261129-134708-000b"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_ram_sp",
+      "project": "sky130_ip~cs-f391ec",
+      "reused": true,
+      "job": "20261129-134709-0000"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:07:10+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_ram_sp.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_ram_sp.intent.yaml",
+      "libs/sky130_dig_ip/dig_ram_sp.oas"
+    ],
+    "tip": "7acf1a1232876bdb975c86ad3f34ff203dac9a53"
+  },
+  "evidence": {
+    "path": "changesets/cs-f391ec/evidence",
+    "captured": "2026-11-29T14:07:03+0900",
+    "jobs": 14,
+    "bytes": 33513419086
+  }
+}

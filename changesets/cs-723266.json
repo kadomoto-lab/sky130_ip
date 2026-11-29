@@ -1,0 +1,75 @@
+{
+  "id": "cs-723266",
+  "project": "sky130_ip",
+  "title": "Harden dig_regbank",
+  "reason": "",
+  "actor": "agent:undine-cli/harden-dig_regbank",
+  "created": "2026-11-29T11:43:26+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-723266",
+  "baseline": "sky130_ip~cs-723266~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-723266",
+    "base": "aa161f354d4ece0104524481709c55604cb424ad",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "55d198cbaad345f9fe6cd6ce2daa87623863131f",
+    "ref": "refs/undine/changesets/sky130_ip/cs-723266",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_regbank",
+      "project": "sky130_ip~cs-723266",
+      "reused": false,
+      "job": "20261129-121744-001c"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_regbank",
+      "project": "sky130_ip~cs-723266",
+      "reused": false,
+      "job": "20261129-121744-0020"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:06:31+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_regbank.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_regbank.intent.yaml",
+      "libs/sky130_dig_ip/dig_regbank.oas"
+    ],
+    "tip": "55d198cbaad345f9fe6cd6ce2daa87623863131f"
+  },
+  "evidence": {
+    "path": "changesets/cs-723266/evidence",
+    "captured": "2026-11-29T14:06:29+0900",
+    "jobs": 14,
+    "bytes": 1658265356
+  }
+}

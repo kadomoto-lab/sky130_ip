@@ -1,0 +1,75 @@
+{
+  "id": "cs-c18c64",
+  "project": "sky130_ip",
+  "title": "Harden dig_edge_detect",
+  "reason": "LibreLane hardening of dig_edge_detect (RTL-only cell)",
+  "actor": "agent:undine-cli/harden-dig_edge_detect",
+  "created": "2026-11-29T11:44:48+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-c18c64",
+  "baseline": "sky130_ip~cs-c18c64~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-c18c64",
+    "base": "a17d38fdb9e61335637c6d7aed85797464c8db9f",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "c1a09693cbbca9b0608eb62e2cee6eb944eba699",
+    "ref": "refs/undine/changesets/sky130_ip/cs-c18c64",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_edge_detect",
+      "project": "sky130_ip~cs-c18c64",
+      "reused": false,
+      "job": "20261129-121903-000a"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_edge_detect",
+      "project": "sky130_ip~cs-c18c64",
+      "reused": false,
+      "job": "20261129-121903-0012"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:05:59+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_edge_detect.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_edge_detect.intent.yaml",
+      "libs/sky130_dig_ip/dig_edge_detect.oas"
+    ],
+    "tip": "c1a09693cbbca9b0608eb62e2cee6eb944eba699"
+  },
+  "evidence": {
+    "path": "changesets/cs-c18c64/evidence",
+    "captured": "2026-11-29T14:05:57+0900",
+    "jobs": 6,
+    "bytes": 132584027
+  }
+}

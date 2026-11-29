@@ -1,0 +1,75 @@
+{
+  "id": "cs-4f1b07",
+  "project": "sky130_ip",
+  "title": "Harden dig_wdt",
+  "reason": "LibreLane hardening of the watchdog core dig_wdt (RTL-only cell) to the sky130_dig_ip signoff bar",
+  "actor": "agent:undine-cli/harden-dig_wdt",
+  "created": "2026-11-29T11:44:49+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-4f1b07",
+  "baseline": "sky130_ip~cs-4f1b07~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-4f1b07",
+    "base": "1807169a0b32c27c4bdea56e26f3aa525e200d0c",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "6420fe98d67338a94c9ca0affb2e0a93f346f5e4",
+    "ref": "refs/undine/changesets/sky130_ip/cs-4f1b07",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_wdt",
+      "project": "sky130_ip~cs-4f1b07",
+      "reused": false,
+      "job": "20261129-121624-000c"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_wdt",
+      "project": "sky130_ip~cs-4f1b07",
+      "reused": false,
+      "job": "20261129-121624-0013"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:06:26+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_wdt.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_wdt.intent.yaml",
+      "libs/sky130_dig_ip/dig_wdt.oas"
+    ],
+    "tip": "6420fe98d67338a94c9ca0affb2e0a93f346f5e4"
+  },
+  "evidence": {
+    "path": "changesets/cs-4f1b07/evidence",
+    "captured": "2026-11-29T14:06:23+0900",
+    "jobs": 10,
+    "bytes": 736905616
+  }
+}

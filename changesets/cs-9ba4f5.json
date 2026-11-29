@@ -1,0 +1,75 @@
+{
+  "id": "cs-9ba4f5",
+  "project": "sky130_ip",
+  "title": "Harden dig_sync_fifo",
+  "reason": "LibreLane hardening of the RTL-only dig_sync_fifo to the signoff bar",
+  "actor": "agent:undine-cli/harden-dig_sync_fifo",
+  "created": "2026-11-29T11:47:05+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-9ba4f5",
+  "baseline": "sky130_ip~cs-9ba4f5~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-9ba4f5",
+    "base": "633920266b1209667744f50849eb27c36dc75659",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "db9af44398582d8919db97c26fcc3ad19ed10254",
+    "ref": "refs/undine/changesets/sky130_ip/cs-9ba4f5",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_sync_fifo",
+      "project": "sky130_ip~cs-9ba4f5",
+      "reused": false,
+      "job": "20261129-121634-002c"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_sync_fifo",
+      "project": "sky130_ip~cs-9ba4f5",
+      "reused": false,
+      "job": "20261129-121634-003b"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:06:53+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_sync_fifo.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_sync_fifo.intent.yaml",
+      "libs/sky130_dig_ip/dig_sync_fifo.oas"
+    ],
+    "tip": "db9af44398582d8919db97c26fcc3ad19ed10254"
+  },
+  "evidence": {
+    "path": "changesets/cs-9ba4f5/evidence",
+    "captured": "2026-11-29T14:06:51+0900",
+    "jobs": 9,
+    "bytes": 943663964
+  }
+}

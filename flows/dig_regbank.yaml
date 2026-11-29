@@ -1,0 +1,36 @@
+target: librelane
+top:
+  lib: sky130_dig_ip
+  cell: dig_regbank
+clock:
+  port: clk
+  period_ns: 20.0
+floorplan:
+  die_area_um:
+  - 0.0
+  - 0.0
+  - 145.0
+  - 145.0
+variables:
+  FP_PDN_MULTILAYER: false
+  RT_MAX_LAYER: met4
+  FP_PDN_VPITCH: 50
+  FP_PDN_VOFFSET: 10
+  FP_PDN_VWIDTH: 1.6
+  PL_TARGET_DENSITY_PCT: 55
+  RUN_POST_GRT_DESIGN_REPAIR: true
+  MAX_FANOUT_CONSTRAINT: 8
+  CTS_SINK_CLUSTERING_SIZE: 8
+  CTS_SINK_CLUSTERING_MAX_DIAMETER: 40
+  EXTRA_EXCLUDED_CELLS:
+  - sky130_fd_sc_hd__clkdlybuf4s*
+  DESIGN_REPAIR_MAX_SLEW_PCT: 60
+  GRT_DESIGN_REPAIR_MAX_SLEW_PCT: 60
+  RSZ_CORNERS:
+  - nom_tt_025C_1v80
+  - max_ss_100C_1v60
+  - min_ff_n40C_1v95
+  - nom_ff_n40C_1v95
+  - max_ff_n40C_1v95
+  DRT_THREADS: 8
+  ROUTING_CORES: 8

@@ -1,0 +1,76 @@
+{
+  "id": "cs-634838",
+  "project": "sky130_ip",
+  "title": "Harden dig_crc",
+  "reason": "LibreLane hardening of RTL cell dig_crc",
+  "actor": "agent:undine-cli/harden-dig_crc",
+  "created": "2026-11-29T11:45:40+0900",
+  "status": "applied",
+  "preview": "sky130_ip~cs-634838",
+  "baseline": "sky130_ip~cs-634838~base",
+  "libs": [
+    "sky130_ana_ip",
+    "sky130_dig_ip"
+  ],
+  "git": {
+    "branch": "undine/sky130_ip/cs-634838",
+    "base": "cf9bcb0525bc6ae1c8dd8838587e87fb753b8b5e",
+    "head": "7717ec56628394430fc119f544aced50f6a36890",
+    "prefix": "",
+    "base_seq": {
+      "sky130_ana_ip": 21746,
+      "sky130_dig_ip": 253,
+      "zz_pilot": 21
+    },
+    "tip": "f5af3c0d271566f0019eb062fe3be7a27fd6fefb",
+    "ref": "refs/undine/changesets/sky130_ip/cs-634838",
+    "commits": 1
+  },
+  "base": {
+    "sky130_ana_ip": {},
+    "sky130_dig_ip": {}
+  },
+  "verify": [
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "klayout",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_crc",
+      "project": "sky130_ip~cs-634838",
+      "reused": false,
+      "job": "20261129-121241-001f"
+    },
+    {
+      "side": "work",
+      "kind": "drc",
+      "checker": "magic",
+      "lib": "sky130_dig_ip",
+      "cell": "dig_crc",
+      "project": "sky130_ip~cs-634838",
+      "reused": false,
+      "job": "20261129-121241-0026"
+    }
+  ],
+  "applied": {
+    "t": "2026-11-29T14:06:17+0900",
+    "by": "user",
+    "commit": null,
+    "uncommitted": true,
+    "why": "changes",
+    "paths": [
+      "flows/dig_crc.yaml",
+      "history/sky130_dig_ip.jsonl",
+      "libs/sky130_dig_ip/dig_crc.intent.yaml",
+      "libs/sky130_dig_ip/dig_crc.oas",
+      "libs/sky130_dig_ip/sky130_fd_sc_hd__xor2_1.oas"
+    ],
+    "tip": "f5af3c0d271566f0019eb062fe3be7a27fd6fefb"
+  },
+  "evidence": {
+    "path": "changesets/cs-634838/evidence",
+    "captured": "2026-11-29T14:06:15+0900",
+    "jobs": 7,
+    "bytes": 306839538
+  }
+}

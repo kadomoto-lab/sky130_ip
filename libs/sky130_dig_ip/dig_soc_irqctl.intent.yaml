@@ -1,28 +1,48 @@
 version: 1
-notes: |
-  dig_soc_irqctl: tiny interrupt status / mask block with an APB3 slave, used by
-  dig_soc_top to combine the peripheral interrupts into the single CPU external
-  interrupt (dig_cpu_rv32i irq, mcause 0x8000000B).
-
-  Register map (byte offsets, 32-bit registers, zero wait states, pslverr = 0):
-    0x00 STATUS  RO  [NIRQ-1:0] raw (level) interrupt inputs irq_in
-    0x04 ENABLE  R/W [NIRQ-1:0] mask, reset all ones (irq = OR of all inputs)
-    0x08 PENDING RO  [NIRQ-1:0] STATUS & ENABLE
-    0x0C SWI     R/W [0] software interrupt (sets irq while 1)
-    unmapped offsets read 0, writes ignored.
-  irq = |(STATUS & ENABLE) | SWI (combinational, level). Clear the source in the
-  peripheral (its W1C status register), not here. Parameter NIRQ (1..32, default 8).
-  Test: tb_dig_soc_irqctl (PASS). Lint clean.
+notes: "dig_soc_irqctl: tiny interrupt status / mask block with an APB3 slave, used by\ndig_soc_top to combine the peripheral\
+  \ interrupts into the single CPU external\ninterrupt (dig_cpu_rv32i irq, mcause 0x8000000B).\n\nRegister map (byte offsets,\
+  \ 32-bit registers, zero wait states, pslverr = 0):\n  0x00 STATUS  RO  [NIRQ-1:0] raw (level) interrupt inputs irq_in\n\
+  \  0x04 ENABLE  R/W [NIRQ-1:0] mask, reset all ones (irq = OR of all inputs)\n  0x08 PENDING RO  [NIRQ-1:0] STATUS & ENABLE\n\
+  \  0x0C SWI     R/W [0] software interrupt (sets irq while 1)\n  unmapped offsets read 0, writes ignored.\nirq = |(STATUS\
+  \ & ENABLE) | SWI (combinational, level). Clear the source in the\nperipheral (its W1C status register), not here. Parameter\
+  \ NIRQ (1..32, default 8).\nTest: tb_dig_soc_irqctl (PASS). Lint clean.\n"
 ports:
-  clk: {kind: clock, side: W}
-  rst_n: {kind: signal_in, side: W}
-  psel: {kind: signal_in, side: W}
-  penable: {kind: signal_in, side: W}
-  pwrite: {kind: signal_in, side: W}
-  paddr: {kind: signal_in, side: W}
-  pwdata: {kind: signal_in, side: W}
-  prdata: {kind: signal_out, side: E}
-  pready: {kind: signal_out, side: E}
-  pslverr: {kind: signal_out, side: E}
-  irq_in: {kind: signal_in, side: W}
-  irq: {kind: signal_out, side: E}
+  clk:
+    kind: clock
+    side: W
+  rst_n:
+    kind: signal_in
+    side: W
+  psel:
+    kind: signal_in
+    side: W
+  penable:
+    kind: signal_in
+    side: W
+  pwrite:
+    kind: signal_in
+    side: W
+  paddr:
+    kind: signal_in
+    side: W
+  pwdata:
+    kind: signal_in
+    side: N
+  prdata:
+    kind: signal_out
+    side: E
+  pready:
+    kind: signal_out
+    side: E
+  pslverr:
+    kind: signal_out
+    side: E
+  irq_in:
+    kind: signal_in
+    side: W
+  irq:
+    kind: signal_out
+    side: E
+supplies:
+  VPWR: supply
+  VGND: ground
