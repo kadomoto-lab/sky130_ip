@@ -7,3 +7,5 @@
 /changesets/requests.jsonl
 /changesets/requests/
 __pycache__/
+/CONVENTIONS.md
+/history/

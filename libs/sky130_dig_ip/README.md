@@ -6,7 +6,7 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 
 | | |
 |---|---|
-| Package | `sky130_dig_ip` 0.1.2, Apache-2.0 |
+| Package | `sky130_dig_ip` 0.1.3, Apache-2.0 |
 | PDK | SKY130A, standard cells `sky130_fd_sc_hd`, PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`) |
 | Language | Verilog-2005-compatible SystemVerilog subset that both Yosys and Verilator accept. One module per file, named like the file; no `include`, no `$readmem` in synthesizable cells |
 | Sibling package | `sky130_ana_ip` (analog `ana_*` cells, same repository, `libs/sky130_ana_ip`) |
@@ -26,6 +26,9 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 - **`dig_ram_sp` is a flop RAM**: it synthesizes to flip-flops. Its layout (256 x 32, 0.88 x 0.89 mm, 42 mW) is
   clean, but in a real chip use an SRAM macro (`sky130_sram_macros` / OpenRAM) or DFFRAM.
 
+**Changes in 0.1.3**: the first public release, from https://github.com/kadomoto-lab/sky130_ip and the default
+package index. The cells are those of 0.1.2; only the manifest's `repository` changed.
+
 **Changes in 0.1.2**: every hardened macro now has a symbol (`<cell>.sym`), so it can be placed in a schematic.
 The 30 macros with at most 3000 standard cells also ship a gate-level schematic (`<cell>.sch`, drawn from the
 LibreLane netlist with the PDK's `sky130_stdcells` symbols), and Undine's own LVS matches all 30 against their layouts.
@@ -40,13 +43,14 @@ The three large macros (`dig_ram_sp`, `dig_cpu_rv32i`, `dig_soc_top_1k`) have a 
 
 ```sh
 # from the Undine checkout (pixi environment)
-pixi run python -m undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.2 --subdir libs/sky130_dig_ip
-# once the package is published in a package index:
+# from the default package index (kadomoto-lab/undine-index):
 pixi run python -m undine pkg add <project> sky130_dig_ip
+# or straight from git:
+pixi run python -m undine lib add <project> sky130_dig_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_dig_ip-v0.1.3 --subdir libs/sky130_dig_ip
 ```
 
 The repository holds two packages (`sky130_ana_ip` and `sky130_dig_ip`), so Undine names the release tag
-`<name>-v<version>`: this release is `sky130_dig_ip-v0.1.2`, not `v0.1.2`.
+`<name>-v<version>`: this release is `sky130_dig_ip-v0.1.3`, not `v0.1.3`.
 
 The cells are RTL modules. To use one, instantiate it by module name in your own `.sv`. Undine's `lint_rtl` and
 `run_rtl_sim` read the dependency's RTL automatically, so you don't copy any files. Wrapper cells instantiate their
@@ -707,7 +711,7 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
 `sky130_dig_ip` は SKY130A (`sky130_fd_sc_hd`、PDK コミット 8afc8346a57f) 向けのデジタル IP 集で、SystemVerilog RTL で書かれています。
 
 - **内容**: RV32I CPU、APB3 ブリッジ、SPI / I2C / UART、GPIO、タイマ / PWM、WDT、FIFO、CDC、CRC / PRBS、SAR ADC コントローラ、アナログトリム用レジスタバンク、サンプル SoC (`dig_soc_top`)。
-- **導入**: `undine lib add <project> sky130_dig_ip <git-url> --rev sky130_dig_ip-v0.1.2 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
+- **導入**: `undine pkg add <project> sky130_dig_ip` (標準のパッケージインデックスから) または `undine lib add <project> sky130_dig_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_dig_ip-v0.1.3 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
 - **規約**: クロックは `clk`、リセットは非同期 Low アクティブの `rst_n`、バスは APB3 (待ちなし、32 ビットアクセスのみ)。
 - **検証状況**: 56 本のテストベンチがすべて PASS (2026-11-23)。Lint は `dig_soc_top` の SYNCASYNCNET 1 件 (誤検出) を除いてクリーンです。
 - **ハード化**: 33 セルを LibreLane 3.0.17 で配置配線しました (`.oas` 同梱、`[exports]` はこの 33 セル)。0.1.1 で、コア、FIFO、CDC セル、ユーティリティ、`dig_regbank`、`dig_soc_irqctl`、`dig_ram_sp` の 20 セルを追加しました。いずれも DRC / LVS はクリーンで、取り込み後の Undine `run_checks` でも KLayout DRC 0 / Magic DRC 0 です。ハード化していないのは `dig_soc_top` (RAM 4 KiB) だけで、`internal` 扱いですが、モジュール名でインスタンスすればそのまま使えます (1 KiB 版の `dig_soc_top_1k` はハード化済み)。

@@ -1,9 +1,9 @@
 [package]
 name = "sky130_ana_ip"
-version = "0.1.0"
+version = "0.1.1"
 description = "SKY130 analog building blocks: bandgap, LDO, POR, bias, OTAs, comparators, switches / mux, level shifters, oscillators, VCO / PFD / charge pump, R-2R and C-DAC, sample-and-hold, temperature sensor (schematics, specs and DRC/LVS-clean layouts)"
 license = "Apache-2.0"
-repository = "/home/kadomoto/undine-projects/sky130_ip"
+repository = "https://github.com/kadomoto-lab/sky130_ip.git"
 
 [pdk]
 family = "sky130"

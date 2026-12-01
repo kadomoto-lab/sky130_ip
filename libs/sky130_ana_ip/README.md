@@ -15,7 +15,8 @@ Each of the 28 `ana_*` cells ships with:
 
 | | |
 |---|---|
-| Package | `sky130_ana_ip` 0.1.0, Apache-2.0 |
+| Package | `sky130_ana_ip` 0.1.1, Apache-2.0 |
+| Changes in 0.1.1 | The first public release, from https://github.com/kadomoto-lab/sky130_ip and the default package index. The cells are those of 0.1.0; only the manifest's `repository` changed |
 | PDK | SKY130A, primitives `sky130_fd_pr`. Drawn and checked on PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`), the only commit the manifest accepts |
 | Supplies | 1.8 V core (1.6..2.0 V for most cells). `ana_level_up` also uses VDDH 3.3 V, and `ana_ldo` runs from VIN 3.0..3.6 V |
 | Temperature | Specs at -40 / 27 / 125 C where the intent lists those temperatures, otherwise at 27 C |
@@ -28,9 +29,10 @@ Each of the 28 `ana_*` cells ships with:
 ```sh
 # from the Undine checkout (pixi environment)
 # the repository holds two packages (sky130_ana_ip, sky130_dig_ip), so the release tag is <name>-v<version>
-pixi run python -m undine lib add <project> sky130_ana_ip <git-url> --rev sky130_ana_ip-v0.1.0 --subdir libs/sky130_ana_ip
-# once the package is published in a package index:
+# from the default package index (kadomoto-lab/undine-index):
 pixi run python -m undine pkg add <project> sky130_ana_ip
+# or straight from git:
+pixi run python -m undine lib add <project> sky130_ana_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_ana_ip-v0.1.1 --subdir libs/sky130_ana_ip
 ```
 
 To use a cell, place its symbol in your schematic as `sky130_ana_ip/<cell>.sym`. In a layout, place the cell by name.

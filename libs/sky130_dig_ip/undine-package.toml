@@ -1,9 +1,9 @@
 [package]
 name = "sky130_dig_ip"
-version = "0.1.2"
+version = "0.1.3"
 description = "SKY130 digital building blocks: RV32I CPU, APB bridge, SPI/I2C/UART, GPIO, timer/PWM, WDT, FIFOs, CDC, CRC/LFSR, SAR ADC controller, example SoC; 33 cells hardened with LibreLane"
 license = "Apache-2.0"
-repository = "/home/kadomoto/undine-projects/sky130_ip"
+repository = "https://github.com/kadomoto-lab/sky130_ip.git"
 
 [pdk]
 family = "sky130"
