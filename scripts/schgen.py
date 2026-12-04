@@ -4,7 +4,11 @@ Every instance pin gets a net label (devices/lab_pin.sym) at the pin's exact pos
 drawn (Xschem's own netlister and Undine both see it) without hand-routing wires. Ports are ipin / opin / iopin
 symbols whose `lab` is the net name. Undine reads the drawing back into <cell>.netlist.yaml when it sees the file.
 
-    import sys; sys.path.insert(0, "<project>/scripts"); from schgen import Sch, write_symbol
+Cells are written in Undine's cell folders (project format 4): libs/<lib>/<cell>/<cell>.sch, .sym, .intent.yaml, and
+a cell of a project library is placed by its folder path, `<lib>/<cell>/<cell>.sym` (sym_ref). PDK and device symbols
+keep their flat references (sky130_fd_pr/nfet_01v8.sym, devices/ipin.sym).
+
+    import sys; sys.path.insert(0, "<project>/scripts"); from schgen import Sch, sym_ref, write_symbol
 
     s = Sch("ana_ota5t", libdir)                        # libdir: the library folder (libs/<lib>)
     s.port("VDD", "iopin"); s.port("INP", "ipin"); s.port("OUT", "opin")
@@ -12,9 +16,9 @@ symbols whose `lab` is the net name. Undine reads the drawing back into <cell>.n
     s.pfet("M3", d="x", g="x", s="VDD", b="VDD", W=4, L=1, nf=2)
     s.inst("sky130_fd_pr/res_xhigh_po_0p35.sym", "R1", {"P": "a", "M": "b", "B": "VSS"},
            L="10", model="res_xhigh_po_0p35", spiceprefix="X", mult="1")
-    s.inst("sky130_ana_ip/ana_ota5t.sym", "X1", {...})  # a cell of a library (by its symbol)
+    s.inst(sym_ref("sky130_ana_ip", "ana_ota5t"), "X1", {...})  # a library cell: <lib>/<cell>/<cell>.sym
     s.code("s1", ".param x=1")                          # a code_shown block (testbenches)
-    s.write()                                           # writes <libdir>/<cell>.sch
+    s.write()                                           # writes <libdir>/<cell>/<cell>.sch
     write_symbol(libdir, "ana_ota5t", s.ports, sides={"VDD": "N", "VSS": "S"})
 
 Unknown symbol pins are an error (so a typo does not leave a pin floating); pins left out of `pins` are an error
@@ -35,6 +39,25 @@ from undine.schematics import xschem  # noqa: E402
 from undine.schematics.schematic import sym_pins  # noqa: E402
 from undine.schematics.xschem import XComp, XFile, XText  # noqa: E402
 
+try:  # Undine with cell folders (project format 4)
+    from undine.store.cellpath import cell_file, sym_ref  # noqa: E402,F401
+except ImportError:  # an older Undine checkout (UNDINE_SRC): the same paths, for this project's plain cell names
+    def cell_file(lib_path: Path, cell: str, suffix: str) -> Path:
+        """lib_path/<cell>/<cell><suffix>, as undine.store.cellpath.cell_file."""
+        return Path(lib_path) / cell / f"{cell}{suffix}"
+
+    def sym_ref(lib: str, cell: str) -> str:
+        """'<lib>/<cell>/<cell>.sym', as undine.store.cellpath.sym_ref."""
+        return f"{lib}/{cell}/{cell}.sym"
+
+
+def write_cell_file(lib_path: Path | str, cell: str, suffix: str, text: str) -> Path:
+    """Write the view `suffix` of `cell` into its cell folder (made when missing); the path written."""
+    path = cell_file(Path(lib_path), cell, suffix)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+    return path
+
 VERSION = "xschem version=3.4.5 file_version=1.2\n"
 
 
@@ -48,6 +71,7 @@ def _pdk_xschem() -> Path:
 
 def _xschem_lib() -> Path:
     for c in [_UNDINE.parent / ".pixi/envs/default/share/xschem/xschem_library",
+              Path(sys.prefix) / "share/xschem/xschem_library",            # the pixi environment running this
               Path("/usr/share/xschem/xschem_library"), Path("/usr/local/share/xschem/xschem_library")]:
         if (c / "devices").is_dir():
             return c
@@ -61,6 +85,11 @@ def search_paths(libdir: Path) -> list[Path]:
     if (proj / ".undine/deps").is_dir():
         paths.append(proj / ".undine/deps")
     return paths
+
+
+def _project_libs(libdir: Path) -> set[Path]:
+    """The library folders next to `libdir` (libs/*): the ones whose cells are placed by their folder path."""
+    return {p.resolve() for p in Path(libdir).parent.iterdir() if p.is_dir()}
 
 
 FET_DEFAULT = dict(nf="1", ad="'int((nf+1)/2) * W/nf * 0.29'", pd="'2*int((nf+1)/2) * (W/nf + 0.29)'",
@@ -86,6 +115,10 @@ class Sch:
         self.ports.append((name, kind))
 
     def inst(self, sym: str, name: str, pins: dict[str, str], allow_open: bool = False, **props) -> None:
+        parts = sym.split("/")
+        if len(parts) == 2 and (self.libdir.parent / parts[0]).resolve() in _project_libs(self.libdir):
+            raise SystemExit(f"schgen: {self.cell}/{name}: {sym} is the flat reference of the layout before cell "
+                             f"folders; place the cell as {sym_ref(parts[0], parts[1][:-4])} (sym_ref)")
         if "as_" in props:
             props["as"] = props.pop("as_")
         self.items.append((sym, name, dict(pins), {k: str(v) for k, v in props.items()}, allow_open))
@@ -155,9 +188,7 @@ class Sch:
         return f
 
     def write(self) -> Path:
-        path = self.libdir / f"{self.cell}.sch"
-        path.write_text(xschem.dump(self.build()))
-        return path
+        return write_cell_file(self.libdir, self.cell, ".sch", xschem.dump(self.build()))
 
 
 def write_symbol(libdir: Path | str, cell: str, ports: list[tuple[str, str]],
@@ -166,6 +197,4 @@ def write_symbol(libdir: Path | str, cell: str, ports: list[tuple[str, str]],
     f = xschem.make_symbol(ports, sides)
     if extra_props:
         f.global_props.update(extra_props)
-    path = Path(libdir) / f"{cell}.sym"
-    path.write_text(xschem.dump(f))
-    return path
+    return write_cell_file(libdir, cell, ".sym", xschem.dump(f))

@@ -1,0 +1,117 @@
+version: 1
+ports: []
+instances:
+  Vd16:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.6'}
+    pins: {p: VD16, m: '0'}
+  CL16:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 100f}
+    pins: {p: C16, m: '0'}
+  Ve16:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 5e-07 0 5.01e-07 1.6)}
+    pins: {p: E16, m: '0'}
+  x16:
+    symbol: sky130_ana_ip/ana_relax_osc/ana_relax_osc.sym
+    props: {}
+    pins: {VDD: VD16, VSS: '0', EN: E16, CLK: C16}
+  Vd17:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.7'}
+    pins: {p: VD17, m: '0'}
+  CL17:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 100f}
+    pins: {p: C17, m: '0'}
+  Ve17:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 5e-07 0 5.01e-07 1.7)}
+    pins: {p: E17, m: '0'}
+  x17:
+    symbol: sky130_ana_ip/ana_relax_osc/ana_relax_osc.sym
+    props: {}
+    pins: {VDD: VD17, VSS: '0', EN: E17, CLK: C17}
+  Vd18:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VD18, m: '0'}
+  CL18:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 100f}
+    pins: {p: C18, m: '0'}
+  Ve18:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 5e-07 0 5.01e-07 1.8)}
+    pins: {p: E18, m: '0'}
+  x18:
+    symbol: sky130_ana_ip/ana_relax_osc/ana_relax_osc.sym
+    props: {}
+    pins: {VDD: VD18, VSS: '0', EN: E18, CLK: C18}
+  Vd19:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.9'}
+    pins: {p: VD19, m: '0'}
+  CL19:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 100f}
+    pins: {p: C19, m: '0'}
+  Ve19:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 5e-07 0 5.01e-07 1.9)}
+    pins: {p: E19, m: '0'}
+  x19:
+    symbol: sky130_ana_ip/ana_relax_osc/ana_relax_osc.sym
+    props: {}
+    pins: {VDD: VD19, VSS: '0', EN: E19, CLK: C19}
+  Vd20:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '2.0'}
+    pins: {p: VD20, m: '0'}
+  CL20:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 100f}
+    pins: {p: C20, m: '0'}
+  Ve20:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 5e-07 0 5.01e-07 2)}
+    pins: {p: E20, m: '0'}
+  x20:
+    symbol: sky130_ana_ip/ana_relax_osc/ana_relax_osc.sym
+    props: {}
+    pins: {VDD: VD20, VSS: '0', EN: E20, CLK: C20}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 1n 12u
+
+      .meas tran tp16 TRIG v(C16) VAL=0.8 RISE=1 TD=3u TARG v(C16) VAL=0.8 RISE=11 TD=3u
+
+      .meas tran th16 TRIG v(C16) VAL=0.8 RISE=1 TD=3u TARG v(C16) VAL=0.8 FALL=1 TD=3u
+
+      .meas tran id16 AVG i(Vd16) FROM=3u TO=11u
+
+      .meas tran tp17 TRIG v(C17) VAL=0.85 RISE=1 TD=3u TARG v(C17) VAL=0.85 RISE=11 TD=3u
+
+      .meas tran th17 TRIG v(C17) VAL=0.85 RISE=1 TD=3u TARG v(C17) VAL=0.85 FALL=1 TD=3u
+
+      .meas tran id17 AVG i(Vd17) FROM=3u TO=11u
+
+      .meas tran tp18 TRIG v(C18) VAL=0.9 RISE=1 TD=3u TARG v(C18) VAL=0.9 RISE=11 TD=3u
+
+      .meas tran th18 TRIG v(C18) VAL=0.9 RISE=1 TD=3u TARG v(C18) VAL=0.9 FALL=1 TD=3u
+
+      .meas tran id18 AVG i(Vd18) FROM=3u TO=11u
+
+      .meas tran tp19 TRIG v(C19) VAL=0.95 RISE=1 TD=3u TARG v(C19) VAL=0.95 RISE=11 TD=3u
+
+      .meas tran th19 TRIG v(C19) VAL=0.95 RISE=1 TD=3u TARG v(C19) VAL=0.95 FALL=1 TD=3u
+
+      .meas tran id19 AVG i(Vd19) FROM=3u TO=11u
+
+      .meas tran tp20 TRIG v(C20) VAL=1 RISE=1 TD=3u TARG v(C20) VAL=1 RISE=11 TD=3u
+
+      .meas tran th20 TRIG v(C20) VAL=1 RISE=1 TD=3u TARG v(C20) VAL=1 FALL=1 TD=3u
+
+      .meas tran id20 AVG i(Vd20) FROM=3u TO=11u'}

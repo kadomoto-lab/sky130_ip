@@ -13,7 +13,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from schgen import Sch  # noqa: E402
+from schgen import Sch, sym_ref, write_cell_file  # noqa: E402
 
 LIB = HERE.parent / "libs" / "sky130_ana_ip"
 LIBNAME = "sky130_ana_ip"
@@ -45,7 +45,7 @@ class Tb(Sch):
         self.inst("devices/bsource.sym", name, {"p": p, "m": m}, VAR="V", FUNC=value)
 
     def dut(self, cell, name, pins):
-        self.inst(f"{LIBNAME}/{cell}.sym", name, pins)
+        self.inst(sym_ref(LIBNAME, cell), name, pins)
 
 
 def intent(cell, notes, items):
@@ -61,7 +61,7 @@ def intent(cell, notes, items):
     class NoAlias(yaml.SafeDumper):
         def ignore_aliases(self, data):
             return True
-    (LIB / f"{cell}.intent.yaml").write_text(yaml.dump(doc, Dumper=NoAlias, sort_keys=False, width=110))
+    write_cell_file(LIB, cell, ".intent.yaml", yaml.dump(doc, Dumper=NoAlias, sort_keys=False, width=110))
 
 
 def pwl(points):

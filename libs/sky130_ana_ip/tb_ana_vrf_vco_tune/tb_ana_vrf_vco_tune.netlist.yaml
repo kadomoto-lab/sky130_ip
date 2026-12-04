@@ -1,0 +1,174 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vc0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: VC0, m: '0'}
+  CL0:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O0, m: '0'}
+  x0:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC0, OUT: O0, VSS: '0'}
+  Vc1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.3'}
+    pins: {p: VC1, m: '0'}
+  CL1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O1, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC1, OUT: O1, VSS: '0'}
+  Vc2:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.6'}
+    pins: {p: VC2, m: '0'}
+  CL2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O2, m: '0'}
+  x2:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC2, OUT: O2, VSS: '0'}
+  Vc3:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.8'}
+    pins: {p: VC3, m: '0'}
+  CL3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O3, m: '0'}
+  x3:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC3, OUT: O3, VSS: '0'}
+  Vc4:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: VC4, m: '0'}
+  CL4:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O4, m: '0'}
+  x4:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC4, OUT: O4, VSS: '0'}
+  Vc5:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.0'}
+    pins: {p: VC5, m: '0'}
+  CL5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O5, m: '0'}
+  x5:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC5, OUT: O5, VSS: '0'}
+  Vc6:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.1'}
+    pins: {p: VC6, m: '0'}
+  CL6:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O6, m: '0'}
+  x6:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC6, OUT: O6, VSS: '0'}
+  Vc7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.2'}
+    pins: {p: VC7, m: '0'}
+  CL7:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O7, m: '0'}
+  x7:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC7, OUT: O7, VSS: '0'}
+  Vc8:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.4'}
+    pins: {p: VC8, m: '0'}
+  CL8:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O8, m: '0'}
+  x8:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC8, OUT: O8, VSS: '0'}
+  Vc9:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.6'}
+    pins: {p: VC9, m: '0'}
+  CL9:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O9, m: '0'}
+  x9:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC9, OUT: O9, VSS: '0'}
+  Vc10:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VC10, m: '0'}
+  CL10:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: O10, m: '0'}
+  x10:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VC10, OUT: O10, VSS: '0'}
+  Vcs:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.0'}
+    pins: {p: VCS, m: '0'}
+  Vddlo:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.7'}
+    pins: {p: VDDlo, m: '0'}
+  CLlo:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Olo, m: '0'}
+  xlo:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDlo, VCTRL: VCS, OUT: Olo, VSS: '0'}
+  Vddhi:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.9'}
+    pins: {p: VDDhi, m: '0'}
+  CLhi:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ohi, m: '0'}
+  xhi:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDDhi, VCTRL: VCS, OUT: Ohi, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 800n
+
+      .ic v(x0.r0)=0 v(x1.r0)=0 v(x2.r0)=0 v(x3.r0)=0 v(x4.r0)=0 v(x5.r0)=0 v(x6.r0)=0 v(x7.r0)=0 v(x8.r0)=0 v(x9.r0)=0 v(x10.r0)=0
+      v(xlo.r0)=0 v(xhi.r0)=0'}

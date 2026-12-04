@@ -1,0 +1,46 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vrp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VREFP, m: '0'}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: VIN, m: '0'}
+  Vs:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 5n 0 5.1n 1.8 20n 1.8 20.1n 0)}
+    pins: {p: SAMPLE, m: '0'}
+  Vd0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 50n 0 50.1n 1.8)}
+    pins: {p: D0, m: '0'}
+  Vd7:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 1.8 100n 1.8 100.1n 0)}
+    pins: {p: D7, m: '0'}
+  Vd4:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 150n 0 150.1n 1.8)}
+    pins: {p: D4, m: '0'}
+  Ccmp:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10f}
+    pins: {p: TOP, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_cdac8/ana_cdac8.sym
+    props: {}
+    pins: {VDD: VDD, VREFP: VREFP, VIN: VIN, SAMPLE: SAMPLE, D0: D0, D1: '0', D2: '0', D3: '0', D4: D4, D5: '0', D6: '0',
+      D7: D7, TOP: TOP, VREFN: '0', VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 20p 200n
+
+      .save all'}

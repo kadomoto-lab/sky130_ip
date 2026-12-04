@@ -1,0 +1,55 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vss:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: VSSN, m: '0'}
+  Vddb:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDDB, m: '0'}
+  Vbg:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.98'}
+    pins: {p: bg, m: '0'}
+  MB:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '2', W: '2', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: IBIAS, G: bg, S: VDDB, B: VDDB}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5p}
+    pins: {p: OUT, m: '0'}
+  RL:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1G}
+    pins: {P: OUT, M: '0'}
+  Vcm:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.9'}
+    pins: {p: INP, m: '0'}
+  Rsh:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1m}
+    pins: {P: OUT, M: INN}
+  x1:
+    symbol: sky130_ana_ip/ana_ota_miller/ana_ota_miller.sym
+    props: {}
+    pins: {VDD: VDD, INP: INP, INN: INN, IBIAS: IBIAS, EN: EN, OUT: OUT, VSS: VSSN}
+  Ven:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: EN, m: VSSN}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.op
+
+      .save all'}

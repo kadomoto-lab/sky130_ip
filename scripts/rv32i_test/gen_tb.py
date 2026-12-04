@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the RV32I self-test (test.S + ctest.c) and generate the testbench
-libs/sky130_dig_ip/tb_dig_cpu_rv32i.sv with the program as inline initial
+libs/sky130_dig_ip/tb_dig_cpu_rv32i/tb_dig_cpu_rv32i.sv (its cell folder) with the program as inline initial
 assignments of the tb memory.
 
 Usage: python3 gen_tb.py   (needs ~/opt/riscv64/bin/riscv64-unknown-elf-gcc)
@@ -9,7 +9,7 @@ import os, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.expanduser("~/opt/riscv64/bin/riscv64-unknown-elf-")
-OUT = os.path.join(HERE, "..", "..", "libs", "sky130_dig_ip", "tb_dig_cpu_rv32i.sv")
+OUT = os.path.join(HERE, "..", "..", "libs", "sky130_dig_ip", "tb_dig_cpu_rv32i", "tb_dig_cpu_rv32i.sv")
 MEM_WORDS = 4096  # 16 KiB
 
 

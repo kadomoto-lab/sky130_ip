@@ -24,7 +24,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from schgen import Sch  # noqa: E402
+from schgen import Sch, sym_ref, write_cell_file  # noqa: E402
 
 LIB = HERE.parent / "libs" / "sky130_ana_ip"
 LIBNAME = "sky130_ana_ip"
@@ -83,7 +83,7 @@ def dut(t, a, inn):
     if a["en"]:
         pins["EN"] = "EN"
         t.vsrc("Ven", "EN", "VSSN", "1.8")
-    t.inst(f"{LIBNAME}/{a['cell']}.sym", "x1", pins)
+    t.inst(sym_ref(LIBNAME, a['cell']), "x1", pins)
 
 
 def follower(t, a):
@@ -173,7 +173,7 @@ def gen(key):
         t.res("RL", "OUT", "0", "1G")
         t.vsrc("Vcm", "INP", "0", str(a["vcm"]))
         t.res("Rsh", "OUT", "INN", "1m")
-        t.inst(f"{LIBNAME}/{a['cell']}.sym", "x1", {"VDD": "VDD", "IBIAS": "IBIAS", "OUT": "OUT", "VSS": "VSSN",
+        t.inst(sym_ref(LIBNAME, a['cell']), "x1", {"VDD": "VDD", "IBIAS": "IBIAS", "OUT": "OUT", "VSS": "VSSN",
                                                      "INP": "INP", "INN": "INN", "EN": "EN"})
         t.vsrc("Ven", "EN", "VSSN", "0")
         t.code("s1", ".op\n.save all")
@@ -292,7 +292,7 @@ def write_intent(key, a):
             items.append(spec(f"pd_id_{dv}", f"EN=0: {dv} id (A)", f"x1.{dv}.id", pd, max=1, analysis=OP))
     doc = {"version": 1, "notes": f"vrf-amps verification specs for {a['cell']} (loose limits: read the values).",
            "ports": {}, "items": items}
-    (LIB / f"{lg}.intent.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, width=110))
+    write_cell_file(LIB, lg, ".intent.yaml", yaml.safe_dump(doc, sort_keys=False, width=110))
 
 
 if __name__ == "__main__":

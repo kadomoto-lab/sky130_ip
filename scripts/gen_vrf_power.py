@@ -57,7 +57,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from schgen import Sch  # noqa: E402
+from schgen import Sch, sym_ref, write_cell_file  # noqa: E402
 
 LIB = HERE.parent / "libs" / "sky130_ana_ip"
 LIBNAME = "sky130_ana_ip"
@@ -88,7 +88,7 @@ class Tb(Sch):
         self.inst("devices/vcvs.sym", name, {"p": p, "m": m, "cp": cp, "cm": cm}, value=gain)
 
     def dut(self, cell, name, pins):
-        self.inst(f"{LIBNAME}/{cell}.sym", name, pins)
+        self.inst(sym_ref(LIBNAME, cell), name, pins)
 
 
 def spec(sid, text, measure, tb, mn=None, mx=None, **kw):
@@ -108,7 +108,7 @@ class _NoAlias(yaml.SafeDumper):
 
 def write_intent(tb, notes, items):
     doc = {"version": 1, "notes": notes.strip() + "\n", "ports": {}, "items": items}
-    (LIB / f"{tb}.intent.yaml").write_text(yaml.dump(doc, Dumper=_NoAlias, sort_keys=False, width=110))
+    write_cell_file(LIB, tb, ".intent.yaml", yaml.dump(doc, Dumper=_NoAlias, sort_keys=False, width=110))
 
 
 def tran(stop, step):

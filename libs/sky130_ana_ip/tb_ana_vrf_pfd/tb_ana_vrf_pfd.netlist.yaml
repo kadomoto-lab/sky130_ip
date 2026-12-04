@@ -1,0 +1,159 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vr100:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 5e-09 50p 50p 5e-09 1e-08)}
+    pins: {p: R100, m: '0'}
+  Vr80:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 5e-09 50p 50p 6.25e-09 1.25e-08)}
+    pins: {p: R80, m: '0'}
+  Vf1:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 6e-09 50p 50p 5e-09 1e-08)}
+    pins: {p: F1, m: '0'}
+  Vf5:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 1e-08 50p 50p 5e-09 1e-08)}
+    pins: {p: F5, m: '0'}
+  Vf9:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 1.4e-08 50p 50p 5e-09 1e-08)}
+    pins: {p: F9, m: '0'}
+  Vf95:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 1.45e-08 50p 50p 5e-09 1e-08)}
+    pins: {p: F95, m: '0'}
+  Vf98:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 1.48e-08 50p 50p 5e-09 1e-08)}
+    pins: {p: F98, m: '0'}
+  CUsim:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Usim, m: '0'}
+  CDsim:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dsim, m: '0'}
+  xsim:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: R100, UP: Usim, DN: Dsim, VSS: '0'}
+  CUfup:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ufup, m: '0'}
+  CDfup:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dfup, m: '0'}
+  xfup:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: R80, UP: Ufup, DN: Dfup, VSS: '0'}
+  CUfdn:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ufdn, m: '0'}
+  CDfdn:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dfdn, m: '0'}
+  xfdn:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R80, FB: R100, UP: Ufdn, DN: Dfdn, VSS: '0'}
+  CUnfb:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Unfb, m: '0'}
+  CDnfb:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dnfb, m: '0'}
+  xnfb:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: '0', UP: Unfb, DN: Dnfb, VSS: '0'}
+  CUnrf:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Unrf, m: '0'}
+  CDnrf:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dnrf, m: '0'}
+  xnrf:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: '0', FB: R100, UP: Unrf, DN: Dnrf, VSS: '0'}
+  CUd1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ud1, m: '0'}
+  CDd1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dd1, m: '0'}
+  xd1:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: F1, UP: Ud1, DN: Dd1, VSS: '0'}
+  CUd5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ud5, m: '0'}
+  CDd5:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dd5, m: '0'}
+  xd5:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: F5, UP: Ud5, DN: Dd5, VSS: '0'}
+  CUd9:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ud9, m: '0'}
+  CDd9:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dd9, m: '0'}
+  xd9:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: F9, UP: Ud9, DN: Dd9, VSS: '0'}
+  CUd95:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ud95, m: '0'}
+  CDd95:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dd95, m: '0'}
+  xd95:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: F95, UP: Ud95, DN: Dd95, VSS: '0'}
+  CUd98:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Ud98, m: '0'}
+  CDd98:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: Dd98, m: '0'}
+  xd98:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: R100, FB: F98, UP: Ud98, DN: Dd98, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: .tran 5p 300n}

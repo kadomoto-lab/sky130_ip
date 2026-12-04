@@ -1,6 +1,6 @@
 [package]
 name = "sky130_ana_ip"
-version = "0.1.1"
+version = "0.2.0"
 description = "SKY130 analog building blocks: bandgap, LDO, POR, bias, OTAs, comparators, switches / mux, level shifters, oscillators, VCO / PFD / charge pump, R-2R and C-DAC, sample-and-hold, temperature sensor (schematics, specs and DRC/LVS-clean layouts)"
 license = "Apache-2.0"
 repository = "https://github.com/kadomoto-lab/sky130_ip.git"
@@ -14,5 +14,7 @@ built_with = "8afc8346a57fe1ab7934ba5a6056ea8b43078e71"
 [exports]
 cells = ["ana_amux4", "ana_bgr", "ana_bgr_amp", "ana_cdac8", "ana_comp_hyst", "ana_comp_strongarm", "ana_cp", "ana_dac_r2r8", "ana_ibias_bmr", "ana_ibias_mirror", "ana_ldo", "ana_level_down", "ana_level_up", "ana_ota_5t", "ana_ota_fc", "ana_ota_miller", "ana_pfd", "ana_por", "ana_relax_osc", "ana_ring_osc", "ana_rosc_cmp", "ana_schmitt", "ana_sh", "ana_temp_sense", "ana_tgate", "ana_vbuf", "ana_vco_cs", "ana_vref_div"]
 
+# One folder per cell (Undine project format 4, since 0.2.0): <cell>/<cell>.sch, .sym, .oas, .netlist.yaml,
+# .intent.yaml; the testbenches and the PCell variant layouts are cell folders too. README.md and LICENSE stay at the top.
 [files]
-include = ["*.sch", "*.sym", "*.oas", "*.netlist.yaml", "*.intent.yaml", "README.md", "LICENSE"]
+include = ["*/*.sch", "*/*.sym", "*/*.oas", "*/*.netlist.yaml", "*/*.intent.yaml", "README.md", "LICENSE"]

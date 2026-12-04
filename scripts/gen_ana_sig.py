@@ -2,7 +2,7 @@
 
     pixi run python ~/undine-projects/sky130_ip/scripts/gen_ana_sig.py [cell ...]     # default: all
 
-Each cell function writes <cell>.sch, <cell>.sym, <cell>.intent.yaml and its tb_ana_<cell>*.sch.
+Each cell function writes <cell>/<cell>.sch, .sym, .intent.yaml and its tb_ana_<cell>*/ testbenches (cell folders).
 """
 from __future__ import annotations
 

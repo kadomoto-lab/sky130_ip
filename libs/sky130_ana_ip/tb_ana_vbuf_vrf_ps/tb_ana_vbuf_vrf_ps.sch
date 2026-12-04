@@ -1,0 +1,34 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+C {devices/vsource.sym} 0 0 0 0 {name=Vdd value="DC 1.8 AC 1" savecurrent=false}
+C {devices/vsource.sym} 400 0 0 0 {name=Vss value="DC 0" savecurrent=false}
+C {devices/isource.sym} 800 0 0 0 {name=Ib value=10u}
+C {devices/capa.sym} 0 320 0 0 {name=CL value=10p m=1}
+C {devices/res.sym} 400 320 0 0 {name=RL value=10k m=1}
+C {devices/vsource.sym} 800 320 0 0 {name=Vcm value=0.9 savecurrent=false}
+C {devices/vsource.sym} 0 640 0 0 {name=Vin value=0 savecurrent=false}
+C {sky130_ana_ip/ana_vbuf/ana_vbuf.sym} 400 640 0 0 {name=x1}
+C {devices/code_shown.sym} 0 1280 0 0 {name=s1
+only_toplevel=false
+value=".ac dec 20 1 1G
+.save all"}
+C {devices/lab_pin.sym} 0 -30 3 0 {name=l1 lab=VDD}
+C {devices/lab_pin.sym} 0 30 1 0 {name=l2 lab=0}
+C {devices/lab_pin.sym} 400 -30 3 0 {name=l3 lab=VSSN}
+C {devices/lab_pin.sym} 400 30 1 0 {name=l4 lab=0}
+C {devices/lab_pin.sym} 800 -30 3 0 {name=l5 lab=VDD}
+C {devices/lab_pin.sym} 800 30 1 0 {name=l6 lab=IBIAS}
+C {devices/lab_pin.sym} 0 290 3 0 {name=l7 lab=OUT}
+C {devices/lab_pin.sym} 0 350 1 0 {name=l8 lab=0}
+C {devices/lab_pin.sym} 400 290 3 0 {name=l9 lab=OUT}
+C {devices/lab_pin.sym} 400 350 1 0 {name=l10 lab=0}
+C {devices/lab_pin.sym} 800 290 3 0 {name=l11 lab=VCMDC}
+C {devices/lab_pin.sym} 800 350 1 0 {name=l12 lab=0}
+C {devices/lab_pin.sym} 0 610 3 0 {name=l13 lab=INP}
+C {devices/lab_pin.sym} 0 670 1 0 {name=l14 lab=VCMDC}
+C {devices/lab_pin.sym} 400 580 3 0 {name=l15 lab=VDD}
+C {devices/lab_pin.sym} 330 630 0 0 {name=l16 lab=INP}
+C {devices/lab_pin.sym} 330 650 0 0 {name=l17 lab=IBIAS}
+C {devices/lab_pin.sym} 470 640 0 1 {name=l18 lab=OUT}
+C {devices/lab_pin.sym} 400 700 1 0 {name=l19 lab=VSSN}

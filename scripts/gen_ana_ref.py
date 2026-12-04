@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import sys
 
-from ana_ref_common import LIB, Sch, cap, ctx, dut, intent, isrc, mim, pnp, res, resi, spec, symbol, vsrc
+from ana_ref_common import (LIB, Sch, cap, ctx, dut, intent, isrc, mim, pnp, res, resi, spec, sym_ref, symbol,
+                            vsrc)
 
 CELLS = {}
 
@@ -1012,7 +1013,7 @@ def ana_vref_div():
     # unity-gain input buffer: ana_bgr_amp + PMOS common-source output stage (Miller-compensated), bias from VDD via RB
     res(s, "RB", "VDD", "ibn", L=50, kind="xhigh_po_0p35")
     s.nfet("MNB", d="ibn", g="ibn", s="VSS", W=8, L=2)
-    s.inst("sky130_ana_ip/ana_bgr_amp.sym", "XA", {"VDD": "VDD", "VSS": "VSS", "INP": "top", "INN": "VREF",
+    s.inst(sym_ref("sky130_ana_ip", "ana_bgr_amp"), "XA", {"VDD": "VDD", "VSS": "VSS", "INP": "top", "INN": "VREF",
                                                   "IBN": "ibn", "OUT": "o1"})
     s.pfet("M6", d="top", g="o1", s="VDD", W=8, L=1, mult=2, model="pfet_01v8_lvt")
     s.nfet("M7", d="top", g="ibn", s="VSS", W=8, L=2, mult=2)
@@ -1452,7 +1453,7 @@ def ana_relax_osc():
     # comparator bias ~4.3 uA (diode) -> 8.6 uA tail
     res(s, "RBI", "bt", "ibn", L=42, kind="xhigh_po_0p35")
     s.nfet("MNB", d="ibn", g="ibn", s="VSS", W=2, L=1)
-    s.inst("sky130_ana_ip/ana_rosc_cmp.sym", "XC", {"VDD": "VDD", "VSS": "VSS", "INP": "vc", "INN": "vth",
+    s.inst(sym_ref("sky130_ana_ip", "ana_rosc_cmp"), "XC", {"VDD": "VDD", "VSS": "VSS", "INP": "vc", "INN": "vth",
                                                    "IBN": "ibn", "EN": "EN", "OUT": "cmp"})
     # chg = EN and not cmp (NOR of cmp and enb); vth = vh while charging, vl while discharging
     _nor2(s, "XN", "cmp", "enb", "chg", wn=0.5, wp=2)

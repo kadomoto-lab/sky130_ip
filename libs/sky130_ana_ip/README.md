@@ -5,7 +5,7 @@ references (bandgap, PTAT sensor, reference divider), bias generation and distri
 buffer, three comparators, switches and a 4:1 mux, level shifters, a POR, three oscillators, PLL blocks (PFD, charge
 pump, VCO), two 8-bit DACs (R-2R and a SAR capacitor DAC) and a sample-and-hold.
 
-Each of the 28 `ana_*` cells ships with:
+Each of the 28 `ana_*` cells is a folder, `<cell>/`, that holds:
 
 - a schematic (`.sch`) and a symbol (`.sym`);
 - a DRC- and LVS-clean layout (`.oas`): KLayout DRC, Magic DRC and KLayout LVS all pass on the top cell;
@@ -15,7 +15,8 @@ Each of the 28 `ana_*` cells ships with:
 
 | | |
 |---|---|
-| Package | `sky130_ana_ip` 0.1.1, Apache-2.0 |
+| Package | `sky130_ana_ip` 0.2.0, Apache-2.0 |
+| Changes in 0.2.0 | One folder per cell: each cell's files moved from the top of the library into its cell folder (`ana_bgr/ana_bgr.sch`, `.sym`, `.oas`, ...), as Undine's project format 4 arranges a library, and a schematic places a cell as `sky130_ana_ip/<cell>/<cell>.sym`. The cells themselves are those of 0.1.1. Needs an Undine with cell folders (project format 4); an older Undine installs 0.1.x only. A minor version, since in 0.x that is the breaking one |
 | Changes in 0.1.1 | The first public release, from https://github.com/kadomoto-lab/sky130_ip and the default package index. The cells are those of 0.1.0; only the manifest's `repository` changed |
 | PDK | SKY130A, primitives `sky130_fd_pr`. Drawn and checked on PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`), the only commit the manifest accepts |
 | Supplies | 1.8 V core (1.6..2.0 V for most cells). `ana_level_up` also uses VDDH 3.3 V, and `ana_ldo` runs from VIN 3.0..3.6 V |
@@ -32,10 +33,15 @@ Each of the 28 `ana_*` cells ships with:
 # from the default package index (kadomoto-lab/undine-index):
 pixi run python -m undine pkg add <project> sky130_ana_ip
 # or straight from git:
-pixi run python -m undine lib add <project> sky130_ana_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_ana_ip-v0.1.1 --subdir libs/sky130_ana_ip
+pixi run python -m undine lib add <project> sky130_ana_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_ana_ip-v0.2.0 --subdir libs/sky130_ana_ip
 ```
 
-To use a cell, place its symbol in your schematic as `sky130_ana_ip/<cell>.sym`. In a layout, place the cell by name.
+0.2.0 uses Undine's cell folders (one folder per cell, `<cell>/<cell>.sch`), so it needs an Undine with project
+format 4; a project on an older Undine stays on 0.1.x (`pkg add <project> sky130_ana_ip@~0.1`, or
+`--rev sky130_ana_ip-v0.1.1`).
+
+To use a cell, place its symbol in your schematic by its folder path, `sky130_ana_ip/<cell>/<cell>.sym` (for example
+`C {sky130_ana_ip/ana_ota_5t/ana_ota_5t.sym}`). In a layout, place the cell by name.
 Undine copies the layout cell, and the `sky130_fd_pr__*` PCell variant cells it instantiates, into your library. The
 package exports only the 28 `ana_*` cells. The other cells are installed but stay internal, and no symbol picker lists
 them:
@@ -43,7 +49,7 @@ them:
 - the `sky130_fd_pr__*` PCell variants and `pnp_bjt_*`, which the layouts use;
 - the `tb_*` testbenches.
 
-The testbenches are part of the package because the specs in `<cell>.intent.yaml` name them. To re-check a cell in
+The testbenches are part of the package because the specs in `<cell>/<cell>.intent.yaml` name them. To re-check a cell in
 your project, for example after a PDK move:
 
 ```sh
@@ -115,7 +121,7 @@ Every cell meets every spec, both on the schematic and post-layout.
 | `ana_vco_cs` | Current-starved 5-stage ring VCO, ~80..180 MHz | VDD, VSS, VCTRL, OUT | f(0.6 V) <= 110 MHz -> 76.8 MHz; f(1.6 V) >= 170 MHz -> 180.2 MHz (ss -40 C); Kvco 200..500 MHz/V -> 240 MHz/V; Idd <= 150 uA -> 115.9 uA; start-up <= 300 ns -> 187 ns | RC | 45.0 x 13.9 |
 | `ana_vref_div` | Buffered reference fractions 3/4, 1/2, 1/4 of VREF | VDD, VSS, VREF, OUT75, OUT50, OUT25 | Tap error <= 0.5 % -> 0.203 %; OUT50 Rout < 130 k -> 127.98 k (tt -40 C); Idd < 40 uA -> 27.2 uA; settle < 10 us -> 0.60 us; mismatch (100 runs, tt) tap error 0.364 %, buffer offset 3.76 mV (limit 5) | RC with res_nets | 47.7 x 417.0 |
 
-The full spec lists, with the exact conditions, are in `<cell>.intent.yaml`. The design notes there give the
+The full spec lists, with the exact conditions, are in `<cell>/<cell>.intent.yaml`. The design notes there give the
 topology, the operating range and how to bias each cell.
 
 ---
@@ -235,7 +241,7 @@ Read these before you use a cell in a chip.
     `check_specs` on that cell is refused until the package is trusted (`python -m undine lib trust <project>
     sky130_ana_ip`).
   - The seven `tb_ana_bgr_vrf_rc_*` testbenches (used only by the verification specs in
-    `tb_ana_bgr_vrf_ramp.intent.yaml`, for the R / MIM corners) hard-code
+    `tb_ana_bgr_vrf_ramp/tb_ana_bgr_vrf_ramp.intent.yaml`, for the R / MIM corners) hard-code
     `.lib /home/kadomoto/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice <corner>`. That path exists only on the
     machine the package was built on; elsewhere those testbenches fail or are refused by the trust rule. The specs
     of the 28 `ana_*` cells do not use them.
@@ -270,12 +276,14 @@ Read these before you use a cell in a chip.
 
 ## 4. Files
 
+Every cell, testbench and layout-only cell is a folder named like the cell, with its files `<cell>/<cell>.<ext>`.
+
 | Pattern | Content |
 |---|---|
-| `ana_*.sch`, `ana_*.sym` | Schematic and symbol of each cell |
-| `ana_*.oas` | Layout of each cell (top cell named like the file) |
-| `sky130_fd_pr__*.oas`, `pnp_bjt_*.oas` | Generated PCell variant cells that the layouts instantiate |
-| `*.netlist.yaml` | Netlist description of each cell and testbench |
-| `*.intent.yaml` | Notes, ports and machine-checkable specs (`ana_*`), and verification testbench specs (`tb_*`) |
-| `tb_*.sch` | Testbenches that the specs run |
-| `LICENSE` | Apache License 2.0 |
+| `ana_*/ana_*.sch`, `ana_*/ana_*.sym` | Schematic and symbol of each cell |
+| `ana_*/ana_*.oas` | Layout of each cell (top cell named like the file) |
+| `sky130_fd_pr__*/sky130_fd_pr__*.oas`, `pnp_bjt_*/pnp_bjt_*.oas` | Generated PCell variant cells that the layouts instantiate |
+| `*/*.netlist.yaml` | Netlist description of each cell and testbench |
+| `*/*.intent.yaml` | Notes, ports and machine-checkable specs (`ana_*`), and verification testbench specs (`tb_*`) |
+| `tb_*/tb_*.sch` | Testbenches that the specs run |
+| `README.md`, `LICENSE`, `undine-package.toml` | At the library's top: this file, the Apache License 2.0, the manifest |

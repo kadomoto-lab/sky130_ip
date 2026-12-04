@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_ana_sig_lib import CELLS, Tb, final_cell, finish, inv, make, nor2, spec  # noqa: E402
+from gen_ana_sig_lib import CELLS, Tb, final_cell, finish, inv, make, nor2, spec, sym_ref  # noqa: E402
 
 MINE = ("ana_comp_strongarm", "ana_comp_hyst", "ana_sh")
 
@@ -214,11 +214,11 @@ def gen_ana_sh():
     P = {"VDD": ("iopin", "supply", "N"), "VIN": ("ipin", "signal_in", "W"), "SAMPLE": ("ipin", "signal_in", "W"),
          "IBIAS": ("ipin", "bias_in", "W"), "OUT": ("opin", "signal_out", "E"), "VSS": ("iopin", "ground", "S")}
     s = make("ana_sh", P)
-    s.inst("sky130_ana_ip/ana_tgate.sym", "XSW", {"VDD": "VDD", "A": "VIN", "EN": "SAMPLE", "B": "hold",
+    s.inst(sym_ref("sky130_ana_ip", "ana_tgate"), "XSW", {"VDD": "VDD", "A": "VIN", "EN": "SAMPLE", "B": "hold",
                                                    "VSS": "VSS"})
     s.inst("sky130_fd_pr/cap_mim_m3_1.sym", "CH", {"c0": "hold", "c1": "VSS"}, W=32, L=32, MF="1",
            model="cap_mim_m3_1", spiceprefix="X")
-    s.inst("sky130_ana_ip/ana_vbuf.sym", "XBUF", {"VDD": "VDD", "VIN": "hold", "IBIAS": "IBIAS", "OUT": "OUT",
+    s.inst(sym_ref("sky130_ana_ip", "ana_vbuf"), "XBUF", {"VDD": "VDD", "VIN": "hold", "IBIAS": "IBIAS", "OUT": "OUT",
                                                    "VSS": "VSS"})
     # charge-injection dummies on the hold node (source = drain = hold), switched in antiphase to XSW's devices
     inv(s, "XI1", "SAMPLE", "sb")          # like XSW's own EN inverter: sb rises as the switch's nMOS turns off

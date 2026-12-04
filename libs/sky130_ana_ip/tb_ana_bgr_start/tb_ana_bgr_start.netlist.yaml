@@ -1,0 +1,27 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_bgr/ana_bgr.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VREF: vref}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10u 1.8 150u 1.8 150.01u 1.9 200u 1.9)}
+    pins: {p: vdd, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 1p}
+    pins: {p: vref, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 20n 200u
+
+      .meas tran tup WHEN v(vref)=1.10 RISE=1
+
+      .meas tran vend FIND v(vref) AT=140u
+
+      .meas tran vstep MAX v(vref) FROM=150u TO=200u
+
+      .meas tran vpk MAX v(vref) FROM=0 TO=140u'}

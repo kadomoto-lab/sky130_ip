@@ -4,7 +4,7 @@
 Generates isa.S (one self-checking block per instruction class, expected values
 computed by the Python reference model below), builds it with
 ~/opt/riscv64 gcc (-march=rv32i_zicsr_zifencei -mabi=ilp32) and writes
-libs/sky130_dig_ip/tb_dig_cpu_rv32i_isa.sv from tb_isa_template.sv.
+libs/sky130_dig_ip/tb_dig_cpu_rv32i_isa/tb_dig_cpu_rv32i_isa.sv (its cell folder) from tb_isa_template.sv.
 
 Every check has a unique id; on a mismatch the program writes got / expected /
 id to tb devices and the tb prints `$error` with the description of the check,
@@ -22,7 +22,7 @@ import os, random, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.expanduser("~/opt/riscv64/bin/riscv64-unknown-elf-")
 LIB = os.path.normpath(os.path.join(HERE, "..", "..", "..", "libs", "sky130_dig_ip"))
-OUT = os.path.join(LIB, "tb_dig_cpu_rv32i_isa.sv")
+OUT = os.path.join(LIB, "tb_dig_cpu_rv32i_isa", "tb_dig_cpu_rv32i_isa.sv")
 MEM_WORDS = 32768  # 128 KiB
 M = 0xFFFFFFFF
 

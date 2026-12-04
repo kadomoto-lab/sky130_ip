@@ -1,0 +1,41 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_por/ana_por.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', RST_N: rst_n}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 2m 1.8 3m 1.8 3.1m 1.0 3.3m 1.0 3.4m 1.8 4m 1.8)}
+    pins: {p: vdd, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 100f}
+    pins: {p: rst_n, m: '0'}
+  RH1:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1Meg}
+    pins: {P: vdd, M: vh}
+  RH2:
+    symbol: devices/res.sym
+    props: {m: '1', value: 1Meg}
+    pins: {P: vh, M: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 200n 4m
+
+      .meas tran trel WHEN v(rst_n)=v(vh) RISE=1 TD=0.67m
+
+      .meas tran vrel FIND v(vdd) WHEN v(rst_n)=v(vh) RISE=1 TD=0.67m
+
+      .meas tran vfall FIND v(vdd) WHEN v(rst_n)=v(vh) FALL=1 TD=2.5m
+
+      .meas tran rstmax MAX v(rst_n) FROM=0.67m TO=1.22m
+
+      .meas tran dipmax MAX v(rst_n) FROM=3.12m TO=3.3m
+
+      .meas tran trel2 WHEN v(rst_n)=v(vh) RISE=1 TD=3.15m
+
+      .meas tran idd FIND i(vdd) AT=2.9m'}

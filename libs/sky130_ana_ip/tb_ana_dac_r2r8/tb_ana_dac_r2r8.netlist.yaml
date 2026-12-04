@@ -1,0 +1,81 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vrp:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VREFP, m: '0'}
+  Vcode:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: CODE, m: '0'}
+  Bd0:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/1)-2*floor((v(CODE)+0.25)/2)), VAR: V}
+    pins: {p: D0, m: '0'}
+  Bd1:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/2)-2*floor((v(CODE)+0.25)/4)), VAR: V}
+    pins: {p: D1, m: '0'}
+  Bd2:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/4)-2*floor((v(CODE)+0.25)/8)), VAR: V}
+    pins: {p: D2, m: '0'}
+  Bd3:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/8)-2*floor((v(CODE)+0.25)/16)), VAR: V}
+    pins: {p: D3, m: '0'}
+  Bd4:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/16)-2*floor((v(CODE)+0.25)/32)), VAR: V}
+    pins: {p: D4, m: '0'}
+  Bd5:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/32)-2*floor((v(CODE)+0.25)/64)), VAR: V}
+    pins: {p: D5, m: '0'}
+  Bd6:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/64)-2*floor((v(CODE)+0.25)/128)), VAR: V}
+    pins: {p: D6, m: '0'}
+  Bd7:
+    symbol: devices/bsource.sym
+    props: {FUNC: 1.8*(floor((v(CODE)+0.25)/128)-2*floor((v(CODE)+0.25)/256)), VAR: V}
+    pins: {p: D7, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_dac_r2r8/ana_dac_r2r8.sym
+    props: {}
+    pins: {VDD: VDD, VREFP: VREFP, D0: D0, D1: D1, D2: D2, D3: D3, D4: D4, D5: D5, D6: D6, D7: D7, OUT: OUT, VREFN: '0', VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.control
+
+      dc Vcode 0 255 1
+
+      let vo = v(OUT)
+
+      let lsb = (vo[255] - vo[0]) / 255
+
+      let ideal = vo[0] + lsb * v(CODE)
+
+      let einl = abs((vo - ideal) / lsb)
+
+      let step = vo[1,255] - vo[0,254]
+
+      let ednl = abs(step / lsb - 1)
+
+      let inl = vecmax(einl)
+
+      let dnl = vecmax(ednl)
+
+      let fserr = (vo[255] - 1.8 * 255 / 256) / (1.8 / 256)
+
+      echo Measurements for DC Analysis
+
+      print inl dnl fserr
+
+      .endc'}

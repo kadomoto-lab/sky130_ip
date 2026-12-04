@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from gen_ana_sig_lib import Tb, cell, finish, inv, make, nand2, nand3, nor2, spec  # noqa: E402,F401
+from gen_ana_sig_lib import Tb, cell, finish, inv, make, nand2, nand3, nor2, spec, sym_ref  # noqa: E402,F401
 
 # --------------------------------------------------------------------------------------------- current-starved VCO
 TV = [-40, 27, 125]
@@ -212,7 +212,7 @@ def gen_ana_cp():
     # replica node: a unity-gain buffer (ana_ota_5t, 10 uA bias from MB7) keeps vrep at VOUT, so the cascode
     # nodes do not move when the switches toggle (no charge sharing into OUT)
     s.pfet("MB7", d="ob", g="pb", s="VDD", W=CP["wp"] / 2, L=CP["l"])
-    s.inst("sky130_ana_ip/ana_ota_5t.sym", "XBUF", {"VDD": "VDD", "INP": "OUT", "INN": "vrep", "IBIAS": "ob",
+    s.inst(sym_ref("sky130_ana_ip", "ana_ota_5t"), "XBUF", {"VDD": "VDD", "INP": "OUT", "INN": "vrep", "IBIAS": "ob",
                                                      "OUT": "vrep", "VSS": "VSS"})
     s.inst("sky130_fd_pr/cap_mim_m3_1.sym", "CREP", {"c0": "vrep", "c1": "VSS"}, W=20, L=20, MF="1",
            model="cap_mim_m3_1", spiceprefix="X")

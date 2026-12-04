@@ -1,0 +1,25 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 1u 1.8 2u 0)}
+    pins: {p: IN, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 20f}
+    pins: {p: OUT, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_schmitt/ana_schmitt.sym
+    props: {}
+    pins: {VDD: VDD, IN: IN, OUT: OUT, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 1n 2u
+
+      .save all'}

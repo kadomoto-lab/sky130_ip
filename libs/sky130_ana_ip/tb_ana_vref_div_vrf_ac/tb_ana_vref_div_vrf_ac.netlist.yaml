@@ -1,0 +1,59 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Vref:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: DC 1.2 AC 1}
+    pins: {p: VREF, m: '0'}
+  xa:
+    symbol: sky130_ana_ip/ana_vref_div/ana_vref_div.sym
+    props: {}
+    pins: {VDD: VDD, VSS: '0', VREF: VREF, OUT75: AA, OUT50: BA, OUT25: CA}
+  CAa:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10p}
+    pins: {p: AA, m: '0'}
+  CBa:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10p}
+    pins: {p: BA, m: '0'}
+  CCa:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10p}
+    pins: {p: CA, m: '0'}
+  xb:
+    symbol: sky130_ana_ip/ana_vref_div/ana_vref_div.sym
+    props: {}
+    pins: {VDD: VDD, VSS: '0', VREF: VREF, OUT75: AB, OUT50: BB, OUT25: CB}
+  CAb:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.2p}
+    pins: {p: AB, m: '0'}
+  CBb:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.2p}
+    pins: {p: BB, m: '0'}
+  CCb:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.2p}
+    pins: {p: CB, m: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.ac dec 40 10 1G
+
+      .meas ac pkA MAX vdb(xa.top)
+
+      .meas ac f3A WHEN vdb(xa.top)=-3 FALL=1
+
+      .meas ac g10A FIND vdb(xa.top) AT=10
+
+      .meas ac pkB MAX vdb(xb.top)
+
+      .meas ac f3B WHEN vdb(xb.top)=-3 FALL=1
+
+      .meas ac g10B FIND vdb(xb.top) AT=10'}

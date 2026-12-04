@@ -1,6 +1,6 @@
 {
   "name": "sky130_ip",
-  "format": 3,
+  "format": 4,
   "pdk": "sky130A@8afc8346a57f",
   "libraries": {
     "sky130_ana_ip": "libs/sky130_ana_ip",

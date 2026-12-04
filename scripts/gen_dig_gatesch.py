@@ -1,8 +1,8 @@
 """gen_dig_gatesch: gate-level schematics (and symbols) of the hardened sky130_dig_ip macros, from LibreLane's netlist.
 
-Every macro of sky130_dig_ip (dig_*.oas) was hardened with LibreLane; its RTL stays the cell's RTL view. This script
+Every macro of sky130_dig_ip (dig_*/dig_*.oas) was hardened with LibreLane; its RTL stays the cell's RTL view. This script
 gives a macro a schematic and a symbol so that a consumer can place it in a schematic and Undine can check its layout
-with LVS:
+with LVS. It writes into the cell folder, libs/sky130_dig_ip/<cell>/ (Undine project format 4):
 
 - `<cell>.sch` (small macros): the final netlist (runs/undine/final/nl/<cell>.nl.v) of the run whose layout was
   imported, one instance of the PDK's sky130_stdcells/<cell>.sym per logical standard cell, every pin on a net label
@@ -28,7 +28,7 @@ The netlist is found from notes/harden/<cell>.md (its changeset cs-xxxxxx and th
 changesets/<cs>/evidence/work/runs/<job>/ or ~/undine-projects/.changesets/sky130_ip/<cs>/work/runs/<job>/;
 `--netlist PATH` gives it directly.
 
-    pixi run python scripts/gen_dig_gatesch.py dig_crc                 # writes dig_crc.sch and dig_crc.sym
+    pixi run python scripts/gen_dig_gatesch.py dig_crc                 # writes dig_crc/dig_crc.sch and .sym
     pixi run python scripts/gen_dig_gatesch.py dig_ram_sp --symbol-only
     pixi run python scripts/gen_dig_gatesch.py --list                 # every macro: netlist, cell counts, small / large
     pixi run python scripts/gen_dig_gatesch.py --all                  # small: .sch + .sym, large: .sym only
@@ -44,7 +44,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from schgen import VERSION, search_paths, write_symbol  # noqa: E402
+from schgen import VERSION, cell_file, search_paths, write_cell_file, write_symbol  # noqa: E402
 
 from undine.pdks.pdkprofile import PHYSICAL_CELLS  # noqa: E402
 from undine.schematics import xschem  # noqa: E402
@@ -189,7 +189,7 @@ def std_count(nl: Netlist) -> dict:
 
 
 def load_intent(cell: str) -> dict:
-    p = LIBDIR / f"{cell}.intent.yaml"
+    p = cell_file(LIBDIR, cell, ".intent.yaml")
     if not p.is_file():
         return {}
     import yaml
@@ -393,7 +393,7 @@ def write_sym(cell: str, nl: Netlist, intent: dict) -> Path:
 
 
 def macros() -> list[str]:
-    return sorted(p.stem for p in LIBDIR.glob("dig_*.oas"))
+    return sorted(p.stem for p in LIBDIR.glob("dig_*/dig_*.oas") if p.stem == p.parent.name)
 
 
 def main() -> None:
@@ -437,8 +437,7 @@ def main() -> None:
             raise SystemExit(f"{path}: module {nl.module}, not {c}")
         if not symbol_only:
             f, st = build_schematic(c, nl, intent)
-            sch = LIBDIR / f"{c}.sch"
-            sch.write_text(xschem.dump(f))
+            sch = write_cell_file(LIBDIR, c, ".sch", xschem.dump(f))
             print(f"{c}: {sch.relative_to(PROJECT)}: {st['instances']} cells, {st['labels']} labels, {st['ports']} ports"
                   f" ({st['skipped_physical']} physical cells not drawn)")
             for p in st["problems"]:

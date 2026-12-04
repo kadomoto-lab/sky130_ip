@@ -1,0 +1,43 @@
+version: 1
+ports: []
+instances:
+  X1:
+    symbol: sky130_ana_ip/ana_ibias_bmr/ana_ibias_bmr.sym
+    props: {}
+    pins: {VDD: vdd, VSS: '0', VBN: vbn, VBP: vbp, IOUT_N0: n0, IOUT_N1: n1, IOUT_P0: p0, IOUT_P1: p1}
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10u 1.8)}
+    pins: {p: vdd, m: '0'}
+  Rn0:
+    symbol: devices/res.sym
+    props: {m: '1', value: 50k}
+    pins: {P: vdd, M: n0a}
+  Vmn0:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0'}
+    pins: {p: n0a, m: n0}
+  Rn1:
+    symbol: devices/res.sym
+    props: {m: '1', value: 50k}
+    pins: {P: vdd, M: n1}
+  Rp0:
+    symbol: devices/res.sym
+    props: {m: '1', value: 50k}
+    pins: {P: p0, M: '0'}
+  Rp1:
+    symbol: devices/res.sym
+    props: {m: '1', value: 50k}
+    pins: {P: p1, M: '0'}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 20n 60u
+
+      .meas tran vn0_end FIND v(n0) AT=60u
+
+      .meas tran vp0_end FIND v(p0) AT=60u
+
+      .meas tran tstart_n WHEN i(vmn0)=6u RISE=1
+
+      .meas tran tstart_p WHEN v(p0)=0.3 RISE=1'}

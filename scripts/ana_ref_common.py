@@ -9,7 +9,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from schgen import Sch, write_symbol  # noqa: E402,F401
+from schgen import Sch, sym_ref, write_cell_file, write_symbol  # noqa: E402,F401
 
 import yaml  # noqa: E402
 
@@ -55,7 +55,7 @@ def resi(s: Sch, name, p, m, value):
 
 
 def dut(s: Sch, cell, name, pins):
-    s.inst(f"{LIBNAME}/{cell}.sym", name, pins)
+    s.inst(sym_ref(LIBNAME, cell), name, pins)
 
 
 # ---------------------------------------------------------------- cells
@@ -77,7 +77,7 @@ KIND = {"VDD": "supply", "VDD33": "supply", "VIN": "supply", "VSS": "ground"}
 
 
 def intent(cell, ports, sides, notes, items, kinds=None, supplies=None):
-    """Write <cell>.intent.yaml. ports: [(name, ipin|opin|iopin)], kinds: name -> port kind override,
+    """Write <cell>/<cell>.intent.yaml. ports: [(name, ipin|opin|iopin)], kinds: name -> port kind override,
     items: list of dicts (id, kind, text, spec...)."""
     kinds = kinds or {}
     pk = {}
@@ -91,7 +91,7 @@ def intent(cell, ports, sides, notes, items, kinds=None, supplies=None):
         it = dict(it)
         it.setdefault("source", {"by": "agent:ana-ref"})
         doc["items"].append(it)
-    (LIB / f"{cell}.intent.yaml").write_text(dump_yaml(doc))
+    write_cell_file(LIB, cell, ".intent.yaml", dump_yaml(doc))
 
 
 class _Dumper(yaml.SafeDumper):

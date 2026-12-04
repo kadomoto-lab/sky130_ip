@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Generate <cell>.intent.yaml for the dig-soc cells of sky130_dig_ip from the
+"""Generate <cell>/<cell>.intent.yaml (Undine cell folders) for the dig-soc cells of sky130_dig_ip from the
 RTL: ports (kind from direction / name, side W for inputs, E for outputs) and
-notes = the header comment of the .sv file (register map, timing).
+notes = the header comment of the <cell>/<cell>.sv file (register map, timing).
 Usage: python3 scripts/gen_dig_soc_intent.py
 """
 import os, re
 
 LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "libs", "sky130_dig_ip")
+
+
+def cell_file(cell, suffix):
+    """libs/sky130_dig_ip/<cell>/<cell><suffix>: the cell's folder (Undine project format 4)."""
+    return os.path.join(LIB, cell, cell + suffix)
+
+
 CELLS = ["dig_sync2", "dig_reset_sync", "dig_pulse_sync", "dig_clk_div", "dig_debounce", "dig_edge_detect",
          "dig_lfsr", "dig_crc", "dig_sync_fifo", "dig_async_fifo", "dig_ram_sp", "dig_regbank", "dig_apb_regbank",
          "dig_gpio", "dig_apb_gpio", "dig_timer", "dig_apb_timer", "dig_wdt", "dig_apb_wdt", "dig_apb_bridge",
@@ -39,7 +46,7 @@ def header(text):
 
 
 for c in CELLS:
-    text = open(os.path.join(LIB, c + ".sv")).read()
+    text = open(cell_file(c, ".sv")).read()
     notes = header(text)
     if c in EXTRA:
         notes += "\n\n" + EXTRA[c]
@@ -53,5 +60,5 @@ for c in CELLS:
             kind = {"input": "signal_in", "output": "signal_out", "inout": "inout"}[d]
         side = "W" if d == "input" else "E"
         y.append(f"  {n}: {{kind: {kind}, side: {side}}}")
-    open(os.path.join(LIB, c + ".intent.yaml"), "w").write("\n".join(y) + "\n")
+    open(cell_file(c, ".intent.yaml"), "w").write("\n".join(y) + "\n")
     print(c, len(ports(text)), "ports")

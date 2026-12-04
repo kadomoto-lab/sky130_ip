@@ -11,7 +11,7 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from schgen import Sch, write_symbol  # noqa: E402,F401
+from schgen import Sch, cell_file, sym_ref, write_symbol  # noqa: E402,F401
 
 LIB = HERE.parent / "libs" / "sky130_ana_ip"
 LIBNAME = "sky130_ana_ip"
@@ -43,7 +43,7 @@ class Tb(Sch):
         self.inst("devices/bsource.sym", name, {"p": p, "m": m}, VAR="V", FUNC=value)
 
     def dut(self, cell, name, pins):
-        self.inst(f"{LIBNAME}/{cell}.sym", name, pins)
+        self.inst(sym_ref(LIBNAME, cell), name, pins)
 
 
 def spec(sid, text, measure, testbench, min=None, max=None, **kw):
@@ -65,7 +65,7 @@ class _NoAlias(yaml.SafeDumper):
 def write_intent(cell: str, notes: str, ports: dict, items: list, supplies: dict | None = None,
                  views: dict | None = None) -> Path:
     """ports: name -> (kind, side). Keeps the uids of items already in the file (by id)."""
-    path = LIB / f"{cell}.intent.yaml"
+    path = cell_file(LIB, cell, ".intent.yaml")
     old_uids = {}
     if path.exists():
         try:
@@ -96,6 +96,7 @@ def write_intent(cell: str, notes: str, ports: dict, items: list, supplies: dict
            "items": its}
     if views:
         doc["views"] = views
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.dump(doc, Dumper=_NoAlias, sort_keys=False, width=110, allow_unicode=True))
     return path
 

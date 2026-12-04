@@ -1,0 +1,91 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  VnR:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.08'}
+    pins: {p: NR, m: '0'}
+  VpR:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.98 5e-07 0.98 6.7094e-07 1.18)}
+    pins: {p: PR, m: '0'}
+  VnF:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '0.72'}
+    pins: {p: NF, m: '0'}
+  VpF:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.82 5e-07 0.82 6.7094e-07 0.62)}
+    pins: {p: PF, m: '0'}
+  VpS:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 1.03 5e-07 1.03 5.001e-07 1.09)}
+    pins: {p: PS, m: '0'}
+  IbR:
+    symbol: devices/isource.sym
+    props: {value: 4.3u}
+    pins: {p: VDD, m: IBR}
+  MBR:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '1', W: '2', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: IBR, G: IBR, S: '0', B: '0'}
+  COR:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10f}
+    pins: {p: OR, m: '0'}
+  xR:
+    symbol: sky130_ana_ip/ana_rosc_cmp/ana_rosc_cmp.sym
+    props: {}
+    pins: {VDD: VDD, VSS: '0', INP: PR, INN: NR, IBN: IBR, EN: VDD, OUT: OR}
+  IbF:
+    symbol: devices/isource.sym
+    props: {value: 4.3u}
+    pins: {p: VDD, m: IBF}
+  MBF:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '1', W: '2', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: IBF, G: IBF, S: '0', B: '0'}
+  COF:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10f}
+    pins: {p: OF, m: '0'}
+  xF:
+    symbol: sky130_ana_ip/ana_rosc_cmp/ana_rosc_cmp.sym
+    props: {}
+    pins: {VDD: VDD, VSS: '0', INP: PF, INN: NF, IBN: IBF, EN: VDD, OUT: OF}
+  IbS:
+    symbol: devices/isource.sym
+    props: {value: 4.3u}
+    pins: {p: VDD, m: IBS}
+  MBS:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '1', W: '2', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: IBS, G: IBS, S: '0', B: '0'}
+  COS:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10f}
+    pins: {p: OS, m: '0'}
+  xS:
+    symbol: sky130_ana_ip/ana_rosc_cmp/ana_rosc_cmp.sym
+    props: {}
+    pins: {VDD: VDD, VSS: '0', INP: PS, INN: NR, IBN: IBS, EN: VDD, OUT: OS}
+code:
+- name: sim
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 10p 1.2u
+
+      .meas tran tdr TRIG v(PR) VAL=1.08 RISE=1 TARG v(OR) VAL=0.9 RISE=1
+
+      .meas tran tdf TRIG v(PF) VAL=0.72 FALL=1 TARG v(OF) VAL=0.9 FALL=1
+
+      .meas tran tds TRIG v(PS) VAL=1.08 RISE=1 TARG v(OS) VAL=0.9 RISE=1'}

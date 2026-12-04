@@ -1,0 +1,29 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1.8'}
+    pins: {p: VDD, m: '0'}
+  Ib:
+    symbol: devices/isource.sym
+    props: {value: 10u}
+    pins: {p: VDD, m: IBIAS}
+  Vin:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0.7 1u 0.7 1.002u 1.2 2u 1.2)}
+    pins: {p: INP, m: '0'}
+  CL:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 5p}
+    pins: {p: OUT, m: '0'}
+  x1:
+    symbol: sky130_ana_ip/ana_ota_miller/ana_ota_miller.sym
+    props: {}
+    pins: {VDD: VDD, INP: INP, INN: OUT, IBIAS: IBIAS, EN: VDD, OUT: OUT, VSS: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '.tran 1n 2u
+
+      .save all'}
