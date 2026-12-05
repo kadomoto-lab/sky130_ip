@@ -5,7 +5,7 @@ Adds to the real cells' intents:
     a behavioural <cell>_beh (scripts/gen_standins.py), its accuracy from the spec-by-spec comparison (check_specs at
     tt, once real and once with substitute {<cell>: <cell>_beh});
   - integration constraints (ids ci1.., kind constraint, rule {type: integration, ports: [...]}) with the numbers an
-    integrator needs and where they come from (mostly the sky130_soc tape-out examples).
+    integrator needs and where they come from (mostly the sky130_soc tape-out-ready examples).
 
 Idempotent: items are matched by id; an existing item keeps its uid and is replaced in place, others are appended.
 Items with source.by agent:integration that are no longer listed here are removed. Rerun after any gen_* generator
@@ -38,9 +38,11 @@ STANDINS = {
     "ana_tgate": "tt check_specs 2/2 real and stand-in. Ron 590 vs 584 Ohm (+1 %); off leakage fitted at -40/27/125 C "
                  "(3.4 pA / 1.0 nA / 0.24 uA at 1.8 V). No charge injection, no corner or VDD dependence.",
     "ana_pfd": "6/6 both. UP-DN width at 1 ns / 50 ps / 8 ns errors: 1.000 vs 1.009 ns, 50 vs 56.8 ps, 8.00 vs 7.98 ns; "
-               "reset pulse 231 vs 229 ps (blind zone kept). Ideal edges, tt only.",
+               "reset pulse 231 vs 229 ps. Ideal edges, tt only. Always powers up with UP = DN = 0 (flip-flops ic=0); the real "
+               "cell can power up latched, so check the flush (ci1) with the real ana_pfd. Static phase offset and VCTRL ripple are not reproduced in a loop (PLL top 4 vs 50 ps): judge them with the real cells.",
     "ana_cp": "9/9 both. UP/DN 19.7 vs 19.68/19.81 uA; compliance 0.990 vs 0.990/0.991. Fixed 0.97 % mismatch (real "
-              "1.6 % at 27 C, 5.2 % at 125 C), no charge sharing (net charge ~0 vs 1.2 fC), leakage 0.09 vs 5 pA.",
+              "1.6 % at 27 C, 5.2 % at 125 C), no charge sharing (net charge ~0 vs 1.2 fC), leakage 0.09 vs 5 pA. "
+              "Static phase offset and VCTRL ripple are not reproduced in a loop (PLL top 4 vs 50 ps): judge them with the real cells.",
     "ana_vco_cs": "7/7 both. f(0.6 V) 61.0 vs 60.9 MHz at 27 C, within 3.1 % over -40..125 C and at 1.6 V; Kvco 347.0 vs "
                   "347.1 MHz/V; Idd 100.6 vs 99.9 uA. No supply pushing (0 vs 5.2 %/100 mV); start-up 114-126 vs "
                   "139-140 ns.",
@@ -72,11 +74,15 @@ STANDINS = {
 CONSTRAINTS = {
     "ana_pfd": [
         ("must", ["REF", "FB", "UP", "DN"],
-         "Keep the PFD tri-state with its own reset: do not add an extra reset / flush, gate UP/DN, or latch them; "
-         "edges that arrive within ~1 ns of each other are dropped (blind zone ~1 ns = reset pulse 0.23-0.76 ns + "
-         "flip-flop delay), so keep the reference period above ~20 ns.",
-         "sky130_soc soc_tt_pll review: a latched/flushed PFD left VCTRL 0.22 V off and measured Kvco 38 % low (201 vs "
-         "326.5 MHz/V). tb_pll_pfd_flush (job 20261205-085726-0009): REF and FB within +-400 ps give UP = DN = 0."),
+         "ana_pfd has no reset. Before using UP/DN after power-up, a reset, or opening a loop that had not locked, "
+         "flush it with one REF and one FB edge together (skew within +-400 ps, e.g. both through OR gates driven by "
+         "one pulse), or close the loop and wait for lock before opening it. Without this, UP or DN can stay "
+         "latched. Phase errors close to +-2 pi that fall inside the reset pulse (0.32..0.59 ns over corners) are "
+         "lost; there is no dead zone for small errors (50 ps lead -> 50 ps).",
+         "sky130_soc soc_tt_pll (B1 review problem 1): without the paired flush (pll_glue_beh_nopair) a latched PFD left "
+         "VCTRL 0.22 V off and the measured Kvco 38 % low (201 vs 326.5 MHz/V); with it, tb_pll_pfd_flush (job "
+         "20261205-085726-0009) ends with UP = DN = 0 from the states 0 / UP / DN for any skew within +-400 ps. "
+         "Reset pulse and 50 ps lead: ana_pfd s2/s4."),
     ],
     "ana_cp": [
         ("should", ["OUT", "UP", "DN"],
@@ -109,8 +115,8 @@ CONSTRAINTS = {
     ],
     "ana_tgate": [
         ("should", ["A", "B", "EN"],
-         "Off leakage ~1 uA at 125 C with 1.8 V across (2.5 uA fs, 1.22 uA ff post-layout): for a high-impedance "
-         "node (loop filter, held sample) use a T-switch (two series gates, middle node tied to a fixed level) "
+         "Off leakage with 1.8 V across at 125 C: 0.24 uA tt schematic, 1.22 uA ff and 2.5 uA fs post-layout (the "
+         "stand-in models the tt 0.24 uA, so a top run with it is optimistic): for a high-impedance node (loop filter, held sample) use a T-switch (two series gates, middle node tied to a fixed level) "
          "instead of one gate.",
          "sky130_soc soc_tt_pll: a single gate on the loop-filter tap gave 4.6 / 7.7 ns phase offset at 125 C; the "
          "T-switch brought it to <= 93 ps."),
@@ -118,10 +124,12 @@ CONSTRAINTS = {
     ],
     "ana_cdac8": [
         ("must", ["VIN"],
-         "Drive VIN from a low impedance or put >= 5 pF on it: the sampling kick through a 500 Ohm source moved later "
-         "conversions by -0.11 V and the first conversion by -0.70 V (-0.82 V at ss -40 C); discard the first code "
-         "after enable. Gain error from the pedestal is +0.21 % / -2.1 mV.",
-         "sky130_soc soc_tt_sar run 20261205-055258-000b."),
+         "Drive VIN from a low impedance or put >= 5 pF on it: with a 500 Ohm source the sampling kick pulls the VIN "
+         "pin itself below ground, to -0.110 V at tt (-0.25 V at ss -40 C) at the start of each later conversion and "
+         "to -0.70 V (-0.82 V at ss -40 C) at the first, which forward-biases the sample switch junction (spec s13 "
+         "asks > -0.3 V). The codes stay within 1 LSB DC error; discard the first code after enable (bootstrap not "
+         "yet charged). Gain error from the pedestal is +0.21 % / -2.1 mV.",
+         "sky130_soc soc_tt_sar run 20261205-055258-000b (A1 SAR fix report); ana_cdac8 s13."),
         ("should", ["SAMPLE"],
          "Hold SAMPLE high >= 5 ns before each conversion (track 6.7 ns to 1 mV at tt, 30 ns spec) and keep the "
          "bootstrap off between conversions.",
@@ -172,23 +180,27 @@ CONSTRAINTS = {
          "Time the macro per corner: clk->rdata 2.1 ns (ff) .. 5.7 ns (ss); inputs need hold 1.17 / 1.78 / 3.27 ns "
          "(ff / tt / ss) after clk. It is a flop RAM: 878.19 x 888.91 um (0.78 mm2), 120,316 instances, 42 mW at a "
          "20 ns clock.",
-         "sky130_soc cf_sta_macros.sh STA per corner; hardening jobs 20261205-011632-0007 / 20261205-022713-0007."),
+         "sky130_soc cf_sta_macros.sh STA per corner on its re-hardened copy (same RTL); hardening jobs 20261205-011632-0007 / 20261205-022713-0007."),
         ("should", ["clk", "addr", "wdata", "rdata"],
-         "The LEF puts every pin on the S edge (the intent says W/E): floorplan for that. Rename the GDS cells on "
-         "import (they clash with other macros' cell names). It holds 201 diode_2 antenna cells: see the diode "
-         "constraint.",
-         "sky130_soc Caravel MCU integration."),
+         "The package macro has its pins where the intent puts them (clk, cs, we, be, addr, wdata on W, rdata on E). "
+         "To put them elsewhere, harden it again with a pin-order file (sky130_soc did, all pins on S, so its LEF "
+         "differs from this one). Rename the GDS cells on import (they clash with other macros' cell names). It "
+         "holds 201 diode_2 antenna cells: see the diode constraint.",
+         "Package hardening run 20261129-132437-0001 (cs-f391ec) LEF; sky130_soc Caravel MCU integration "
+         "(flows/dig_ram_sp.pin_order.cfg, C1 build report)."),
         ("should", ["clk"], DIODE, DIODE_WHY),
     ],
     "dig_reset_sync": [
         ("should", ["rst_n", "rst_n_out"],
-         "LibreLane's SYNCASYNCNET check flags the `sr` shift chain (dig_reset_sync.sv line 14) as an async net into "
-         "a sync input; it is a false positive for a reset synchroniser: waive it or split the vector into separate "
-         "flops.",
-         "sky130_soc hardening runs."),
+         "Verilator lint (Undine lint_rtl) reports SYNCASYNCNET on the `sr` shift chain (dig_reset_sync.sv line 14) "
+         "in every top that contains it, because the vector is both reset asynchronously and used as data; it is a "
+         "false positive for a reset synchroniser: waive it in the top. The package-side fix (split `sr` into "
+         "separate registers) is planned, not done in 0.3.0.",
+         "sky130_soc Caravel MCU lint of cf_mcu_core, user_project_wrapper and tb_cf_mcu_soc (C1 build and fix "
+         "reports); lint_rtl dig_soc_top in this package."),
     ],
     "dig_clk_div": [
-        ("should", ["clk", "rst_n", "en", "div"],
+        ("should", ["clk", "rst_n", "en"] + [f"div[{i}]" for i in range(15, -1, -1)],
          "The hardened macro has its W-edge met3 pins at 4.08 um pitch (clk y 3.06, rst_n 7.14, en 11.22, div[0] "
          "15.3 .. div[15] 76.5 um); route them at least 3.68 um apart (LibreLane min distance). div < 2 acts as 2 "
          "and div is taken once per output period. It holds 4 diode_2 cells (see the diode constraint).",
@@ -198,8 +210,9 @@ CONSTRAINTS = {
     "dig_sar_ctrl": [
         ("must", ["cmp", "clk", "sample"],
          "It samples cmp on the rising clk edge: strobe the comparator with the inverted clock (ana_comp_strongarm "
-         "CLK = ~clk) so the decision is ready. Reset / idle hold sample = 0, and the first code after reset starts "
-         "from 0x00.",
+         "CLK = ~clk) so the decision is ready. Reset / idle hold sample = 0, and dac sits at 0x00 until "
+         "the first start (the first trial code, midscale 0x80, appears with sample = 1), so the bottom plates see "
+         "code 0 before the first conversion.",
          "sky130_soc soc_tt_sar (ana_cdac8 + ana_comp_strongarm + dig_sar_ctrl)."),
     ],
 }

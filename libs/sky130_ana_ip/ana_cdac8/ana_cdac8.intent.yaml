@@ -281,14 +281,16 @@ items:
 - id: ci1
   kind: constraint
   strength: must
-  text: 'Drive VIN from a low impedance or put >= 5 pF on it: the sampling kick through a 500 Ohm source moved later conversions
-    by -0.11 V and the first conversion by -0.70 V (-0.82 V at ss -40 C); discard the first code after enable. Gain error
-    from the pedestal is +0.21 % / -2.1 mV.'
+  text: 'Drive VIN from a low impedance or put >= 5 pF on it: with a 500 Ohm source the sampling kick pulls the VIN pin
+    itself below ground, to -0.110 V at tt (-0.25 V at ss -40 C) at the start of each later conversion and to -0.70 V (-0.82
+    V at ss -40 C) at the first, which forward-biases the sample switch junction (spec s13 asks > -0.3 V). The codes stay
+    within 1 LSB DC error; discard the first code after enable (bootstrap not yet charged). Gain error from the pedestal
+    is +0.21 % / -2.1 mV.'
   rule:
     type: integration
     ports:
     - VIN
-  reason: sky130_soc soc_tt_sar run 20261205-055258-000b.
+  reason: sky130_soc soc_tt_sar run 20261205-055258-000b (A1 SAR fix report); ana_cdac8 s13.
   source:
     by: agent:integration
   uid: 9e197d7128db

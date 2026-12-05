@@ -43,7 +43,8 @@ items:
   kind: constraint
   strength: must
   text: 'It samples cmp on the rising clk edge: strobe the comparator with the inverted clock (ana_comp_strongarm CLK =
-    ~clk) so the decision is ready. Reset / idle hold sample = 0, and the first code after reset starts from 0x00.'
+    ~clk) so the decision is ready. Reset / idle hold sample = 0, and dac sits at 0x00 until the first start (the first
+    trial code, midscale 0x80, appears with sample = 1), so the bottom plates see code 0 before the first conversion.'
   rule:
     type: integration
     ports:

@@ -48,15 +48,18 @@ items:
     - be
     - cs
     - rdata
-  reason: sky130_soc cf_sta_macros.sh STA per corner; hardening jobs 20261205-011632-0007 / 20261205-022713-0007.
+  reason: sky130_soc cf_sta_macros.sh STA per corner on its re-hardened copy (same RTL); hardening jobs 20261205-011632-0007
+    / 20261205-022713-0007.
   source:
     by: agent:integration
   uid: bdfed5f48746
 - id: ci2
   kind: constraint
   strength: should
-  text: 'The LEF puts every pin on the S edge (the intent says W/E): floorplan for that. Rename the GDS cells on import
-    (they clash with other macros'' cell names). It holds 201 diode_2 antenna cells: see the diode constraint.'
+  text: 'The package macro has its pins where the intent puts them (clk, cs, we, be, addr, wdata on W, rdata on E). To put
+    them elsewhere, harden it again with a pin-order file (sky130_soc did, all pins on S, so its LEF differs from this one).
+    Rename the GDS cells on import (they clash with other macros'' cell names). It holds 201 diode_2 antenna cells: see
+    the diode constraint.'
   rule:
     type: integration
     ports:
@@ -64,7 +67,8 @@ items:
     - addr
     - wdata
     - rdata
-  reason: sky130_soc Caravel MCU integration.
+  reason: Package hardening run 20261129-132437-0001 (cs-f391ec) LEF; sky130_soc Caravel MCU integration (flows/dig_ram_sp.pin_order.cfg,
+    C1 build report).
   source:
     by: agent:integration
   uid: d25896a8c8e4

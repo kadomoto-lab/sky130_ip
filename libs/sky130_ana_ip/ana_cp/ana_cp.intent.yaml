@@ -212,8 +212,9 @@ items:
   rule:
     type: stand_in
     cell: sky130_ana_ip/ana_cp_beh
-    accuracy: 9/9 both. UP/DN 19.7 vs 19.68/19.81 uA; compliance 0.990 vs 0.990/0.991. Fixed 0.97 % mismatch (real 1.6 %
-      at 27 C, 5.2 % at 125 C), no charge sharing (net charge ~0 vs 1.2 fC), leakage 0.09 vs 5 pA.
+    accuracy: '9/9 both. UP/DN 19.7 vs 19.68/19.81 uA; compliance 0.990 vs 0.990/0.991. Fixed 0.97 % mismatch (real 1.6
+      % at 27 C, 5.2 % at 125 C), no charge sharing (net charge ~0 vs 1.2 fC), leakage 0.09 vs 5 pA. Static phase offset
+      and VCTRL ripple are not reproduced in a loop (PLL top 4 vs 50 ps): judge them with the real cells.'
   source:
     by: agent:integration
   uid: 24a823b85288

@@ -28,9 +28,9 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 
 **Changes in 0.3.0**: integration constraints. The intents of `dig_ram_sp`, `dig_reset_sync`, `dig_clk_div` and
 `dig_sar_ctrl` carry constraints of rule type `integration` (timing per corner, pin placement, a lint waiver, the
-comparator strobe, the `diode_2` model bug) with numbers from the sky130_soc tape-out examples; see
-[section 9](#9-integrating-this-library). The RTL, macros and layouts are those of 0.2.0. Additive, so a minor
-version; released together with `sky130_ana_ip` 0.3.0 (behavioural stand-ins of the analog blocks).
+comparator strobe, the `diode_2` model bug) with numbers from the sky130_soc tape-out-ready examples; see
+[section 9](#9-integrating-this-library). The RTL, macros and layouts are those of 0.2.0. pkg check asks only for
+a patch bump; it is a minor version to be released together with `sky130_ana_ip` 0.3.0 (behavioural stand-ins of the analog blocks).
 
 **Changes in 0.2.0**: one folder per cell. Each cell's files moved from the top of the library into its cell
 folder (`dig_crc/dig_crc.sv`, `.sym`, `.sch`, `.oas`, ...), as Undine's project format 4 arranges a library, and a schematic
@@ -725,7 +725,7 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
 
 ## 9. Integrating this library
 
-Since 0.3.0 the intents of the macros that the sky130_soc tape-out examples (Tiny Tapeout PLL and SAR tiles, a
+Since 0.3.0 the intents of the macros that the sky130_soc tape-out-ready examples (Tiny Tapeout PLL and SAR tiles, a
 Caravel MCU) put into tops carry integration constraints: items of kind `constraint` with
 `rule: {type: integration, ports: [...]}` (ids `ci1`.., `source.by: agent:integration`), strength `must` or `should`,
 each with its numbers and its source in `reason`. Undine keeps rule types it does not know "for people only": they
@@ -735,10 +735,10 @@ after a generator rewrites an intent.
 | Cell | Strength | Ports | Constraint |
 |---|---|---|---|
 | `dig_ram_sp` | must | clk, addr, wdata, we, be, cs, rdata | time it per corner: clk -> rdata 2.1 ns (ff) .. 5.7 ns (ss); input hold 1.17 / 1.78 / 3.27 ns (ff / tt / ss). A flop RAM: 878.19 x 888.91 um (0.78 mm2), 120,316 instances, 42 mW at a 20 ns clock |
-| `dig_ram_sp` | should | clk, addr, wdata, rdata | the LEF has every pin on the S edge (the intent says W / E); rename its GDS cells on import (names clash with other macros); 201 `diode_2` cells inside |
-| `dig_reset_sync` | should | rst_n, rst_n_out | LibreLane's SYNCASYNCNET flags the `sr` chain (`dig_reset_sync.sv` line 14): a false positive for a reset synchroniser; waive it or split the vector into separate flops |
-| `dig_clk_div` | should | clk, rst_n, en, div | W-edge met3 pins at 4.08 um pitch (clk y 3.06, rst_n 7.14, en 11.22, div[0] 15.3 .. div[15] 76.5 um): route them at least 3.68 um apart; div < 2 acts as 2; div is taken once per output period; 4 `diode_2` cells inside |
-| `dig_sar_ctrl` | must | cmp, clk, sample | it samples cmp on the rising clk: strobe the comparator with ~clk (`ana_comp_strongarm` CLK = ~clk); reset / idle hold sample = 0; the first code after reset starts from 0x00 |
+| `dig_ram_sp` | should | clk, addr, wdata, rdata | the package macro's pins follow the intent (W, rdata on E); sky130_soc hardened its own copy with all pins on S through a pin-order file, so re-harden the same way if you need other sides; rename its GDS cells on import (names clash with other macros); 201 `diode_2` cells inside |
+| `dig_reset_sync` | should | rst_n, rst_n_out | Verilator lint (Undine `lint_rtl`) reports SYNCASYNCNET on the `sr` chain (`dig_reset_sync.sv` line 14) in every top that contains it (sky130_soc `cf_mcu_core`, `user_project_wrapper`): a false positive for a reset synchroniser, waive it; splitting `sr` into separate registers in the package is an open item |
+| `dig_clk_div` | should | clk, rst_n, en, div[15:0] | W-edge met3 pins at 4.08 um pitch (clk y 3.06, rst_n 7.14, en 11.22, div[0] 15.3 .. div[15] 76.5 um): route them at least 3.68 um apart; div < 2 acts as 2; div is taken once per output period; 4 `diode_2` cells inside |
+| `dig_sar_ctrl` | must | cmp, clk, sample | it samples cmp on the rising clk: strobe the comparator with ~clk (`ana_comp_strongarm` CLK = ~clk); reset / idle hold sample = 0; dac sits at 0x00 until the first start (the first trial code 0x80 comes with sample = 1), so the bottom plates see code 0 before the first conversion |
 | `dig_ram_sp`, `dig_clk_div` | should | clk / clk_out | the `diode_2` model bug below |
 
 **The `diode_2` model bug.** The PDK's `sky130_fd_pr` model behind `sky130_fd_sc_hd__diode_2` (the antenna diode

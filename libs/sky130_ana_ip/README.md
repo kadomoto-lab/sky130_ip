@@ -19,7 +19,7 @@ the real cell's pins), for fast top-level runs; see [section 4](#4-integrating-t
 | | |
 |---|---|
 | Package | `sky130_ana_ip` 0.3.0, Apache-2.0 |
-| Changes in 0.3.0 | Integration-ready: behavioural stand-ins `<cell>_beh` for 12 cells (`ana_tgate`, `ana_pfd`, `ana_cp`, `ana_vco_cs`, `ana_ibias_bmr`, `ana_comp_strongarm`, `ana_cdac8`, `ana_bgr`, `ana_por`, `ana_ring_osc`, `ana_relax_osc`, `ana_ldo`), each declared in the real cell's intent (`xs1`, rule type `stand_in`) with its spec-by-spec agreement; integration constraints (rule type `integration`) with numbers from the sky130_soc tape-outs; example tops `tb_ana_pll_sys_beh`, `tb_ana_sar8_sys_beh`, `tb_ana_power_sys_beh`; section 4 of this README. The transistor-level cells, their layouts and specs are those of 0.2.0. Additive, so a minor version |
+| Changes in 0.3.0 | Integration-ready: behavioural stand-ins `<cell>_beh` for 12 cells (`ana_tgate`, `ana_pfd`, `ana_cp`, `ana_vco_cs`, `ana_ibias_bmr`, `ana_comp_strongarm`, `ana_cdac8`, `ana_bgr`, `ana_por`, `ana_ring_osc`, `ana_relax_osc`, `ana_ldo`), each declared in the real cell's intent (`xs1`, rule type `stand_in`) with its spec-by-spec agreement; integration constraints (rule type `integration`) with numbers from the sky130_soc tape-out-ready examples; example tops `tb_ana_pll_sys_beh`, `tb_ana_sar8_sys_beh`, `tb_ana_power_sys_beh`; section 4 of this README. The transistor-level cells, their layouts and specs are those of 0.2.0. Only additions and intent changes (pkg check requires a patch bump); released as a minor version to mark the new integration interface, together with `sky130_dig_ip` 0.3.0 |
 | Changes in 0.2.0 | One folder per cell: each cell's files moved from the top of the library into its cell folder (`ana_bgr/ana_bgr.sch`, `.sym`, `.oas`, ...), as Undine's project format 4 arranges a library, and a schematic places a cell as `sky130_ana_ip/<cell>/<cell>.sym`. The cells themselves are those of 0.1.1. Needs an Undine with cell folders (project format 4); an older Undine installs 0.1.x only. A minor version, since in 0.x that is the breaking one |
 | Changes in 0.1.1 | The first public release, from https://github.com/kadomoto-lab/sky130_ip and the default package index. The cells are those of 0.1.0; only the manifest's `repository` changed |
 | PDK | SKY130A, primitives `sky130_fd_pr`. Drawn and checked on PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`), the only commit the manifest accepts |
@@ -333,9 +333,9 @@ cells.
 
 | Stand-in | Specs met (real / stand-in) | Agreement (stand-in vs real, tt) | Not modelled |
 |---|---|---|---|
-| `ana_tgate_beh` | 2/2 / 2/2 | Ron 590 vs 584 Ohm; off leakage fitted at -40 / 27 / 125 C (3.4 pA / 1.0 nA / 0.24 uA) | charge injection, VDD dependence |
-| `ana_pfd_beh` | 6/6 / 6/6 | UP-DN width 1.000 vs 1.009 ns (1 ns), 50 vs 56.8 ps (50 ps), 8.00 vs 7.98 ns; reset pulse 231 vs 229 ps (blind zone kept) | edge rates, supply dependence |
-| `ana_cp_beh` | 9/9 / 9/9 | UP / DN 19.7 vs 19.68 / 19.81 uA; compliance 0.990 vs 0.990 | mismatch is a fixed 0.97 % (real 1.6 % at 27 C, 5.2 % at 125 C); no charge sharing (net charge ~0 vs 1.2 fC); leakage 0.09 vs 5 pA |
+| `ana_tgate_beh` | 2/2 / 2/2 | Ron 590 vs 584 Ohm; off leakage fitted at -40 / 27 / 125 C (3.4 pA / 1.0 nA / 0.24 uA) | charge injection, VDD dependence, corners (post-layout ff / fs leak 1.22 / 2.5 uA at 125 C) |
+| `ana_pfd_beh` | 6/6 / 6/6 | UP-DN width 1.000 vs 1.009 ns (1 ns), 50 vs 56.8 ps (50 ps), 8.00 vs 7.98 ns; reset pulse 231 vs 229 ps | edge rates, supply dependence; always powers up with UP = DN = 0, while the real cell can power up latched (check the flush with the real `ana_pfd`); static phase offset in a loop |
+| `ana_cp_beh` | 9/9 / 9/9 | UP / DN 19.7 vs 19.68 / 19.81 uA; compliance 0.990 vs 0.990 | mismatch is a fixed 0.97 % (real 1.6 % at 27 C, 5.2 % at 125 C); no charge sharing (net charge ~0 vs 1.2 fC); leakage 0.09 vs 5 pA; static phase offset and ripple in a loop |
 | `ana_vco_cs_beh` | 7/7 / 7/7 | f(0.6 V) 61.0 vs 60.9 MHz at 27 C, within 3.1 % over -40..125 C and at 1.6 V; Kvco 347.0 vs 347.1 MHz/V; Idd 100.6 vs 99.9 uA; start-up 114..126 vs 139..140 ns | supply pushing (0 vs up to 5.2 % per 100 mV), jitter |
 | `ana_ibias_bmr_beh` | 9/9 / 9/9 | IOUT 8.53 vs 8.47 uA (+0.7 %), -40 / 125 C within 0.7 %; VDD 1.6 -> 2.0 V change 3.24 / 3.64 vs 3.25 / 3.33 % (N / P); start-up within 5.4 %; Idd 33.9 vs 34.2 uA | corners (use `Vk`) |
 | `ana_comp_strongarm_beh` | 9/9 / 9/9 | decision time 367 / 275 ps vs 367 / 281 ps at 1 mV (rise / fall); power 28.8 vs 25.4 uW | overdrive and CM dependence (10 mV: 367 vs 317 ps), noise, kickback, offset is a fixed 80 uV |
@@ -353,6 +353,10 @@ System runs (tt, 27 C), real cells vs the stand-ins:
 | `tb_ana_pll_sys` (12 us transient, 160 MHz out) | locks at 11.5 us; VCTRL 0.9489 V, ripple 0.08 mV pp; phase error 50 ps; supply 215 uA | locks at the same edge; VCTRL 0.9460 V, ripple 0.21 mV pp; phase error 4 ps; supply 169 uA | 122 s -> 5.3 s (23x) |
 | `tb_ana_sar8_sys` (5 MS/s, 256-point FFT, record from conversion 1) | ENOB 7.80 (`ana_cdac8` s6); DC error 1 LSB (s7) | ENOB 7.87; DC error 1 LSB | 126 s -> 14 s (9x) |
 | `tb_ana_power_sys` (check_specs, 8 specs) | 7/8 met (sys_n2 has no value in either); VOUT peak at start-up 1.856 V, release 149 us, VIN current 1.40 mA | 7/8; VOUT peak 1.806 V (no bandgap overshoot), release 167 us, VIN current 1.24 mA; VREF 1.1491 vs 1.1494 V | |
+
+The PLL row agrees on lock time and VCTRL but not on static phase offset (4 vs 50 ps), ripple or supply current:
+those come from the charge pump's residual error and leakage, which the stand-ins do not reproduce. Judge static
+phase offset and ripple with the real cells.
 
 The SAR record must start after conversion 0: from 220 ns (conversion 0 included, its bootstrap capacitor not yet
 charged) the real cells give ENOB 7.07 and the stand-ins still 7.87, because the stand-in has no bootstrap start-up.
@@ -374,20 +378,20 @@ The stand-ins are generated: `scripts/gen_standins.py` (models, fitted data in `
 
 The cells' intents carry constraints of kind `constraint` with `rule: {type: integration, ports: [...]}` (ids `ci1`..,
 `source.by: agent:integration`): what a top must (`must`) or should (`should`) do around those ports, each with its
-numbers and its source in `reason`. Most come from the sky130_soc tape-out examples (Tiny Tapeout PLL and SAR tiles,
+numbers and its source in `reason`. Most come from the sky130_soc tape-out-ready examples (Tiny Tapeout PLL and SAR tiles,
 a Caravel MCU) that use this package. Undine keeps rule types it does not know "for people only", so they show in the
 intent and in reviews and are not checked by a flow yet. In short:
 
 | Cell | Strength | Ports | Constraint |
 |---|---|---|---|
-| `ana_pfd` | must | REF, FB, UP, DN | keep it tri-state with its own reset: no extra reset / flush, no latching or gating of UP / DN (a latched PFD left VCTRL 0.22 V off and Kvco 38 % low); blind zone ~1 ns, so keep the reference period above ~20 ns |
+| `ana_pfd` | must | REF, FB, UP, DN | it has no reset: after power-up, a reset or opening an unlocked loop, flush it with one REF and one FB edge together (skew within +-400 ps, tb_pll_pfd_flush job 20261205-085726-0009), or close the loop and wait for lock; otherwise UP or DN can stay latched (VCTRL 0.22 V off, Kvco 38 % low: 201 vs 326.5 MHz/V). No dead zone for small errors; near-2 pi errors inside the 0.32..0.59 ns reset pulse are lost |
 | `ana_cp` | should | OUT, UP, DN | budget net charge 1.2..1.3 fC per cycle, mismatch 1.6 % (27 C) .. 5.2 % (125 C), 6.4 % post-layout; static phase offset 15..92 ps schematic, 204 ps post-layout (ss -40 C); keep VOUT 0.5..1.3 V |
 | `ana_cp` | must | IBIAS | a 10 uA reference into IBIAS (pin at ~0.85 V); output ~1.97 x IBIAS |
 | `ana_cp` | should | UP, DN, OUT | under the TT DRC deck split the psdm over the 30 gate contacts (MR_licon.SP.6) |
 | `ana_vco_cs` | should | VCTRL, OUT | design the loop for Kvco 196..376 MHz/V (corners and post-layout), not 347; supply pushing up to 5 % per 100 mV |
 | `ana_ibias_bmr` | should | outputs, VBN, VBP | size for 0.65..1.75 x 8.5 uA (5.4..14.8 uA with the resistor spread), mismatch sigma 4.9 %; starts above VDD ~1.35 V; VBN / VBP are gate-only taps |
-| `ana_tgate` | should | A, B, EN | off leakage ~1 uA at 125 C (2.5 uA fs): use a T-switch on a high-impedance node (a single gate gave a 4.6 / 7.7 ns PLL phase offset, the T-switch <= 93 ps) |
-| `ana_cdac8` | must | VIN | low source impedance or >= 5 pF on VIN (a 500 Ohm source: -0.11 V on later codes, -0.70 V on the first); discard the first code |
+| `ana_tgate` | should | A, B, EN | off leakage at 125 C, 1.8 V across: 0.24 uA tt schematic (what the stand-in models), 1.22 uA ff / 2.5 uA fs post-layout: use a T-switch on a high-impedance node (a single gate gave a 4.6 / 7.7 ns PLL phase offset, the T-switch <= 93 ps) |
+| `ana_cdac8` | must | VIN | low source impedance or >= 5 pF on VIN: with a 500 Ohm source the kick pulls the VIN pin to -0.110 V (tt; -0.25 V ss -40 C) in later conversions and -0.70 V (-0.82 V) in the first, forward-biasing the sample switch junction (s13: > -0.3 V); codes stay within 1 LSB; discard the first code |
 | `ana_cdac8` | should | SAMPLE; D0..D7, TOP, VREFP, VREFN | SAMPLE high >= 5 ns before each conversion; pins D0..D7 bottom edge, TOP met4, VREFP / VREFN met3; keep TOP short |
 | `ana_comp_strongarm` | should | INP, INN, CLK | in-situ threshold +3.1 mV (+2.0..+3.8) next to a floating 5.1 pF CDAC top plate, mismatch sigma 4.2..4.6 mV; CM 0.85..1.2 V |
 | `ana_bgr` | should | VREF | ~100 kOhm output: buffer before any load; +-23 mV untrimmed; overshoots at start-up |

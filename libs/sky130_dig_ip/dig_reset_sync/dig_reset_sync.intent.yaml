@@ -27,14 +27,17 @@ items:
 - id: ci1
   kind: constraint
   strength: should
-  text: 'LibreLane''s SYNCASYNCNET check flags the `sr` shift chain (dig_reset_sync.sv line 14) as an async net into a sync
-    input; it is a false positive for a reset synchroniser: waive it or split the vector into separate flops.'
+  text: 'Verilator lint (Undine lint_rtl) reports SYNCASYNCNET on the `sr` shift chain (dig_reset_sync.sv line 14) in every
+    top that contains it, because the vector is both reset asynchronously and used as data; it is a false positive for a
+    reset synchroniser: waive it in the top. The package-side fix (split `sr` into separate registers) is planned, not done
+    in 0.3.0.'
   rule:
     type: integration
     ports:
     - rst_n
     - rst_n_out
-  reason: sky130_soc hardening runs.
+  reason: sky130_soc Caravel MCU lint of cf_mcu_core, user_project_wrapper and tb_cf_mcu_soc (C1 build and fix reports);
+    lint_rtl dig_soc_top in this package.
   source:
     by: agent:integration
   uid: 988e90d3c6ad
