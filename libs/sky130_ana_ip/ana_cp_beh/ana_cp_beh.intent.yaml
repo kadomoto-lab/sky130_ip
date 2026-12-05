@@ -1,0 +1,30 @@
+version: 1
+notes: 'Behavioural stand-in of ana_cp (same pins, same order): UP = 1 sources and DN = 1 sinks 1.97 x the current taken
+  by IBIAS (19.7 uA at the nominal 10 uA, as the real pump at tt 27 C), with the compliance of the cascoded sources (tanh(V
+  / 0.15 V) from each rail: 99 % at 0.4 V and 1.4 V); both off: the output floats (1e13 Ohm, 50 fF). IBIAS is an nMOS-diode-like
+  input (0.85 V at 10 uA), so the pump follows a bias generator''s spread. UP / DN switch at VDD / 2. Supply current ~70
+  uA. Not modelled: UP / DN mismatch (systematic 1.6 % at tt 27 C, 5 % at 125 C; random sigma ~1.5 %), the net charge of
+  a simultaneous UP + DN pulse (1..2 fC per pulse in 0.5 .. 1.3 V, more outside), switching transients, corners.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  UP:
+    kind: signal_in
+    side: W
+  DN:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

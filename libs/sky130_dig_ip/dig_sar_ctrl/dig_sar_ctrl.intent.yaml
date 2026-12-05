@@ -38,3 +38,19 @@ ports:
 supplies:
   VPWR: supply
   VGND: ground
+items:
+- id: ci1
+  kind: constraint
+  strength: must
+  text: 'It samples cmp on the rising clk edge: strobe the comparator with the inverted clock (ana_comp_strongarm CLK =
+    ~clk) so the decision is ready. Reset / idle hold sample = 0, and the first code after reset starts from 0x00.'
+  rule:
+    type: integration
+    ports:
+    - cmp
+    - clk
+    - sample
+  reason: sky130_soc soc_tt_sar (ana_cdac8 + ana_comp_strongarm + dig_sar_ctrl).
+  source:
+    by: agent:integration
+  uid: 6eca650cc64d

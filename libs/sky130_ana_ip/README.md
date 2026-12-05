@@ -13,9 +13,13 @@ Each of the 28 `ana_*` cells is a folder, `<cell>/`, that holds:
 - an intent file (`.intent.yaml`) with machine-checkable specs, which `check_specs` runs with the `tb_*` testbenches
   that the package also ships.
 
+Twelve of them also have a behavioural stand-in, `<cell>_beh/` (a schematic of B sources and XSPICE primitives with
+the real cell's pins), for fast top-level runs; see [section 4](#4-integrating-this-library).
+
 | | |
 |---|---|
-| Package | `sky130_ana_ip` 0.2.0, Apache-2.0 |
+| Package | `sky130_ana_ip` 0.3.0, Apache-2.0 |
+| Changes in 0.3.0 | Integration-ready: behavioural stand-ins `<cell>_beh` for 12 cells (`ana_tgate`, `ana_pfd`, `ana_cp`, `ana_vco_cs`, `ana_ibias_bmr`, `ana_comp_strongarm`, `ana_cdac8`, `ana_bgr`, `ana_por`, `ana_ring_osc`, `ana_relax_osc`, `ana_ldo`), each declared in the real cell's intent (`xs1`, rule type `stand_in`) with its spec-by-spec agreement; integration constraints (rule type `integration`) with numbers from the sky130_soc tape-outs; example tops `tb_ana_pll_sys_beh`, `tb_ana_sar8_sys_beh`, `tb_ana_power_sys_beh`; section 4 of this README. The transistor-level cells, their layouts and specs are those of 0.2.0. Additive, so a minor version |
 | Changes in 0.2.0 | One folder per cell: each cell's files moved from the top of the library into its cell folder (`ana_bgr/ana_bgr.sch`, `.sym`, `.oas`, ...), as Undine's project format 4 arranges a library, and a schematic places a cell as `sky130_ana_ip/<cell>/<cell>.sym`. The cells themselves are those of 0.1.1. Needs an Undine with cell folders (project format 4); an older Undine installs 0.1.x only. A minor version, since in 0.x that is the breaking one |
 | Changes in 0.1.1 | The first public release, from https://github.com/kadomoto-lab/sky130_ip and the default package index. The cells are those of 0.1.0; only the manifest's `repository` changed |
 | PDK | SKY130A, primitives `sky130_fd_pr`. Drawn and checked on PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`), the only commit the manifest accepts |
@@ -33,18 +37,18 @@ Each of the 28 `ana_*` cells is a folder, `<cell>/`, that holds:
 # from the default package index (kadomoto-lab/undine-index):
 pixi run python -m undine pkg add <project> sky130_ana_ip
 # or straight from git:
-pixi run python -m undine lib add <project> sky130_ana_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_ana_ip-v0.2.0 --subdir libs/sky130_ana_ip
+pixi run python -m undine lib add <project> sky130_ana_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_ana_ip-v0.3.0 --subdir libs/sky130_ana_ip
 ```
 
-0.2.0 uses Undine's cell folders (one folder per cell, `<cell>/<cell>.sch`), so it needs an Undine with project
+Since 0.2.0 the package uses Undine's cell folders (one folder per cell, `<cell>/<cell>.sch`), so it needs an Undine with project
 format 4; a project on an older Undine stays on 0.1.x (`pkg add <project> sky130_ana_ip@~0.1`, or
 `--rev sky130_ana_ip-v0.1.1`).
 
 To use a cell, place its symbol in your schematic by its folder path, `sky130_ana_ip/<cell>/<cell>.sym` (for example
 `C {sky130_ana_ip/ana_ota_5t/ana_ota_5t.sym}`). In a layout, place the cell by name.
 Undine copies the layout cell, and the `sky130_fd_pr__*` PCell variant cells it instantiates, into your library. The
-package exports only the 28 `ana_*` cells. The other cells are installed but stay internal, and no symbol picker lists
-them:
+package exports the 28 `ana_*` cells and the 12 `ana_*_beh` stand-ins (which have no symbol or layout of their own: use
+them through `substitute`). The other cells are installed but stay internal, and no symbol picker lists them:
 
 - the `sky130_fd_pr__*` PCell variants and `pnp_bjt_*`, which the layouts use;
 - the `tb_*` testbenches.
@@ -274,13 +278,141 @@ Read these before you use a cell in a chip.
 
 ---
 
-## 4. Files
+## 4. Integrating this library
+
+A top that puts several of these blocks together (a PLL, a SAR ADC, a power-up chain) is slow to simulate at
+transistor level and has rules of its own that no single cell's specs check. Since 0.3.0 the package carries both:
+behavioural stand-ins for the slow blocks, and integration constraints in the cells' intents.
+
+### Behavioural stand-ins
+
+Twelve cells have a pin-identical behavioural stand-in `<cell>_beh` (same pins in the same order; it has no symbol of
+its own and uses the real cell's). The real cell's intent declares it with a context item, id `xs1`:
+`rule: {type: stand_in, cell: "sky130_ana_ip/<cell>_beh", accuracy: "..."}`. The stand-ins are B sources, plain
+devices and XSPICE digital primitives with no `file=` and no `.control`, so a consumer runs them without trusting the
+package.
+
+Simulate a top with the stand-ins by passing `substitute` to `run_simulation`, `check_specs` or `sweep`; every instance
+of the cell, at any depth, is netlisted as its stand-in:
+
+```sh
+undine call run_simulation lib=mylib cell=tb_my_pll \
+  substitute:='{"sky130_ana_ip/ana_pfd":"sky130_ana_ip/ana_pfd_beh","sky130_ana_ip/ana_cp":"sky130_ana_ip/ana_cp_beh","sky130_ana_ip/ana_vco_cs":"sky130_ana_ip/ana_vco_cs_beh"}'
+```
+
+To make the stand-ins the default of a testbench, put a constraint in the testbench's own intent (a run's own
+`substitute` still wins; map a cell to `null` there to netlist it as itself):
+
+```yaml
+items:
+- id: c1
+  kind: constraint
+  strength: must
+  text: Netlist the analog blocks as their behavioural stand-ins.
+  rule:
+    type: substitute
+    cells:
+      sky130_ana_ip/ana_cdac8: sky130_ana_ip/ana_cdac8_beh
+      sky130_ana_ip/ana_comp_strongarm: sky130_ana_ip/ana_comp_strongarm_beh
+```
+
+Three example tops do exactly that: `tb_ana_pll_sys_beh`, `tb_ana_sar8_sys_beh` and `tb_ana_power_sys_beh` are copies
+of the system testbenches `tb_ana_pll_sys` (PFD + CP + VCO), `tb_ana_sar8_sys` (CDAC + comparator + ideal SAR logic)
+and `tb_ana_power_sys` (bandgap + bias + LDO + POR, with its specs) whose intents substitute the stand-ins. Run one
+next to its original to see what the stand-ins change.
+
+Stand-in parameters that vary with conditions, like any instance property: `ana_ibias_bmr_beh/Vk.value` (current
+scale, 1 = nominal; 0.65..1.75 covers the resistor spread), `ana_relax_osc_beh/RT.value` / `CT.value` (311k / 2p:
+the R/C spread), keyed by the stand-in cell and its instance, for example
+`conditions:='{"ana_ibias_bmr_beh/Vk.value":[0.65,1,1.75]}'`.
+
+**Accuracy.** Every stand-in was compared spec by spec with the real cell: the cell's own `check_specs` at tt (with
+the temperatures each spec lists), once as is and once with `substitute {cell: cell_beh}`. The models were fitted at
+tt; they do not follow process corners or device mismatch, so judge corners, mismatch and post-layout with the real
+cells.
+
+| Stand-in | Specs met (real / stand-in) | Agreement (stand-in vs real, tt) | Not modelled |
+|---|---|---|---|
+| `ana_tgate_beh` | 2/2 / 2/2 | Ron 590 vs 584 Ohm; off leakage fitted at -40 / 27 / 125 C (3.4 pA / 1.0 nA / 0.24 uA) | charge injection, VDD dependence |
+| `ana_pfd_beh` | 6/6 / 6/6 | UP-DN width 1.000 vs 1.009 ns (1 ns), 50 vs 56.8 ps (50 ps), 8.00 vs 7.98 ns; reset pulse 231 vs 229 ps (blind zone kept) | edge rates, supply dependence |
+| `ana_cp_beh` | 9/9 / 9/9 | UP / DN 19.7 vs 19.68 / 19.81 uA; compliance 0.990 vs 0.990 | mismatch is a fixed 0.97 % (real 1.6 % at 27 C, 5.2 % at 125 C); no charge sharing (net charge ~0 vs 1.2 fC); leakage 0.09 vs 5 pA |
+| `ana_vco_cs_beh` | 7/7 / 7/7 | f(0.6 V) 61.0 vs 60.9 MHz at 27 C, within 3.1 % over -40..125 C and at 1.6 V; Kvco 347.0 vs 347.1 MHz/V; Idd 100.6 vs 99.9 uA; start-up 114..126 vs 139..140 ns | supply pushing (0 vs up to 5.2 % per 100 mV), jitter |
+| `ana_ibias_bmr_beh` | 9/9 / 9/9 | IOUT 8.53 vs 8.47 uA (+0.7 %), -40 / 125 C within 0.7 %; VDD 1.6 -> 2.0 V change 3.24 / 3.64 vs 3.25 / 3.33 % (N / P); start-up within 5.4 %; Idd 33.9 vs 34.2 uA | corners (use `Vk`) |
+| `ana_comp_strongarm_beh` | 9/9 / 9/9 | decision time 367 / 275 ps vs 367 / 281 ps at 1 mV (rise / fall); power 28.8 vs 25.4 uW | overdrive and CM dependence (10 mV: 367 vs 317 ps), noise, kickback, offset is a fixed 80 uV |
+| `ana_cdac8_beh` | 11/11 / 11/11 | LSB 7.026 vs 7.039 mV; track 6.84 vs 6.74 ns; sample Ron 122 / 150 / 191 vs 114 / 150 / 195 Ohm; pedestal 1.41 vs 1.43 mV; SAR ENOB (real comparator) 7.81..7.85 vs 7.80..7.84 | VIN-dependent pedestal, settling (0.1 vs 0.85 ns), bootstrap start-up |
+| `ana_bgr_beh` | 14/14 / 11/14 | VREF 1.149 vs 1.149 V; TC 12.34 vs 12.34 ppm/C; PSRR 10 Hz / 100 kHz -58.5 / -50.3 vs -60.4 / -50.9 dB; start-up 6.85 vs 7.31 us; Idd 16.7 vs 16.66 uA | amplifier nodes (s10, s13, s14 have nothing to measure), start-up overshoot, mismatch |
+| `ana_por_beh` | 12/12 / 12/12 | release 1.446 vs 1.446 V; brown-out 1.283 vs 1.281 V; release delay 12.5 / 12.9 vs 12.7 / 12.8 us; Idd 4.0 vs 4.2 uA | power-cycle pulse 10.1 vs 7.8 us |
+| `ana_ring_osc_beh` | 6/6 / 6/6 | f 417.2 vs 417.1 MHz (27 C), 446.9 vs 446.8 MHz (-40 C); duty 55.3 vs 56.0 %; Idd 155 vs 151 uA | jitter, edge shape |
+| `ana_relax_osc_beh` | 10/10 / 10/10 | f 2.001 vs 2.000 MHz; VDD 1.6 / 2.0 V within 0.6 %; duty 50.06 vs 50.12 %; Idd 19.6 vs 22.5 uA | supply-ripple sensitivity 3.08 vs 2.30 % |
+| `ana_ldo_beh` | 24/24 / 24/24 | VOUT 1.807 vs 1.810 V; line 3.45 vs 4.27 mV/V; load step 106 vs 142 / 147 mV; Iq 242.1 vs 242.5 uA; Isc 52.6 vs 53.7 mA; start-up 19.1 vs 16.1 us | loop dynamics (PM 96 vs 75 deg, GM 43 vs 15 dB: do not judge LDO stability with it), supply gain at high frequency |
+
+System runs (tt, 27 C), real cells vs the stand-ins:
+
+| Top | Real cells | Stand-ins | Run time (real -> stand-ins) |
+|---|---|---|---|
+| `tb_ana_pll_sys` (12 us transient, 160 MHz out) | locks at 11.5 us; VCTRL 0.9489 V, ripple 0.08 mV pp; phase error 50 ps; supply 215 uA | locks at the same edge; VCTRL 0.9460 V, ripple 0.21 mV pp; phase error 4 ps; supply 169 uA | 122 s -> 5.3 s (23x) |
+| `tb_ana_sar8_sys` (5 MS/s, 256-point FFT, record from conversion 1) | ENOB 7.80 (`ana_cdac8` s6); DC error 1 LSB (s7) | ENOB 7.87; DC error 1 LSB | 126 s -> 14 s (9x) |
+| `tb_ana_power_sys` (check_specs, 8 specs) | 7/8 met (sys_n2 has no value in either); VOUT peak at start-up 1.856 V, release 149 us, VIN current 1.40 mA | 7/8; VOUT peak 1.806 V (no bandgap overshoot), release 167 us, VIN current 1.24 mA; VREF 1.1491 vs 1.1494 V | |
+
+The SAR record must start after conversion 0: from 220 ns (conversion 0 included, its bootstrap capacitor not yet
+charged) the real cells give ENOB 7.07 and the stand-ins still 7.87, because the stand-in has no bootstrap start-up.
+
+Not given a stand-in, with the reason:
+
+- `ana_ota_5t`, `ana_ota_fc`, `ana_ota_miller`, `ana_vbuf`: few devices and no long time constants, and the loop
+  dynamics are what an integrator checks; a macro-model would hide exactly that.
+- `ana_comp_hyst`, `ana_schmitt`, `ana_level_up`, `ana_level_down`, `ana_ibias_mirror`, `ana_vref_div`,
+  `ana_temp_sense`, `ana_sh`: small and fast already; the real cell costs little in a top.
+- `ana_amux4`, `ana_dac_r2r8`: switch and resistor networks, already fast; their glitches need the real ladder.
+- `ana_bgr_amp`, `ana_rosc_cmp`: sub-blocks of `ana_bgr` / `ana_relax_osc`, covered by those stand-ins.
+
+The stand-ins are generated: `scripts/gen_standins.py` (models, fitted data in `scripts/standin_data/`), and
+`scripts/gen_integration.py` writes the `xs1` declarations, the constraints below and the example tops. Re-run
+`gen_integration.py` after any `gen_*` generator that rewrites an intent.
+
+### Integration constraints
+
+The cells' intents carry constraints of kind `constraint` with `rule: {type: integration, ports: [...]}` (ids `ci1`..,
+`source.by: agent:integration`): what a top must (`must`) or should (`should`) do around those ports, each with its
+numbers and its source in `reason`. Most come from the sky130_soc tape-out examples (Tiny Tapeout PLL and SAR tiles,
+a Caravel MCU) that use this package. Undine keeps rule types it does not know "for people only", so they show in the
+intent and in reviews and are not checked by a flow yet. In short:
+
+| Cell | Strength | Ports | Constraint |
+|---|---|---|---|
+| `ana_pfd` | must | REF, FB, UP, DN | keep it tri-state with its own reset: no extra reset / flush, no latching or gating of UP / DN (a latched PFD left VCTRL 0.22 V off and Kvco 38 % low); blind zone ~1 ns, so keep the reference period above ~20 ns |
+| `ana_cp` | should | OUT, UP, DN | budget net charge 1.2..1.3 fC per cycle, mismatch 1.6 % (27 C) .. 5.2 % (125 C), 6.4 % post-layout; static phase offset 15..92 ps schematic, 204 ps post-layout (ss -40 C); keep VOUT 0.5..1.3 V |
+| `ana_cp` | must | IBIAS | a 10 uA reference into IBIAS (pin at ~0.85 V); output ~1.97 x IBIAS |
+| `ana_cp` | should | UP, DN, OUT | under the TT DRC deck split the psdm over the 30 gate contacts (MR_licon.SP.6) |
+| `ana_vco_cs` | should | VCTRL, OUT | design the loop for Kvco 196..376 MHz/V (corners and post-layout), not 347; supply pushing up to 5 % per 100 mV |
+| `ana_ibias_bmr` | should | outputs, VBN, VBP | size for 0.65..1.75 x 8.5 uA (5.4..14.8 uA with the resistor spread), mismatch sigma 4.9 %; starts above VDD ~1.35 V; VBN / VBP are gate-only taps |
+| `ana_tgate` | should | A, B, EN | off leakage ~1 uA at 125 C (2.5 uA fs): use a T-switch on a high-impedance node (a single gate gave a 4.6 / 7.7 ns PLL phase offset, the T-switch <= 93 ps) |
+| `ana_cdac8` | must | VIN | low source impedance or >= 5 pF on VIN (a 500 Ohm source: -0.11 V on later codes, -0.70 V on the first); discard the first code |
+| `ana_cdac8` | should | SAMPLE; D0..D7, TOP, VREFP, VREFN | SAMPLE high >= 5 ns before each conversion; pins D0..D7 bottom edge, TOP met4, VREFP / VREFN met3; keep TOP short |
+| `ana_comp_strongarm` | should | INP, INN, CLK | in-situ threshold +3.1 mV (+2.0..+3.8) next to a floating 5.1 pF CDAC top plate, mismatch sigma 4.2..4.6 mV; CM 0.85..1.2 V |
+| `ana_bgr` | should | VREF | ~100 kOhm output: buffer before any load; +-23 mV untrimmed; overshoots at start-up |
+| `ana_ldo` | must | VOUT, VSENSE; IBIAS, VREF | CL 0.47..2.2 nF, VSENSE to VOUT at the load; IBIAS 3..9 uA, VREF from `ana_bgr` |
+| `ana_por` | should | RST_N | release 1.38..1.54 V, delay 9.5..13 us; ~1 kOhm drive, buffer large reset nets |
+| `ana_relax_osc` | should | CLK | -22 / +30 % frequency with the R / C spread: trim or measure before using it as a time base |
+| `ana_tgate`, `ana_comp_strongarm` | should | A, B / INP, INN | the `diode_2` model bug below |
+
+**The `diode_2` model bug.** The PDK's `sky130_fd_pr` model behind `sky130_fd_sc_hd__diode_2` (the antenna diode the
+digital flow inserts) has area 4.347e11 and perimeter 2.64e6 where 0.4347 and 2.64 are meant (um at scale 1u). In a
+post-layout netlist one such diode conducts ~0.86 mA at 0.27 V forward; in sky130_soc it pulled the SAR comparator's
+VCM to 0.47 V. The real junction leaks ~43 pA at 0.5 V reverse, 125 C. No `ana_*` layout contains one, but a top that
+lets the router put antenna diodes on analog nets, or that extracts `dig_clk_div` (4 diodes) or `dig_ram_sp` (201),
+must patch the model or leave the diodes out of the simulation.
+
+---
+
+## 5. Files
 
 Every cell, testbench and layout-only cell is a folder named like the cell, with its files `<cell>/<cell>.<ext>`.
 
 | Pattern | Content |
 |---|---|
 | `ana_*/ana_*.sch`, `ana_*/ana_*.sym` | Schematic and symbol of each cell |
+| `ana_*_beh/ana_*_beh.sch` | Behavioural stand-ins (no symbol: they use the real cell's), generated by `scripts/gen_standins.py` |
 | `ana_*/ana_*.oas` | Layout of each cell (top cell named like the file) |
 | `sky130_fd_pr__*/sky130_fd_pr__*.oas`, `pnp_bjt_*/pnp_bjt_*.oas` | Generated PCell variant cells that the layouts instantiate |
 | `*/*.netlist.yaml` | Netlist description of each cell and testbench |

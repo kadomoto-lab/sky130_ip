@@ -1,0 +1,44 @@
+version: 1
+ports:
+- {name: VDD, type: iopin}
+- {name: VSS, type: iopin}
+- {name: EN, type: ipin}
+- {name: CLK, type: opin}
+instances:
+  RT:
+    symbol: devices/res.sym
+    props: {m: '1', value: 311k}
+    pins: {P: rm, M: vc}
+  CT:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: vc, m: VSS}
+code:
+- name: beh
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* ana_relax_osc stand-in: the same RC relaxation with ideal comparator / thresholds
+      0.6 / 0.4 VDD
+
+      * RT (instance) charges CT (instance) from rm = VDD (q = 1) or 0; vc is the RC node of the real cell
+
+      Bea ea 0 V = (0.5+0.5*tanh((V(EN,VSS)-0.5*V(VDD,VSS))/0.05))
+
+      * the thresholds follow VDD through a 0.5 us low-pass, as the real ladder''s filter
+
+      Cvf vf 0 1p
+
+      Bvf 0 vf I = 1p*(V(VDD,VSS)-V(vf))/0.5u
+
+      Btq tq 0 V = V(ea)*(0.5+0.5*tanh(((0.4+0.2*V(q))*V(vf)-V(vc,VSS))/0.002))
+
+      Cq q 0 1p
+
+      Bq 0 q I = 1p*(V(tq)-V(q))/3n
+
+      Brm rm VSS V = V(VDD,VSS)*V(q)
+
+      BhCLK VDD CLK I = V(VDD,CLK)*(max(2*V(q)-1,0)/500+1e-12)
+
+      BlCLK CLK VSS I = V(CLK,VSS)*(max(1-2*V(q),0)/500+1e-12)
+
+      Bdd VDD VSS I = 19.2e-6*V(ea)*V(VDD,VSS)/1.8+1.5e-9'}

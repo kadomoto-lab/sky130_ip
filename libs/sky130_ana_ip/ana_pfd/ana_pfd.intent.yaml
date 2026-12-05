@@ -155,3 +155,33 @@ items:
       - PULSE(0 1.8 7e-09 50p 50p 5n 10n)
   source:
     by: agent:ana-sig
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_pfd_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_pfd:
+    sky130_ana_ip/ana_pfd_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_pfd_beh
+    accuracy: '6/6 both. UP-DN width at 1 ns / 50 ps / 8 ns errors: 1.000 vs 1.009 ns, 50 vs 56.8 ps, 8.00 vs 7.98 ns; reset
+      pulse 231 vs 229 ps (blind zone kept). Ideal edges, tt only.'
+  source:
+    by: agent:integration
+  uid: 4502d8cdaf3a
+- id: ci1
+  kind: constraint
+  strength: must
+  text: 'Keep the PFD tri-state with its own reset: do not add an extra reset / flush, gate UP/DN, or latch them; edges
+    that arrive within ~1 ns of each other are dropped (blind zone ~1 ns = reset pulse 0.23-0.76 ns + flip-flop delay),
+    so keep the reference period above ~20 ns.'
+  rule:
+    type: integration
+    ports:
+    - REF
+    - FB
+    - UP
+    - DN
+  reason: 'sky130_soc soc_tt_pll review: a latched/flushed PFD left VCTRL 0.22 V off and measured Kvco 38 % low (201 vs
+    326.5 MHz/V). tb_pll_pfd_flush (job 20261205-085726-0009): REF and FB within +-400 ps give UP = DN = 0.'
+  source:
+    by: agent:integration
+  uid: a94bbabd4291

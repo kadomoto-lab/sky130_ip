@@ -519,3 +519,43 @@ items:
     - 125
   source:
     by: agent:ana-ref
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_ldo_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_ldo:
+    sky130_ana_ip/ana_ldo_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_ldo_beh
+    accuracy: '24/24 both. VOUT 1.807 vs 1.810 V; line 3.45 vs 4.27 mV/V; load step 106 vs 142/147 mV; Iq 242.1 vs 242.5
+      uA; Isc 52.6 vs 53.7 mA; limit 45 vs 37 mA. Loop more damped than real (PM 96 vs 75 deg, GM 43 vs 15 dB): do not use
+      it to judge LDO stability. Start-up 19.1 vs 16.1 us; supply gain not modelled.'
+  source:
+    by: agent:integration
+  uid: c7b0fb2e150f
+- id: ci1
+  kind: constraint
+  strength: must
+  text: Load capacitance 0.47..2.2 nF on VOUT (stability only verified in that range); connect VSENSE to VOUT at the load.
+  rule:
+    type: integration
+    ports:
+    - VOUT
+    - VSENSE
+  reason: ana_ldo s4-s4d (phase margin over 45 deg, gain margin over 8 dB at the range ends).
+  source:
+    by: agent:integration
+  uid: a91501068d14
+- id: ci2
+  kind: constraint
+  strength: must
+  text: IBIAS 3..9 uA (5 uA nominal, e.g. one ana_ibias_bmr output); VREF from ana_bgr (1.15 V). Without bias the output
+    stays off (< 0.1 V).
+  rule:
+    type: integration
+    ports:
+    - IBIAS
+    - VREF
+  reason: ana_ldo s8/s12/s13 and the stand-in fit.
+  source:
+    by: agent:integration
+  uid: 56972af4ad74

@@ -1,6 +1,6 @@
 [package]
 name = "sky130_dig_ip"
-version = "0.2.0"
+version = "0.3.0"
 description = "SKY130 digital building blocks: RV32I CPU, APB bridge, SPI/I2C/UART, GPIO, timer/PWM, WDT, FIFOs, CDC, CRC/LFSR, SAR ADC controller, example SoC; 33 cells hardened with LibreLane"
 license = "Apache-2.0"
 repository = "https://github.com/kadomoto-lab/sky130_ip.git"

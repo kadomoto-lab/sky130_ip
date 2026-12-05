@@ -198,3 +198,48 @@ items:
       - '1.2'
   source:
     by: agent:ana-sig
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_comp_strongarm_beh, same pins in the same order. Use substitute
+    {sky130_ana_ip/ana_comp_strongarm: sky130_ana_ip/ana_comp_strongarm_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_comp_strongarm_beh
+    accuracy: '9/9 both. Decision time 367/275 ps vs 367/281 ps at 1 mV (rise/fall); no overdrive or CM dependence (10 mV:
+      367 vs 317 ps; CM 0.85 V: 367 vs 409 ps). Fixed 80 uV offset, no noise or kickback; power 28.8 vs 25.4 uW.'
+  source:
+    by: agent:integration
+  uid: 925efbf85a77
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'Budget the in-situ threshold, not the 80 uV schematic offset: +3.1 mV (+2.0..+3.8, history-dependent) with a floating
+    5.1 pF CDAC top plate, which dips 1-10 mV at the strobe; mismatch sigma 4.2-4.6 mV. Keep the input common mode within
+    0.85..1.2 V.'
+  rule:
+    type: integration
+    ports:
+    - INP
+    - INN
+    - CLK
+  reason: sky130_soc soc_tt_sar transient runs; ana_comp_strongarm s6-s9.
+  source:
+    by: agent:integration
+  uid: 81f549ead990
+- id: ci2
+  kind: constraint
+  strength: should
+  text: 'sky130_fd_pr diode_2 (sky130_fd_sc_hd__diode_2 antenna cells) carries a broken SPICE model in this PDK: area 4.347e11
+    / pj 2.64e6 where 0.4347 / 2.64 are meant (um with scale 1u), so a post-layout netlist with one on a net conducts ~0.86
+    mA at 0.27 V forward and pulls the node (the SAR VCM went to 0.47 V in sky130_soc). The real junction leaks ~43 pA at
+    0.5 V reverse, 125 C.'
+  rule:
+    type: integration
+    ports:
+    - INN
+    - INP
+  reason: Found in sky130_soc post-layout runs; a top that lets the digital flow put antenna diodes on analog nets, or extracts
+    a macro that has them (dig_clk_div 4, dig_ram_sp 201), must patch the model or simulate without them.
+  source:
+    by: agent:integration
+  uid: 18c709c060ff

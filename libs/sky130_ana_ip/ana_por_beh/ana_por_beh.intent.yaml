@@ -1,0 +1,20 @@
+version: 1
+notes: 'Behavioural stand-in of ana_por (same pins, same order): RST_N is released 11.4 us (12.7 / 10.0 us at -40 / 125
+  C) after VDD rises above 1.446 V and pulled low within ~50 ns when VDD falls below 1.273 V (the real thresholds and delays
+  at tt), with a full delay again after any brown-out or outage; RST_N swings to VDD through 1 kOhm; supply current 3.1
+  uA (4 uA with the 2 MOhm test load on RST_N). Not modelled: the MOSFET-corner spread of the thresholds (1.38 .. 1.54 V
+  release over corners and temperature) and of the delay (9.5 .. 13 us), RST_N following VDD part way below ~0.5 V.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  RST_N:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

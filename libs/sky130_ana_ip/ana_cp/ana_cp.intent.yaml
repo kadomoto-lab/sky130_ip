@@ -205,3 +205,59 @@ items:
     meas: .meas dc mm09 FIND par('(abs(i(Vo1))-abs(i(Vo2)))/(abs(i(Vo1))+abs(i(Vo2)))*2') AT=0.9
   source:
     by: agent:ana-sig
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_cp_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_cp:
+    sky130_ana_ip/ana_cp_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_cp_beh
+    accuracy: 9/9 both. UP/DN 19.7 vs 19.68/19.81 uA; compliance 0.990 vs 0.990/0.991. Fixed 0.97 % mismatch (real 1.6 %
+      at 27 C, 5.2 % at 125 C), no charge sharing (net charge ~0 vs 1.2 fC), leakage 0.09 vs 5 pA.
+  source:
+    by: agent:integration
+  uid: 24a823b85288
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'Budget the residual charge-pump error in the loop: net charge 1.2-1.3 fC per locked cycle, UP/DN mismatch 1.6 %
+    (tt 27 C) .. 5.2 % (125 C), 6.4 % post-layout (ff 125 C); static phase offset tens of ps (15-92 ps schematic, 204 ps
+    post-layout ss -40 C). Keep VOUT within 0.5..1.3 V (compliance >= 90 % at 0.4/1.4 V).'
+  rule:
+    type: integration
+    ports:
+    - OUT
+    - UP
+    - DN
+  reason: ana_cp specs s3/s6/s7 (check_specs tt); sky130_soc soc_tt_pll tile schematic and post-layout runs.
+  source:
+    by: agent:integration
+  uid: 679201f99c53
+- id: ci2
+  kind: constraint
+  strength: must
+  text: Feed IBIAS with a 10 uA sink-side reference (ana_ibias_bmr IOUT_P0 or an equal mirror); the pin sits at ~0.85 V
+    at 10 uA. Output current is ~1.97 x IBIAS.
+  rule:
+    type: integration
+    ports:
+    - IBIAS
+  reason: ana_cp intent and stand-in fit (IBIAS diode 111e-6*(V-0.55)^2).
+  source:
+    by: agent:integration
+  uid: 8c8c2be71cfa
+- id: ci3
+  kind: constraint
+  strength: should
+  text: In a layout that uses the TT DRC deck, split the psdm over the 30 gate contacts (MR_licon.SP.6 flags the single
+    psdm box of the 0.2.0 layout); sky130_soc pll_cp carries the split version.
+  rule:
+    type: integration
+    ports:
+    - UP
+    - DN
+    - OUT
+  reason: sky130_soc soc_tt_pll Tiny Tapeout precheck.
+  source:
+    by: agent:integration
+  uid: 20050a3a0136

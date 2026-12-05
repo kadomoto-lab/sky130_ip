@@ -23,3 +23,18 @@ ports:
 supplies:
   VPWR: supply
   VGND: ground
+items:
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'LibreLane''s SYNCASYNCNET check flags the `sr` shift chain (dig_reset_sync.sv line 14) as an async net into a sync
+    input; it is a false positive for a reset synchroniser: waive it or split the vector into separate flops.'
+  rule:
+    type: integration
+    ports:
+    - rst_n
+    - rst_n_out
+  reason: sky130_soc hardening runs.
+  source:
+    by: agent:integration
+  uid: 988e90d3c6ad

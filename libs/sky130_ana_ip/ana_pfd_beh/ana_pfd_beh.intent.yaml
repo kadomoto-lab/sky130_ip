@@ -1,0 +1,31 @@
+version: 1
+notes: 'Behavioural stand-in of ana_pfd (same pins, same order): XSPICE tri-state PFD, two D = 1 flip-flops clocked by the
+  rising edges of REF and FB (switching at VDD / 2), reset together ~0.23 ns after both are set (the real reset pulse at
+  tt 27 C), so it has the real cell''s behaviour around zero phase error (both outputs pulse briefly, no dead zone) and
+  its blind zone (an edge during the reset pulse is dropped). Like the real cell it has no reset input: after power-up or
+  an open loop UP or DN may stay latched until a REF and an FB edge arrive together. Outputs swing to the cell''s VDD /
+  VSS through 300 Ohm with 50 ps edges. Not modelled: the corners'' reset-pulse spread (0.37 .. 0.76 ns over ff .. ss 125
+  C in the notes), supply current.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  REF:
+    kind: clock
+    side: W
+  FB:
+    kind: clock
+    side: W
+  UP:
+    kind: signal_out
+    side: E
+  DN:
+    kind: signal_out
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

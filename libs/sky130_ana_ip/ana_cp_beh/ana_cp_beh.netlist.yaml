@@ -1,0 +1,38 @@
+version: 1
+ports:
+- {name: VDD, type: iopin}
+- {name: UP, type: ipin}
+- {name: DN, type: ipin}
+- {name: IBIAS, type: ipin}
+- {name: OUT, type: opin}
+- {name: VSS, type: iopin}
+instances: {}
+code:
+- name: beh
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* ana_cp stand-in: UP sources, DN sinks 1.97 x the bias current; compliance ~0.15
+      V from each rail
+
+      * IBIAS: an nMOS-diode-like input (0.85 V at 10 uA, as the real pin at tt 27 C)
+
+      Bib IBIAS VSS I = (111e-6*pow(max(V(IBIAS,VSS)-0.55,0),2)) + 1e-12*V(IBIAS,VSS)
+
+      Bsu su 0 V = (0.5+0.5*tanh((V(UP,VSS)-0.5*V(VDD,VSS))/0.05))
+
+      Bsd sd 0 V = (0.5+0.5*tanh((V(DN,VSS)-0.5*V(VDD,VSS))/0.05))
+
+      Bup VDD OUT I = 1.97*(111e-6*pow(max(V(IBIAS,VSS)-0.55,0),2))*V(su)*tanh(max(V(VDD,OUT),0)/0.15)
+
+      Bdn OUT VSS I = 1.97*(111e-6*pow(max(V(IBIAS,VSS)-0.55,0),2))*V(sd)*tanh(max(V(OUT,VSS),0)/0.15)
+
+      * the always-on sources, replica buffer and bias: ~70 uA at IBIAS 10 uA
+
+      Bdd VDD VSS I = 5*(111e-6*pow(max(V(IBIAS,VSS)-0.55,0),2))
+
+      Rlk OUT VSS 1e13
+
+      CO OUT VSS 50f
+
+      CU UP VSS 3f
+
+      CDN DN VSS 3f'}

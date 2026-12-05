@@ -1,0 +1,27 @@
+version: 1
+notes: 'Behavioural stand-in of ana_tgate (same pins, same order) for top-level transients: a conductance between A and
+  B, 590 Ohm when EN is above VDD / 2 (the real switch''s mid-rail peak at tt 27 C), and when off the LVT switch''s subthreshold
+  leakage as a function of temperature (fitted to tb_ana_tgate_off at tt: 3.4 pA at -40 C, 1.0 nA at 27 C, 0.24 uA at 125
+  C with 1.8 V across), so a top-level run shows the 125 C off-leakage into a high-impedance node. 10 fF on A and B. Not
+  modelled: Ron''s dependence on the signal level (lower near the rails), charge injection, the fs / ff corners'' larger
+  leakage (up to ~2.5 uA at fs 125 C).'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  A:
+    kind: inout
+    side: W
+  EN:
+    kind: signal_in
+    side: W
+  B:
+    kind: inout
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

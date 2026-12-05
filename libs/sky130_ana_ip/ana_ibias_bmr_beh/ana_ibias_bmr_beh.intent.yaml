@@ -1,0 +1,39 @@
+version: 1
+notes: 'Behavioural stand-in of ana_ibias_bmr (same pins, same order): the reference current as a function of temperature
+  (fitted to tt: 6.82 / 8.47 / 10.71 uA at -40 / 27 / 125 C), supply (+3.3 % from 1.6 to 2.0 V) and start-up (the core starts
+  at VDD ~1.35 V, as the real cell on a 10 us ramp), times a scale V(k): instance Vk (value 1) can be varied with conditions,
+  e.g. {''ana_ibias_bmr_beh/Vk.value'': [''0.65'', ''1'', ''1.75'']}, for the resistor spread that Undine''s corners do
+  not cover (the real range is ~0.65 .. 1.75 x nominal over the resistor sections and temperature). IOUT_N0/1 sink and IOUT_P0/1
+  source it with ~0.1 V of compliance; VBN and VBP are the same current through real diodes of the documented mirror sizes
+  (nfet_01v8 8/4, pfet_01v8 8/4 x 2), so a block that mirrors VBN / VBP gets the same current across corners. Supply current:
+  the two diodes plus the P outputs (~34 uA). Not modelled: MOSFET-corner dependence of the reference current (6.8 .. 11.3
+  uA over tt / ss / ff and temperature), mismatch, start-up dynamics beyond the threshold.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  VBN:
+    kind: signal_out
+    side: E
+  VBP:
+    kind: signal_out
+    side: E
+  IOUT_N0:
+    kind: signal_out
+    side: E
+  IOUT_N1:
+    kind: signal_out
+    side: E
+  IOUT_P0:
+    kind: signal_out
+    side: E
+  IOUT_P1:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

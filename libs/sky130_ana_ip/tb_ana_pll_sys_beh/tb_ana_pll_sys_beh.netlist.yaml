@@ -1,0 +1,131 @@
+version: 1
+ports: []
+instances:
+  Vdd:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 10n 0 110n 1.8)}
+    pins: {p: VDD, m: '0'}
+  Vref:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PULSE(0 1.8 205n 100p 100p 50n 100n)}
+    pins: {p: REF, m: '0'}
+  Vrst:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: PWL(0 0 150n 0 151n 1.8)}
+    pins: {p: RSTB, m: '0'}
+  Ib:
+    symbol: devices/isource.sym
+    props: {value: 10u}
+    pins: {p: VDD, m: IBIAS}
+  xpfd:
+    symbol: sky130_ana_ip/ana_pfd/ana_pfd.sym
+    props: {}
+    pins: {VDD: VDD, REF: REF, FB: FB, UP: UP, DN: DN, VSS: '0'}
+  xcp:
+    symbol: sky130_ana_ip/ana_cp/ana_cp.sym
+    props: {}
+    pins: {VDD: VDD, UP: UP, DN: DN, IBIAS: IBIAS, OUT: VCP, VSS: '0'}
+  C2:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 2p}
+    pins: {p: VCP, m: '0'}
+  R1:
+    symbol: devices/res.sym
+    props: {m: '1', value: 20k}
+    pins: {P: VCP, M: VZ}
+  C1:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 40p}
+    pins: {p: VZ, m: '0'}
+  R3:
+    symbol: devices/res.sym
+    props: {m: '1', value: 10k}
+    pins: {P: VCP, M: VCTRL}
+  C3:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 0.5p}
+    pins: {p: VCTRL, m: '0'}
+  xvco:
+    symbol: sky130_ana_ip/ana_vco_cs/ana_vco_cs.sym
+    props: {}
+    pins: {VDD: VDD, VCTRL: VCTRL, OUT: OUT, VSS: '0'}
+  CO:
+    symbol: devices/capa.sym
+    props: {m: '1', value: 10f}
+    pins: {p: OUT, m: '0'}
+code:
+- name: s1
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* ideal /16 divider (XSPICE): OUT -> dclk, 4 ripple toggle flops, dq3 -> FB
+
+      aadc [OUT RSTB] [dclk drstb] adcb
+
+      ainv drstb drst dinv
+
+      apu dhi dpu
+
+      atf0 dhi dclk NULL drst dq0 dqb0 dtff
+
+      atf1 dhi dqb0 NULL drst dq1 dqb1 dtff
+
+      atf2 dhi dqb1 NULL drst dq2 dqb2 dtff
+
+      atf3 dhi dqb2 NULL drst dq3 dqb3 dtff
+
+      adac [dq3] [FB] dacb
+
+      .model adcb adc_bridge(in_low=0.8 in_high=1.0)
+
+      .model dinv d_inverter(rise_delay=10p fall_delay=10p)
+
+      .model dpu d_pullup
+
+      .model dtff d_tff(clk_delay=50p set_delay=50p reset_delay=50p rise_delay=10p fall_delay=10p)
+
+      .model dacb dac_bridge(out_low=0 out_high=1.8 t_rise=100p t_fall=100p)
+
+      .tran 50p 12u
+
+      * loop filter: C2 = 2p (VCP-gnd), R1 = 20k + C1 = 40p (VCP-gnd), R3 = 10k + C3 = 0.5p (to VCTRL)
+
+      * Icp 20 uA, N 16, Kvco 246..328 MHz/V at 160 MHz: fc 0.9..1.2 MHz, PM 59..61 deg, closed-loop -3 dB 1.4..1.9 MHz
+
+      * locked window 11..12 us: output frequency (150 VCO periods), VCTRL ripple, static phase error
+
+      .meas tran t1 WHEN v(OUT)=0.9 TD=11u RISE=1
+
+      .meas tran t2 WHEN v(OUT)=0.9 TD=11u RISE=151
+
+      .meas tran fout param=''150/(t2-t1)''
+
+      .meas tran vcmax MAX v(VCTRL) FROM=11u TO=12u
+
+      .meas tran vcmin MIN v(VCTRL) FROM=11u TO=12u
+
+      .meas tran vcavg AVG v(VCTRL) FROM=11u TO=12u
+
+      .meas tran vcpp param=''vcmax-vcmin''
+
+      * static phase error: FB rising edge - REF rising edge (positive: FB lags), mean of 5 cycles
+
+      .meas tran tr1 WHEN v(REF)=0.9 TD=11.45u RISE=1
+
+      .meas tran tr5 WHEN v(REF)=0.9 TD=11.45u RISE=5
+
+      .meas tran tf1 WHEN v(FB)=0.9 TD=11.45u RISE=1
+
+      .meas tran tf5 WHEN v(FB)=0.9 TD=11.45u RISE=5
+
+      .meas tran tpe param=''(tf1+tf5-tr1-tr5)/2''
+
+      * lock: VCTRL within 5 mV (~1.5 MHz, 1 %) of its final value from this time on
+
+      .meas tran vcfin AVG v(VCTRL) FROM=11u TO=12u
+
+      .meas tran wup TRIG v(UP) VAL=0.9 TD=11.5u RISE=1 TARG v(UP) VAL=0.9 TD=11.5u FALL=1
+
+      .meas tran wdn TRIG v(DN) VAL=0.9 TD=11.5u RISE=1 TARG v(DN) VAL=0.9 TD=11.5u FALL=1
+
+      .meas tran idd AVG i(Vdd) FROM=11u TO=12u
+
+      '}

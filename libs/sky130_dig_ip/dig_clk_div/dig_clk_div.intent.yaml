@@ -38,3 +38,37 @@ ports:
 supplies:
   VPWR: supply
   VGND: ground
+items:
+- id: ci1
+  kind: constraint
+  strength: should
+  text: The hardened macro has its W-edge met3 pins at 4.08 um pitch (clk y 3.06, rst_n 7.14, en 11.22, div[0] 15.3 .. div[15]
+    76.5 um); route them at least 3.68 um apart (LibreLane min distance). div < 2 acts as 2 and div is taken once per output
+    period. It holds 4 diode_2 cells (see the diode constraint).
+  rule:
+    type: integration
+    ports:
+    - clk
+    - rst_n
+    - en
+    - div
+  reason: sky130_soc soc_tt_pll / Caravel integration.
+  source:
+    by: agent:integration
+  uid: bb8dedc2d59a
+- id: ci2
+  kind: constraint
+  strength: should
+  text: 'sky130_fd_pr diode_2 (sky130_fd_sc_hd__diode_2 antenna cells) carries a broken SPICE model in this PDK: area 4.347e11
+    / pj 2.64e6 where 0.4347 / 2.64 are meant (um with scale 1u), so a post-layout netlist with one on a net conducts ~0.86
+    mA at 0.27 V forward and pulls the node (the SAR VCM went to 0.47 V in sky130_soc). The real junction leaks ~43 pA at
+    0.5 V reverse, 125 C.'
+  rule:
+    type: integration
+    ports:
+    - clk_out
+  reason: Found in sky130_soc post-layout runs; a top that lets the digital flow put antenna diodes on analog nets, or extracts
+    a macro that has them (dig_clk_div 4, dig_ram_sp 201), must patch the model or simulate without them.
+  source:
+    by: agent:integration
+  uid: 7114d1595cdc

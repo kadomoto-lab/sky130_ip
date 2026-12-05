@@ -1,0 +1,54 @@
+version: 1
+ports:
+- {name: VDD, type: iopin}
+- {name: VSS, type: iopin}
+- {name: VBN, type: opin}
+- {name: VBP, type: opin}
+- {name: IOUT_N0, type: opin}
+- {name: IOUT_N1, type: opin}
+- {name: IOUT_P0, type: opin}
+- {name: IOUT_P1, type: opin}
+instances:
+  Vk:
+    symbol: devices/vsource.sym
+    props: {savecurrent: 'false', value: '1'}
+    pins: {p: k, m: VSS}
+  MVBN:
+    symbol: sky130_fd_pr/nfet_01v8.sym
+    props: {L: '4', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,
+      mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: VBN, G: VBN, S: VSS, B: VSS}
+  MVBP:
+    symbol: sky130_fd_pr/pfet_01v8.sym
+    props: {L: '4', W: '8', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: pfet_01v8,
+      mult: '2', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
+        * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
+    pins: {D: VBP, G: VBP, S: VDD, B: VDD}
+code:
+- name: beh
+  symbol: devices/code_shown.sym
+  props: {only_toplevel: 'false', value: '* ana_ibias_bmr stand-in: the reference current as a function of temperature, supply
+      and start-up
+
+      * (tt: 6.82 / 8.47 / 10.71 uA at -40 / 27 / 125 C, +3.3 % from VDD 1.6 to 2.0 V, starts at VDD ~1.35 V),
+
+      * times V(k) (instance Vk, value 1: vary it with conditions for the resistor spread, 0.65 .. 1.75)
+
+      Bir iref 0 V = 1e-6*(7.81909714+0.0244720756*temper-1.07588218e-5*temper*temper)*V(k,VSS)*(1+0.081*(V(VDD,VSS)-1.8))*(0.5+0.5*tanh((V(VDD,VSS)-1.34)/0.03))
+
+      * VBN / VBP: the reference current through diodes of the real mirror sizes (nfet 8/4, pfet 8/4 x 2)
+
+      Bvn VDD VBN I = V(iref)
+
+      Bvp VBP VSS I = V(iref)
+
+      Bn0 IOUT_N0 VSS I = 1.0065*V(iref)*tanh(max(V(IOUT_N0,VSS),0)/0.1)*(1+0.01*(V(IOUT_N0,VSS)-0.9))
+
+      Bn1 IOUT_N1 VSS I = 1.0065*V(iref)*tanh(max(V(IOUT_N1,VSS),0)/0.1)*(1+0.01*(V(IOUT_N1,VSS)-0.9))
+
+      Bp0 VDD IOUT_P0 I = 0.9987*V(iref)*tanh(max(V(VDD,IOUT_P0),0)/0.1)*(1+0.01*(V(VDD,IOUT_P0)-0.9))
+
+      Bp1 VDD IOUT_P1 I = 0.9987*V(iref)*tanh(max(V(VDD,IOUT_P1),0)/0.1)*(1+0.01*(V(VDD,IOUT_P1)-0.9))
+
+      Rk k VSS 1e9'}

@@ -1,0 +1,25 @@
+version: 1
+notes: 'Behavioural stand-in of ana_relax_osc (same pins, same order): the same RC relaxation oscillator with an ideal comparator:
+  RT (instance, 311 kOhm) charges CT (instance, 2 pF) towards VDD or 0 and the thresholds switch between 0.6 VDD and 0.4
+  VDD, so f = 1 / (2 RT CT ln 1.5) ~2.0 MHz independent of VDD (as the real cell at tt), 50 % duty, the first CLK high phase
+  longer after EN rises (vc starts at 0); EN = 0 stops it with CLK = 0 and vc discharged; CLK through 500 Ohm; supply current
+  19.2 uA running. RT and CT can be varied with conditions for the untrimmed R / C spread (-22 .. +30 % in frequency), e.g.
+  {''ana_relax_osc_beh/RT.value'': [''240k'', ''311k'', ''400k'']}. The thresholds follow VDD through a 0.5 us low-pass
+  (the real ladder filter). Not modelled: the comparator delay, temperature (the real cell moves < 1 %), noise.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  EN:
+    kind: signal_in
+    side: W
+  CLK:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

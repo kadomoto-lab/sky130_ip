@@ -266,3 +266,65 @@ items:
     - 125
   source:
     by: agent:ana-sig
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_cdac8_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_cdac8:
+    sky130_ana_ip/ana_cdac8_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_cdac8_beh
+    accuracy: 11/11 both. LSB 7.026 vs 7.039 mV; track 6.84 vs 6.74 ns; sample Ron 122/150/191 vs 114/150/195 Ohm; pedestal
+      1.41 vs 1.43 mV with no VIN dependence; settling 0.1 vs 0.85 ns. SAR ENOB 7.81-7.85 vs 7.80-7.84 (real comparator).
+  source:
+    by: agent:integration
+  uid: b6b83dfb7bc0
+- id: ci1
+  kind: constraint
+  strength: must
+  text: 'Drive VIN from a low impedance or put >= 5 pF on it: the sampling kick through a 500 Ohm source moved later conversions
+    by -0.11 V and the first conversion by -0.70 V (-0.82 V at ss -40 C); discard the first code after enable. Gain error
+    from the pedestal is +0.21 % / -2.1 mV.'
+  rule:
+    type: integration
+    ports:
+    - VIN
+  reason: sky130_soc soc_tt_sar run 20261205-055258-000b.
+  source:
+    by: agent:integration
+  uid: 9e197d7128db
+- id: ci2
+  kind: constraint
+  strength: should
+  text: Hold SAMPLE high >= 5 ns before each conversion (track 6.7 ns to 1 mV at tt, 30 ns spec) and keep the bootstrap
+    off between conversions.
+  rule:
+    type: integration
+    ports:
+    - SAMPLE
+  reason: ana_cdac8 s5/s8.
+  source:
+    by: agent:integration
+  uid: f9a8b348f018
+- id: ci3
+  kind: constraint
+  strength: should
+  text: 'Pins: D0..D7 on the bottom edge, TOP on met4, VREFP / VREFN on met3; sky130_soc places the macro R90 in the SAR
+    tile so TOP meets the comparator INP directly. Keep TOP short and shielded (floating ~5.1 pF).'
+  rule:
+    type: integration
+    ports:
+    - D0
+    - D1
+    - D2
+    - D3
+    - D4
+    - D5
+    - D6
+    - D7
+    - TOP
+    - VREFP
+    - VREFN
+  reason: ana_cdac8 layout and the sky130_soc soc_tt_sar floorplan.
+  source:
+    by: agent:integration
+  uid: 647ff43bb732

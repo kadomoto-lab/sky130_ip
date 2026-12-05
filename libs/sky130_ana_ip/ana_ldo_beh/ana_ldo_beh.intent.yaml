@@ -1,0 +1,33 @@
+version: 1
+notes: 'Behavioural stand-in of ana_ldo (same pins, same order): a three-pole loop macro-model (error amplifier 79.5 dB
+  / ~1 MHz unity gain, follower pole ~8 MHz, pass transconductance 0.04 S into the output capacitor) with the real cell''s
+  feedback divider (VSENSE, 11 x 40 kOhm, tap at 7/11: VOUT = 11/7 VREF), 160 uA internal bleed, quiescent current ~242
+  uA, soft start (VOUT follows min(VREF, ss), ss ramps at 0.12 V/us once biased), bias-OK detection (no IBIAS or VIN below
+  ~1.5 V: pass off, soft start emptied, nothing sourced into VOUT), a current limit scaled with IBIAS (52.6 mA at VOUT =
+  0), 3.5 mV/V line regulation and a dropout of ~0.2 V. IBIAS is an nMOS-diode-like input (~1.0 V at 5 uA). Not modelled:
+  the load dependence of the real loop (phase margin rises from ~85 to ~115 deg with load; the stand-in''s is fixed), the
+  bleed''s AC-coupled boost, load regulation (0.1 mV/mA real, ~0.01 here), the supply rejection above ~100 kHz (the real
+  supply gain rises to -2 dB; the stand-in''s stays near -49 dB), corners, noise.'
+ports:
+  VIN:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  VREF:
+    kind: signal_in
+    side: W
+  IBIAS:
+    kind: bias_in
+    side: W
+  VSENSE:
+    kind: signal_in
+    side: E
+  VOUT:
+    kind: signal_out
+    side: E
+supplies:
+  VIN: supply
+  VSS: ground
+items: []

@@ -6,7 +6,7 @@ controller, register banks for analog trims, and an example microcontroller SoC 
 
 | | |
 |---|---|
-| Package | `sky130_dig_ip` 0.2.0, Apache-2.0 |
+| Package | `sky130_dig_ip` 0.3.0, Apache-2.0 |
 | PDK | SKY130A, standard cells `sky130_fd_sc_hd`, PDK commit `8afc8346a57f` (`8afc8346a57fe1ab7934ba5a6056ea8b43078e71`) |
 | Language | Verilog-2005-compatible SystemVerilog subset that both Yosys and Verilator accept. One module per cell folder, `<cell>/<cell>.sv`, named like the cell; no `include`, no `$readmem` in synthesizable cells |
 | Sibling package | `sky130_ana_ip` (analog `ana_*` cells, same repository, `libs/sky130_ana_ip`) |
@@ -25,6 +25,12 @@ controller, register banks for analog trims, and an example microcontroller SoC 
   timed. Its 1 KiB variant `dig_soc_top_1k` is hardened.
 - **`dig_ram_sp` is a flop RAM**: it synthesizes to flip-flops. Its layout (256 x 32, 0.88 x 0.89 mm, 42 mW) is
   clean, but in a real chip use an SRAM macro (`sky130_sram_macros` / OpenRAM) or DFFRAM.
+
+**Changes in 0.3.0**: integration constraints. The intents of `dig_ram_sp`, `dig_reset_sync`, `dig_clk_div` and
+`dig_sar_ctrl` carry constraints of rule type `integration` (timing per corner, pin placement, a lint waiver, the
+comparator strobe, the `diode_2` model bug) with numbers from the sky130_soc tape-out examples; see
+[section 9](#9-integrating-this-library). The RTL, macros and layouts are those of 0.2.0. Additive, so a minor
+version; released together with `sky130_ana_ip` 0.3.0 (behavioural stand-ins of the analog blocks).
 
 **Changes in 0.2.0**: one folder per cell. Each cell's files moved from the top of the library into its cell
 folder (`dig_crc/dig_crc.sv`, `.sym`, `.sch`, `.oas`, ...), as Undine's project format 4 arranges a library, and a schematic
@@ -52,13 +58,13 @@ The three large macros (`dig_ram_sp`, `dig_cpu_rv32i`, `dig_soc_top_1k`) have a 
 # from the default package index (kadomoto-lab/undine-index):
 pixi run python -m undine pkg add <project> sky130_dig_ip
 # or straight from git:
-pixi run python -m undine lib add <project> sky130_dig_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_dig_ip-v0.2.0 --subdir libs/sky130_dig_ip
+pixi run python -m undine lib add <project> sky130_dig_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_dig_ip-v0.3.0 --subdir libs/sky130_dig_ip
 ```
 
 The repository holds two packages (`sky130_ana_ip` and `sky130_dig_ip`), so Undine names the release tag
-`<name>-v<version>`: this release is `sky130_dig_ip-v0.2.0`, not `v0.2.0`.
+`<name>-v<version>`: this release is `sky130_dig_ip-v0.3.0`, not `v0.3.0`.
 
-0.2.0 uses Undine's cell folders (one folder per cell, `<cell>/<cell>.sv`, `<cell>/<cell>.oas`), so it needs an
+Since 0.2.0 the package uses Undine's cell folders (one folder per cell, `<cell>/<cell>.sv`, `<cell>/<cell>.oas`), so it needs an
 Undine with project format 4; a project on an older Undine stays on 0.1.x
 (`pkg add <project> sky130_dig_ip@~0.1`, or `--rev sky130_dig_ip-v0.1.3`). A hardened macro's symbol is placed
 by its folder path, for example `C {sky130_dig_ip/dig_crc/dig_crc.sym}`.
@@ -717,12 +723,44 @@ These limitations apply to the hardened macros. For the limitations of the RTL, 
 
 ---
 
+## 9. Integrating this library
+
+Since 0.3.0 the intents of the macros that the sky130_soc tape-out examples (Tiny Tapeout PLL and SAR tiles, a
+Caravel MCU) put into tops carry integration constraints: items of kind `constraint` with
+`rule: {type: integration, ports: [...]}` (ids `ci1`.., `source.by: agent:integration`), strength `must` or `should`,
+each with its numbers and its source in `reason`. Undine keeps rule types it does not know "for people only": they
+show in the intent and in reviews, and no flow checks them yet. `scripts/gen_integration.py` writes them; re-run it
+after a generator rewrites an intent.
+
+| Cell | Strength | Ports | Constraint |
+|---|---|---|---|
+| `dig_ram_sp` | must | clk, addr, wdata, we, be, cs, rdata | time it per corner: clk -> rdata 2.1 ns (ff) .. 5.7 ns (ss); input hold 1.17 / 1.78 / 3.27 ns (ff / tt / ss). A flop RAM: 878.19 x 888.91 um (0.78 mm2), 120,316 instances, 42 mW at a 20 ns clock |
+| `dig_ram_sp` | should | clk, addr, wdata, rdata | the LEF has every pin on the S edge (the intent says W / E); rename its GDS cells on import (names clash with other macros); 201 `diode_2` cells inside |
+| `dig_reset_sync` | should | rst_n, rst_n_out | LibreLane's SYNCASYNCNET flags the `sr` chain (`dig_reset_sync.sv` line 14): a false positive for a reset synchroniser; waive it or split the vector into separate flops |
+| `dig_clk_div` | should | clk, rst_n, en, div | W-edge met3 pins at 4.08 um pitch (clk y 3.06, rst_n 7.14, en 11.22, div[0] 15.3 .. div[15] 76.5 um): route them at least 3.68 um apart; div < 2 acts as 2; div is taken once per output period; 4 `diode_2` cells inside |
+| `dig_sar_ctrl` | must | cmp, clk, sample | it samples cmp on the rising clk: strobe the comparator with ~clk (`ana_comp_strongarm` CLK = ~clk); reset / idle hold sample = 0; the first code after reset starts from 0x00 |
+| `dig_ram_sp`, `dig_clk_div` | should | clk / clk_out | the `diode_2` model bug below |
+
+**The `diode_2` model bug.** The PDK's `sky130_fd_pr` model behind `sky130_fd_sc_hd__diode_2` (the antenna diode
+LibreLane inserts) has area 4.347e11 and perimeter 2.64e6 where 0.4347 and 2.64 are meant (um at scale 1u). In a
+post-layout SPICE netlist each one conducts ~0.86 mA at 0.27 V forward instead of leaking ~43 pA (0.5 V reverse,
+125 C); in sky130_soc one on an analog net pulled the SAR comparator's VCM to 0.47 V. The hardened `dig_clk_div` has
+4 of them and `dig_ram_sp` 201 (`dig_sar_ctrl`, `dig_reset_sync` and `dig_sync2` none). Patch the model, or leave the
+diodes out, before simulating an extracted macro or a mixed-signal top at transistor level.
+
+**With the analog package.** `sky130_ana_ip` 0.3.0 ships behavioural stand-ins of its slow blocks (`ana_cdac8_beh`,
+`ana_comp_strongarm_beh`, the PLL and power blocks) and an example top `tb_ana_sar8_sys_beh`: a SAR loop with
+`dig_sar_ctrl`-style timing runs ~10x faster with them. See section 4 of its README.
+
+---
+
 ## 日本語サマリ
 
 `sky130_dig_ip` は SKY130A (`sky130_fd_sc_hd`、PDK コミット 8afc8346a57f) 向けのデジタル IP 集で、SystemVerilog RTL で書かれています。
 
 - **内容**: RV32I CPU、APB3 ブリッジ、SPI / I2C / UART、GPIO、タイマ / PWM、WDT、FIFO、CDC、CRC / PRBS、SAR ADC コントローラ、アナログトリム用レジスタバンク、サンプル SoC (`dig_soc_top`)。
-- **導入**: `undine pkg add <project> sky130_dig_ip` (標準のパッケージインデックスから) または `undine lib add <project> sky130_dig_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_dig_ip-v0.2.0 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
+- **導入**: `undine pkg add <project> sky130_dig_ip` (標準のパッケージインデックスから) または `undine lib add <project> sky130_dig_ip https://github.com/kadomoto-lab/sky130_ip.git --rev sky130_dig_ip-v0.3.0 --subdir libs/sky130_dig_ip` で追加し、自分の RTL からモジュールをインスタンスします。
+- **0.3.0 の変更**: 統合用の制約を追加しました。`dig_ram_sp`、`dig_reset_sync`、`dig_clk_div`、`dig_sar_ctrl` の intent に rule type `integration` の制約 (コーナーごとのタイミング、ピン配置、lint の誤検出、コンパレータのストローブ、`diode_2` モデルの不具合) を sky130_soc の数値と出典つきで入れています (9 章)。RTL とマクロは 0.2.0 と同じです。
 - **0.2.0 の変更**: セルごとのフォルダ (`<cell>/<cell>.sv`、`.sym`、`.oas` など) に移しました。Undine のプロジェクト形式 4 (セルフォルダ) に対応した Undine が必要です。古い Undine では 0.1.x を使ってください。シンボルは `sky130_dig_ip/<cell>/<cell>.sym` で配置します。セルの中身は 0.1.3 と同じです。
 - **規約**: クロックは `clk`、リセットは非同期 Low アクティブの `rst_n`、バスは APB3 (待ちなし、32 ビットアクセスのみ)。
 - **検証状況**: 56 本のテストベンチがすべて PASS (2026-11-23)。Lint は `dig_soc_top` の SYNCASYNCNET 1 件 (誤検出) を除いてクリーンです。

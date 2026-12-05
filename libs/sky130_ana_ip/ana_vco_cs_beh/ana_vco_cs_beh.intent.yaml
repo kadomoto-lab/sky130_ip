@@ -1,0 +1,24 @@
+version: 1
+notes: 'Behavioural stand-in of ana_vco_cs (same pins, same order): an XSPICE controlled oscillator whose frequency is the
+  real VCO''s f(VCTRL) at tt 27 C (a table at 0 .. 1.8 V from check_specs of tb_ana_vco_cs), turned with temperature as
+  the real curve (f(0.6 V) -0.151 MHz/C, f(1.6 V) +0.285 MHz/C; below 0.6 V the shift of f(0.6 V)), 51 % duty, full-swing
+  output through 300 Ohm with 40 ps edges, supply current 0.655 uA per MHz. It starts at once (no start-up delay). VCTRL
+  is a 5 fF gate. Not modelled: supply pushing (the real VCO moves 2 % per 100 mV at 27 C, up to 5 % at -40 / 125 C), MOSFET
+  corners (Kvco spread), phase noise.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VCTRL:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: clock
+    side: E
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

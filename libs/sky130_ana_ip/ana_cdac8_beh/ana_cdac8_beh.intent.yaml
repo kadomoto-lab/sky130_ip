@@ -1,0 +1,60 @@
+version: 1
+notes: 'Behavioural stand-in of ana_cdac8 (same pins, same order): the same binary-weighted capacitor array (20 fF units,
+  255 of them, 0.5 unit of top-plate parasitic: 1 LSB = 7.04 mV at VREF 1.8 V, as the real DAC) with ideal switches: each
+  bottom plate is switched to VREFN (D = 1) or VREFP (D = 0) through a conductance of C_bit / 0.2 ns (the real R_sw C_bit),
+  so the reference currents come from VREFP / VREFN as in the real cell; the sample switch is 150 Ohm at 27 C (114 .. 195
+  Ohm over -40 .. 125 C) between VIN and TOP while SAMPLE is high; the hold pedestal is a fixed -1.4 mV (4 fF injection
+  after the switch opens). Digital inputs switch at VDD / 2 and load 3 fF. Not modelled: the bootstrap (no need for a hold
+  phase before the first sample, no VIN-dependent pedestal: the real spread is ~0.4 mV), the junctions of the sample switch
+  (the real VIN pin is kicked below ground at the first sample with a 500 Ohm source; the stand-in has no junction to clamp
+  it), capacitor mismatch.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VREFP:
+    kind: bias_in
+    side: N
+  VIN:
+    kind: signal_in
+    side: W
+  SAMPLE:
+    kind: signal_in
+    side: W
+  D0:
+    kind: signal_in
+    side: W
+  D1:
+    kind: signal_in
+    side: W
+  D2:
+    kind: signal_in
+    side: W
+  D3:
+    kind: signal_in
+    side: W
+  D4:
+    kind: signal_in
+    side: W
+  D5:
+    kind: signal_in
+    side: W
+  D6:
+    kind: signal_in
+    side: W
+  D7:
+    kind: signal_in
+    side: W
+  TOP:
+    kind: signal_out
+    side: E
+  VREFN:
+    kind: bias_in
+    side: S
+  VSS:
+    kind: ground
+    side: S
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

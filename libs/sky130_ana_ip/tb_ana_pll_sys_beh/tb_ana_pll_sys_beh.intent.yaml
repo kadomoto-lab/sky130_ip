@@ -1,0 +1,20 @@
+version: 1
+notes: 'Example top with behavioural stand-ins: a copy of tb_ana_pll_sys (same schematic) whose intent substitutes ana_pfd_beh,
+  ana_cp_beh, ana_vco_cs_beh for the transistor-level cells in every run of it (constraint c1, rule type substitute). Compare
+  with tb_ana_pll_sys to see what the stand-ins change; in a run, substitute {sky130_ana_ip/<cell>: null} netlists that cell
+  as itself again. Written by scripts/gen_integration.py.'
+items:
+- id: c1
+  kind: constraint
+  text: Netlist the analog blocks as their behavioural stand-ins.
+  strength: must
+  rule:
+    type: substitute
+    cells:
+      sky130_ana_ip/ana_pfd: sky130_ana_ip/ana_pfd_beh
+      sky130_ana_ip/ana_cp: sky130_ana_ip/ana_cp_beh
+      sky130_ana_ip/ana_vco_cs: sky130_ana_ip/ana_vco_cs_beh
+  reason: Fast top-level runs (see the sky130_ana_ip README, Integrating this library).
+  source:
+    by: agent:integration
+  uid: 936250e2c7f3

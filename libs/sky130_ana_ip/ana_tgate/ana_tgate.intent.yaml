@@ -76,3 +76,48 @@ items:
     meas: .meas dc ileak MAX par('abs(i(Vb))')
   source:
     by: agent:ana-sig
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_tgate_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_tgate:
+    sky130_ana_ip/ana_tgate_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_tgate_beh
+    accuracy: tt check_specs 2/2 real and stand-in. Ron 590 vs 584 Ohm (+1 %); off leakage fitted at -40/27/125 C (3.4 pA
+      / 1.0 nA / 0.24 uA at 1.8 V). No charge injection, no corner or VDD dependence.
+  source:
+    by: agent:integration
+  uid: 41841340edbd
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'Off leakage ~1 uA at 125 C with 1.8 V across (2.5 uA fs, 1.22 uA ff post-layout): for a high-impedance node (loop
+    filter, held sample) use a T-switch (two series gates, middle node tied to a fixed level) instead of one gate.'
+  rule:
+    type: integration
+    ports:
+    - A
+    - B
+    - EN
+  reason: 'sky130_soc soc_tt_pll: a single gate on the loop-filter tap gave 4.6 / 7.7 ns phase offset at 125 C; the T-switch
+    brought it to <= 93 ps.'
+  source:
+    by: agent:integration
+  uid: 6ccbf1824ef8
+- id: ci2
+  kind: constraint
+  strength: should
+  text: 'sky130_fd_pr diode_2 (sky130_fd_sc_hd__diode_2 antenna cells) carries a broken SPICE model in this PDK: area 4.347e11
+    / pj 2.64e6 where 0.4347 / 2.64 are meant (um with scale 1u), so a post-layout netlist with one on a net conducts ~0.86
+    mA at 0.27 V forward and pulls the node (the SAR VCM went to 0.47 V in sky130_soc). The real junction leaks ~43 pA at
+    0.5 V reverse, 125 C.'
+  rule:
+    type: integration
+    ports:
+    - A
+    - B
+  reason: Found in sky130_soc post-layout runs; a top that lets the digital flow put antenna diodes on analog nets, or extracts
+    a macro that has them (dig_clk_div 4, dig_ram_sp 201), must patch the model or simulate without them.
+  source:
+    by: agent:integration
+  uid: fc856b7f06ec

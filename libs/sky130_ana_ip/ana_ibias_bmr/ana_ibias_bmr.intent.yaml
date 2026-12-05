@@ -177,3 +177,35 @@ items:
     - ff
   source:
     by: agent:ana-ref
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_ibias_bmr_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_ibias_bmr:
+    sky130_ana_ip/ana_ibias_bmr_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_ibias_bmr_beh
+    accuracy: 9/9 both. IOUT_N0 8.53 vs 8.47 uA (+0.7 %), -40/125 C 6.87/10.78 vs 6.82/10.71 uA; VDD 1.6->2.0 V change 3.24/3.64
+      % vs 3.25/3.33 % (N/P); start-up within 5.4 %; Idd 33.9 vs 34.2 uA. Real diode-connected output devices, so VBN/VBP
+      DC levels match.
+  source:
+    by: agent:integration
+  uid: 170539563d0e
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'Size downstream blocks for 0.65..1.75 x the nominal 8.5 uA (5.4..14.8 uA): MOS corners give 6.8..11.3 uA, the poly
+    resistor spread (not in the corners) adds the rest; mismatch sigma 4.9 %. It starts only above VDD ~1.35 V. VBN ~0.72
+    V / VBP ~0.52 V below VDD are gate-only taps: no DC load.'
+  rule:
+    type: integration
+    ports:
+    - IOUT_N0
+    - IOUT_N1
+    - IOUT_P0
+    - IOUT_P1
+    - VBN
+    - VBP
+  reason: ana_ibias_bmr s1-s3/s9 and the sky130_soc power tile runs.
+  source:
+    by: agent:integration
+  uid: 199b2a60fcd3

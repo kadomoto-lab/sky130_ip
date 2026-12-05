@@ -1,0 +1,24 @@
+version: 1
+notes: 'Behavioural stand-in of ana_ring_osc (same pins, same order): an XSPICE oscillator at the real ring''s frequency
+  at tt 1.8 V (417 MHz at 27 C; 447 / 385 MHz at -40 / 125 C), 55 % duty, gated by EN (OUT = 0 when disabled), output through
+  400 Ohm with 40 ps edges; the frequency is scaled by (VDD - 0.5 V) / 1.3 V (an assumption, not fitted). Supply current
+  107 uA internal plus the load''s C V f (145 uA with the 50 fF test load), 1.3 nA disabled. Not modelled: MOSFET corners
+  (324 .. 455 MHz over ss .. ff), the start-up phase after EN rises (the stand-in''s oscillator runs on while disabled and
+  is gated), jitter.'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  EN:
+    kind: signal_in
+    side: W
+  OUT:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items: []

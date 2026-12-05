@@ -32,3 +32,55 @@ ports:
 supplies:
   VPWR: supply
   VGND: ground
+items:
+- id: ci1
+  kind: constraint
+  strength: must
+  text: 'Time the macro per corner: clk->rdata 2.1 ns (ff) .. 5.7 ns (ss); inputs need hold 1.17 / 1.78 / 3.27 ns (ff /
+    tt / ss) after clk. It is a flop RAM: 878.19 x 888.91 um (0.78 mm2), 120,316 instances, 42 mW at a 20 ns clock.'
+  rule:
+    type: integration
+    ports:
+    - clk
+    - addr
+    - wdata
+    - we
+    - be
+    - cs
+    - rdata
+  reason: sky130_soc cf_sta_macros.sh STA per corner; hardening jobs 20261205-011632-0007 / 20261205-022713-0007.
+  source:
+    by: agent:integration
+  uid: bdfed5f48746
+- id: ci2
+  kind: constraint
+  strength: should
+  text: 'The LEF puts every pin on the S edge (the intent says W/E): floorplan for that. Rename the GDS cells on import
+    (they clash with other macros'' cell names). It holds 201 diode_2 antenna cells: see the diode constraint.'
+  rule:
+    type: integration
+    ports:
+    - clk
+    - addr
+    - wdata
+    - rdata
+  reason: sky130_soc Caravel MCU integration.
+  source:
+    by: agent:integration
+  uid: d25896a8c8e4
+- id: ci3
+  kind: constraint
+  strength: should
+  text: 'sky130_fd_pr diode_2 (sky130_fd_sc_hd__diode_2 antenna cells) carries a broken SPICE model in this PDK: area 4.347e11
+    / pj 2.64e6 where 0.4347 / 2.64 are meant (um with scale 1u), so a post-layout netlist with one on a net conducts ~0.86
+    mA at 0.27 V forward and pulls the node (the SAR VCM went to 0.47 V in sky130_soc). The real junction leaks ~43 pA at
+    0.5 V reverse, 125 C.'
+  rule:
+    type: integration
+    ports:
+    - clk
+  reason: Found in sky130_soc post-layout runs; a top that lets the digital flow put antenna diodes on analog nets, or extracts
+    a macro that has them (dig_clk_div 4, dig_ram_sp 201), must patch the model or simulate without them.
+  source:
+    by: agent:integration
+  uid: 0737ba2bf57b

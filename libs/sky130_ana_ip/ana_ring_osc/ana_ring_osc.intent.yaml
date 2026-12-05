@@ -119,3 +119,15 @@ items:
     - 125
   source:
     by: agent:ana-ref
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_ring_osc_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_ring_osc:
+    sky130_ana_ip/ana_ring_osc_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_ring_osc_beh
+    accuracy: 6/6 both. f 417.2 vs 417.1 MHz (27 C), 446.9 vs 446.8 MHz (-40 C); duty 55.3 vs 56.0 %; Idd 155 vs 151 uA;
+      off current 1.3 nA. Ideal edges, no jitter.
+  source:
+    by: agent:integration
+  uid: 63adfd71bd3d

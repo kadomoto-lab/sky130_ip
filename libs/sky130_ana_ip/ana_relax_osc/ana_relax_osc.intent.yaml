@@ -198,3 +198,29 @@ items:
     - ff
   source:
     by: agent:ana-ref
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_relax_osc_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_relax_osc:
+    sky130_ana_ip/ana_relax_osc_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_relax_osc_beh
+    accuracy: '10/10 both. f 2.001 vs 2.000 MHz, VDD 1.6/2.0 V within 0.6 %; duty 50.06 vs 50.12 %; Idd 19.6 vs 22.5 uA
+      (worst); supply-ripple frequency change 3.08 vs 2.30 %. RT/CT are instances: vary ana_relax_osc_beh/RT.value / CT.value
+      for the R/C spread.'
+  source:
+    by: agent:integration
+  uid: f7d057448be5
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'Frequency follows the poly resistor and MIM capacitor: expect -22 / +30 % around 2 MHz, so trim or measure it before
+    using it as a time base.'
+  rule:
+    type: integration
+    ports:
+    - CLK
+  reason: ana_relax_osc corner runs (R/C spread not in the MOS corners).
+  source:
+    by: agent:integration
+  uid: 6716ea0675c8

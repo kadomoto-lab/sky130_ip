@@ -251,3 +251,29 @@ items:
     - ff
   source:
     by: agent:ana-ref
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_bgr_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_bgr:
+    sky130_ana_ip/ana_bgr_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_bgr_beh
+    accuracy: 11/14 (s10, s13, s14 measure amplifier nodes the stand-in lacks), 14/14 real. VREF 1.149 vs 1.149 V, TC 12.34
+      vs 12.34 ppm/C, PSRR 10 Hz / 100 kHz -58.5/-50.3 vs -60.4/-50.9 dB; start-up 6.85 vs 7.31 us; Idd 16.7 vs 16.66 uA.
+      No start-up overshoot, no mismatch.
+  source:
+    by: agent:integration
+  uid: 59eaed429e90
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'VREF has ~100 kOhm output resistance: buffer it before any DC load and keep the wiring away from switching nets;
+    untrimmed spread is +-23 mV (mismatch) around 1.149 V, and it overshoots during start-up.'
+  rule:
+    type: integration
+    ports:
+    - VREF
+  reason: 'ana_bgr s9/s7; the sky130_soc power tile (tb_ana_power_sys sys_vmx: 1.856 V LDO peak at start-up).'
+  source:
+    by: agent:integration
+  uid: cb36a8f2908e

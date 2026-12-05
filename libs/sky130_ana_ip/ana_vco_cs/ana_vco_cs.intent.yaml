@@ -190,3 +190,30 @@ items:
     missing: fail
   source:
     by: agent:ana-sig
+- id: xs1
+  kind: context
+  text: 'Behavioural stand-in for tops: sky130_ana_ip/ana_vco_cs_beh, same pins in the same order. Use substitute {sky130_ana_ip/ana_vco_cs:
+    sky130_ana_ip/ana_vco_cs_beh} in check_specs / run_simulation / sweep.'
+  rule:
+    type: stand_in
+    cell: sky130_ana_ip/ana_vco_cs_beh
+    accuracy: 7/7 both. f(0.6 V) 61.0 vs 60.9 MHz at 27 C, within 3.1 % over -40..125 C and at 1.6 V; Kvco 347.0 vs 347.1
+      MHz/V; Idd 100.6 vs 99.9 uA. No supply pushing (0 vs 5.2 %/100 mV); start-up 114-126 vs 139-140 ns.
+  source:
+    by: agent:integration
+  uid: 4f412f6dd10e
+- id: ci1
+  kind: constraint
+  strength: should
+  text: 'Design the loop for Kvco 196..376 MHz/V, not the 347 MHz/V tt schematic value: 242 (ss -40 C) .. 376 (ff 27 C)
+    MHz/V schematic, 271 tt / 196 ss -40 C / 309 ff 27 C post-layout; supply pushing up to 5 % per 100 mV, so give VDD its
+    own clean supply.'
+  rule:
+    type: integration
+    ports:
+    - VCTRL
+    - OUT
+  reason: ana_vco_cs s3/s5; sky130_soc tb_pll_vco corner sweep and the soc_tt_pll post-layout tile.
+  source:
+    by: agent:integration
+  uid: c719e9c16f5a

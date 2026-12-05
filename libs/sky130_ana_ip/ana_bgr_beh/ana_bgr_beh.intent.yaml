@@ -1,0 +1,22 @@
+version: 1
+notes: 'Behavioural stand-in of ana_bgr (same pins, same order): VREF = 1.149 V at 27 C (the real tt value) with a parabolic
+  temperature curve (-2.3 mV at -40 and 125 C, ~12 ppm/C box), 1.1 mV/V line regulation, ~100 kOhm output resistance (as
+  the real R2: drive only high-impedance inputs), supply coupling for -51 dB PSRR at 100 kHz; on a supply ramp VREF follows
+  VDD - 0.115 V until it reaches the reference (passes 1.10 V at VDD ~1.22 V, as the real cell on a 1 ms ramp) and is 0
+  below ~1 V; supply current 16.7 uA. Not modelled: the real start-up overshoot towards VDD on a fast ramp (2 .. 9 us; ana_ldo''s
+  soft start hides it), the resistor / BJT process spread and mismatch (sigma 7.5 mV: vary VDD or substitute a shifted copy),
+  noise, the internal amplifier nodes (specs s10, s13, s14 measure them: no value with the stand-in).'
+ports:
+  VDD:
+    kind: supply
+    side: N
+  VSS:
+    kind: ground
+    side: S
+  VREF:
+    kind: signal_out
+    side: E
+supplies:
+  VDD: supply
+  VSS: ground
+items: []
