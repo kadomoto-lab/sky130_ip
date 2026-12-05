@@ -2,8 +2,8 @@
 
     upy ~/undine-projects/sky130_ip/scripts/gen_standins.py [cell ...]     (default: every stand-in)
 
-Each stand-in is a schematic with the real cell's pins in the real symbol's order (so `substitute` accepts it; it has
-no symbol of its own and is called with the real cell's symbol), a few instances whose values an integrator may vary
+Each stand-in is a schematic with the real cell's pins in the real symbol's order (so `substitute` accepts it) and a
+copy of the real cell's symbol (so a consumer can also place it directly, and pkg check accepts it as an export), a few instances whose values an integrator may vary
 with `conditions` (a bias scale, the RC of the relaxation oscillator), and one code block with the model: ngspice
 B sources and XSPICE digital models (adc_bridge / d_dff / d_osc / dac_bridge), no .control, no file paths, so a
 consumer's project runs it without trusting the package. Logic inputs switch at VDD / 2 of the cell's own supply;
@@ -391,6 +391,7 @@ def write(cell: str) -> None:
             s.inst(ins[0], ins[1], ins[2], **ins[3])
     s.code("beh", m["text"].rstrip("\n"))
     s.write()
+    write_cell_file(LIBDIR, beh, ".sym", (LIBDIR / cell / f"{cell}.sym").read_text())
     real = yaml.safe_load((LIBDIR / cell / f"{cell}.intent.yaml").read_text())
     ports = {p: dict(real.get("ports", {}).get(p, {})) for p in have}
     intent = {"version": 1, "notes": m["notes"], "ports": ports, "supplies": dict(real.get("supplies") or {}),

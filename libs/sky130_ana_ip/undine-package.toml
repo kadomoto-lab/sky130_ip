@@ -16,7 +16,7 @@ cells = ["ana_amux4", "ana_bgr", "ana_bgr_amp", "ana_bgr_beh", "ana_cdac8", "ana
 
 # One folder per cell (Undine project format 4, since 0.2.0): <cell>/<cell>.sch, .sym, .oas, .netlist.yaml,
 # .intent.yaml; the testbenches and the PCell variant layouts are cell folders too. README.md and LICENSE stay at the top.
-# The ana_*_beh cells are behavioural stand-ins (schematic only, no symbol or layout): a top uses them through
+# The ana_*_beh cells are behavioural stand-ins (a schematic and a copy of the real cell's symbol, no layout): a top uses them through
 # substitute {sky130_ana_ip/<cell>: sky130_ana_ip/<cell>_beh} (README section 4).
 [files]
 include = ["*/*.sch", "*/*.sym", "*/*.oas", "*/*.netlist.yaml", "*/*.intent.yaml", "README.md", "LICENSE"]
