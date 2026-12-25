@@ -359,7 +359,8 @@ def gen_ana_ota_fc():
 
 
 # --------------------------------------------------------------------------------------------- unity-gain buffer
-# rev. 3 (after the vrf-amps review): see the notes of gen_ana_vbuf
+# rev. 3 (after the vrf-amps review): see the notes of gen_ana_vbuf. w1, w3, w6, w8 are total widths. The devices are
+# drawn with the fingers of the layout (W = finger width, mult = fingers): the models depend on the finger width.
 VB = dict(w1=24, l1=1, w3=24, l3=2, w6=240, l6=1, w8=8, lrz=3, wc=40)
 
 
@@ -369,13 +370,13 @@ def gen_ana_vbuf():
          "OUT": ("opin", "signal_out", "E"), "VSS": ("iopin", "ground", "S")}
     s = make("ana_vbuf", P)
     s.nfet("M8", d="IBIAS", g="IBIAS", s="VSS", W=VB["w8"], L=1)
-    s.nfet("M5", d="tail", g="IBIAS", s="VSS", W=2 * VB["w8"], L=1)
-    s.nfet("M1", d="x", g="OUT", s="tail", W=VB["w1"], L=VB["l1"], model="nfet_01v8_lvt")
-    s.nfet("M2", d="o1", g="VIN", s="tail", W=VB["w1"], L=VB["l1"], model="nfet_01v8_lvt")
-    s.pfet("M3", d="x", g="x", s="VDD", W=VB["w3"], L=VB["l3"], model="pfet_01v8_lvt")
-    s.pfet("M4", d="o1", g="x", s="VDD", W=VB["w3"], L=VB["l3"], model="pfet_01v8_lvt")
-    s.pfet("M6", d="OUT", g="o1", s="VDD", W=VB["w6"] / 4, L=VB["l6"], mult=4, model="pfet_01v8_lvt")
-    s.nfet("M7", d="OUT", g="IBIAS", s="VSS", W=10 * VB["w8"], L=1)
+    s.nfet("M5", d="tail", g="IBIAS", s="VSS", W=VB["w8"], L=1, mult=2)
+    s.nfet("M1", d="x", g="OUT", s="tail", W=VB["w1"] // 4, L=VB["l1"], mult=4, model="nfet_01v8_lvt")
+    s.nfet("M2", d="o1", g="VIN", s="tail", W=VB["w1"] // 4, L=VB["l1"], mult=4, model="nfet_01v8_lvt")
+    s.pfet("M3", d="x", g="x", s="VDD", W=VB["w3"] // 4, L=VB["l3"], mult=4, model="pfet_01v8_lvt")
+    s.pfet("M4", d="o1", g="x", s="VDD", W=VB["w3"] // 4, L=VB["l3"], mult=4, model="pfet_01v8_lvt")
+    s.pfet("M6", d="OUT", g="o1", s="VDD", W=VB["w6"] // 12, L=VB["l6"], mult=12, model="pfet_01v8_lvt")
+    s.nfet("M7", d="OUT", g="IBIAS", s="VSS", W=VB["w8"], L=1, mult=10)
     s.inst("sky130_fd_pr/res_high_po_0p35.sym", "RZ", {"P": "o1", "M": "cz", "B": "VSS"},
            L=VB["lrz"], model="res_high_po_0p35", spiceprefix="X", mult="1")
     s.inst("sky130_fd_pr/cap_mim_m3_1.sym", "CC", {"c0": "cz", "c1": "OUT"},
@@ -383,7 +384,8 @@ def gen_ana_vbuf():
     tb, tbol, tbst = "tb_ana_vbuf", "tb_ana_vbuf_ol", "tb_ana_vbuf_step"
     notes = ("Unity-gain voltage buffer: two-stage Miller op-amp (LVT nMOS input pair, pMOS common-source output "
              "stage that sources the load current, 100 uA class-A nMOS sink) wired as a follower inside the cell.\n"
-             "Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source). Supply 1.8 V, quiescent ~160 uA.\n"
+             "Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source). Supply 1.8 V, quiescent 126 uA "
+             "(tt 27 C; 122 .. 129 uA over tt/ss/ff, -40..125 C).\n"
              "Load: designed for 10 kOhm || 10 pF to VSS (the pMOS stage sources up to ~0.5 mA). Input / output "
              "range 0.6 .. 1.5 V (all corners, -40..125 C, 10 k || 10 pF): the loop gain stays >= 40 dB, i.e. "
              "incremental gain within 1 % of unity, and the output device M6 stays saturated (s9..s12). At 0.5 V "
@@ -391,7 +393,9 @@ def gen_ana_vbuf():
              "that the error grows quickly.\n"
              "Rev. 3 (after the vrf-amps review): LVT pair W24 L1 (was W8), LVT mirror W24 L2 (was W12 L1), output "
              "pMOS W240 (was W120), bias devices W8 / W16 / W80 (was W2 / W4 / W20). Offset: systematic < 1.5 mV; "
-             "random (Monte Carlo, tt, 40 runs) sigma 1.9 mV (was 3.9 mV).")
+             "random (Monte Carlo, tt, 120 runs) sigma 2.0 mV (was 3.9 mV).\n"
+             "The devices are drawn with the fingers of the layout (M7 is 10 x W8, an exact 10:1 mirror of M8): the "
+             "models depend on the finger width, so one wide device gives a different current.")
     dcan = {"type": "dc", "source": "Vin", "start": 0, "stop": 1.8, "step": 0.005}
     stepan = {"type": "tran", "step": "1n", "stop": "3u"}
     items = [
@@ -422,7 +426,7 @@ def gen_ana_vbuf():
         fl_specs(c, "s12", "Output device M6 saturated with >= 20 mV margin at VIN 1.5 V (sourcing 150 uA into "
                  "10 k + the 100 uA sink)", "sat", vcm=1.5, lim=0.02, dev="xm6"),
         fl_specs(c, "s13", "Offset v(OUT) - v(VIN) within +-8 mV at VIN 0.9 V (systematic < 1.5 mV; run check_specs "
-                 "with mismatch: sigma ~1.9 mV, so the limit is ~4 sigma)", "off", lim=8e-3, node="OUT"),
+                 "with mismatch: sigma ~2.0 mV, so the limit is ~4 sigma)", "off", lim=8e-3, node="OUT"),
         fl_specs(c, "s14", "Tail M5 saturated (vds - vdsat >= 0) at VIN 0.7 V", "sat", vcm=0.7, lim=0, dev="xm5"),
     ]
     finish(s, P, notes, items)

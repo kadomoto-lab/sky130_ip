@@ -98,8 +98,8 @@ C {devices/lab_pin.sym} 2020 610 3 0 {name=l61 lab=atail}
 C {devices/lab_pin.sym} 1980 640 0 0 {name=l62 lab=ibn}
 C {devices/lab_pin.sym} 2020 670 1 0 {name=l63 lab=VSS}
 C {devices/lab_pin.sym} 2020 640 0 1 {name=l64 lab=VSS}
-C {devices/lab_pin.sym} 0 930 3 0 {name=l65 lab=VDD}
-C {devices/lab_pin.sym} 0 990 1 0 {name=l66 lab=vg}
+C {devices/lab_pin.sym} 0 930 3 0 {name=l65 lab=vg}
+C {devices/lab_pin.sym} 0 990 1 0 {name=l66 lab=VDD}
 C {devices/lab_pin.sym} 420 930 3 0 {name=l67 lab=VREF}
 C {devices/lab_pin.sym} 380 960 0 0 {name=l68 lab=VSS}
 C {devices/lab_pin.sym} 420 990 1 0 {name=l69 lab=VSS}

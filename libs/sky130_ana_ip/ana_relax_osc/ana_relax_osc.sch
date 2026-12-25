@@ -40,6 +40,7 @@ C {sky130_fd_pr/nfet_01v8.sym} 400 1600 0 0 {name=XO1N nf=1 ad="'int((nf+1)/2) *
 C {sky130_fd_pr/pfet_01v8.sym} 800 1600 0 0 {name=XO1P nf=1 ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd="'0.29 / W'" nrs="'0.29 / W'" sa=0 sb=0 sd=0 mult=1 spiceprefix=X W=2 L=0.15 model=pfet_01v8 as="'int((nf+2)/2) * W/nf * 0.29'"}
 C {sky130_fd_pr/nfet_01v8.sym} 1200 1600 0 0 {name=XO2N nf=1 ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd="'0.29 / W'" nrs="'0.29 / W'" sa=0 sb=0 sd=0 mult=1 spiceprefix=X W=2 L=0.15 model=nfet_01v8 as="'int((nf+2)/2) * W/nf * 0.29'"}
 C {sky130_fd_pr/pfet_01v8.sym} 1600 1600 0 0 {name=XO2P nf=1 ad="'int((nf+1)/2) * W/nf * 0.29'" pd="'2*int((nf+1)/2) * (W/nf + 0.29)'" ps="'2*int((nf+2)/2) * (W/nf + 0.29)'" nrd="'0.29 / W'" nrs="'0.29 / W'" sa=0 sb=0 sd=0 mult=1 spiceprefix=X W=4 L=0.15 model=pfet_01v8 as="'int((nf+2)/2) * W/nf * 0.29'"}
+C {sky130_fd_pr/res_xhigh_po_0p35.sym} 2000 1600 0 0 {name=RDUM L=30 model=res_xhigh_po_0p35 spiceprefix=X mult=1}
 C {devices/lab_pin.sym} 20 -30 3 0 {name=l1 lab=enb}
 C {devices/lab_pin.sym} -20 0 0 0 {name=l2 lab=EN}
 C {devices/lab_pin.sym} 20 30 1 0 {name=l3 lab=VSS}
@@ -169,3 +170,6 @@ C {devices/lab_pin.sym} 1620 1630 1 0 {name=l126 lab=CLK}
 C {devices/lab_pin.sym} 1580 1600 0 0 {name=l127 lab=ob}
 C {devices/lab_pin.sym} 1620 1570 3 0 {name=l128 lab=VDD}
 C {devices/lab_pin.sym} 1620 1600 0 1 {name=l129 lab=VDD}
+C {devices/lab_pin.sym} 2000 1630 1 0 {name=l130 lab=VSS}
+C {devices/lab_pin.sym} 2000 1570 3 0 {name=l131 lab=VSS}
+C {devices/lab_pin.sym} 1980 1600 0 0 {name=l132 lab=VSS}

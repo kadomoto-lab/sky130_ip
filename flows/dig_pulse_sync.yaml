@@ -15,8 +15,8 @@ variables:
   CLOCK_PORT:
   - src_clk
   - dst_clk
-  PNR_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_pulse_sync.sdc
-  SIGNOFF_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_pulse_sync.sdc
+  PNR_SDC_FILE: dir::../../flows/dig_pulse_sync.sdc
+  SIGNOFF_SDC_FILE: dir::../../flows/dig_pulse_sync.sdc
   RT_MAX_LAYER: met4
   FP_PDN_MULTILAYER: false
   FP_PDN_VPITCH: 20

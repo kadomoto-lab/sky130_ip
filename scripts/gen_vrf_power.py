@@ -63,7 +63,8 @@ LIB = HERE.parent / "libs" / "sky130_ana_ip"
 LIBNAME = "sky130_ana_ip"
 BY = {"by": "agent:vrf-power"}
 C3 = ["tt", "ss", "ff"]
-PDKLIB = Path.home() / ".ciel/sky130A/libs.tech/ngspice/sky130.lib.spice"   # explicit .lib: res/cap sections
+# explicit .lib: res/cap sections. Undine puts the ngspice folder of the PDK in use for the variable
+PDKLIB = "$::SKYWATER_MODELS/sky130.lib.spice"
 RC = ["tt", "hh", "ll", "ss_hh", "ss_ll", "ff_hh", "ff_ll"]
 T3 = [-40, 27, 125]
 
@@ -188,7 +189,8 @@ def bgr_tbs():
     t.code("sim", ".op")
     t.write()
 
-    # resistor / capacitor corners (not in Undine's corner list): an explicit .lib line picks the model section
+    # resistor / capacitor corners (not in Undine's corner list): an explicit .lib line picks the model section.
+    # Not the PDK's corner symbol: Undine writes nothing for a section outside its list, so the run would be tt
     for rc in RC:
         t = Tb(f"tb_ana_bgr_vrf_rc_{rc}")
         t.vsrc("Vdd", "vdd", "0", "1.8")

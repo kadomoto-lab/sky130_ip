@@ -94,10 +94,6 @@ CONSTRAINTS = {
          "Feed IBIAS with a 10 uA sink-side reference (ana_ibias_bmr IOUT_P0 or an equal mirror); the pin sits at "
          "~0.85 V at 10 uA. Output current is ~1.97 x IBIAS.",
          "ana_cp intent and stand-in fit (IBIAS diode 111e-6*(V-0.55)^2)."),
-        ("should", ["UP", "DN", "OUT"],
-         "In a layout that uses the TT DRC deck, split the psdm over the 30 gate contacts (MR_licon.SP.6 flags the "
-         "single psdm box of the 0.2.0 layout); sky130_soc pll_cp carries the split version.",
-         "sky130_soc soc_tt_pll Tiny Tapeout precheck."),
     ],
     "ana_vco_cs": [
         ("should", ["VCTRL", "OUT"],

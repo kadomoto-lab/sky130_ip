@@ -8,7 +8,8 @@ pump, VCO), two 8-bit DACs (R-2R and a SAR capacitor DAC) and a sample-and-hold.
 Each of the 28 `ana_*` cells is a folder, `<cell>/`, that holds:
 
 - a schematic (`.sch`) and a symbol (`.sym`);
-- a DRC- and LVS-clean layout (`.oas`): KLayout DRC, Magic DRC and KLayout LVS all pass on the top cell;
+- a DRC- and LVS-clean layout (`.oas`): KLayout DRC, Magic DRC, KLayout LVS and Netgen LVS all
+  pass on the top cell;
 - a netlist description (`.netlist.yaml`);
 - an intent file (`.intent.yaml`) with machine-checkable specs, which `check_specs` runs with the `tb_*` testbenches
   that the package also ships.
@@ -19,6 +20,7 @@ the real cell's pins), for fast top-level runs; see [section 4](#4-integrating-t
 | | |
 |---|---|
 | Package | `sky130_ana_ip` 0.3.0, Apache-2.0 |
+| Changes since 0.3.0 | Fixes. Layouts: psdm kept off the poly gate contacts (Tiny Tapeout `MR_licon.SP.6`), the dummy resistor contacts of `ana_relax_osc` redrawn (`MR_licon.CON`), the inner `fb` label of `ana_ldo`, which made an extra pin, removed, and nsdm cut back off the p+ substrate taps of `ana_temp_sense` and `ana_ibias_mirror` (n/psd.8). Schematics: the `ana_bgr` capacitor plates and the `ana_vbuf` fingers match the layout, and `ana_relax_osc` has the layout's dummy resistor (`RDUM`, all terminals on VSS). The R / MIM corner testbenches `tb_ana_bgr_vrf_rc_*` run on any machine. Ports and symbols are unchanged |
 | Changes in 0.3.0 | Integration-ready: behavioural stand-ins `<cell>_beh` for 12 cells (`ana_tgate`, `ana_pfd`, `ana_cp`, `ana_vco_cs`, `ana_ibias_bmr`, `ana_comp_strongarm`, `ana_cdac8`, `ana_bgr`, `ana_por`, `ana_ring_osc`, `ana_relax_osc`, `ana_ldo`), each declared in the real cell's intent (`xs1`, rule type `stand_in`) with its spec-by-spec agreement; integration constraints (rule type `integration`) with numbers from the sky130_soc tape-out-ready examples; example tops `tb_ana_pll_sys_beh`, `tb_ana_sar8_sys_beh`, `tb_ana_power_sys_beh`; section 4 of this README. The transistor-level cells, their layouts and specs are those of 0.2.0. Only additions and intent changes (pkg check requires a patch bump); released as a minor version to mark the new integration interface, together with `sky130_dig_ip` 0.3.0 |
 | Changes in 0.2.0 | One folder per cell: each cell's files moved from the top of the library into its cell folder (`ana_bgr/ana_bgr.sch`, `.sym`, `.oas`, ...), as Undine's project format 4 arranges a library, and a schematic places a cell as `sky130_ana_ip/<cell>/<cell>.sym`. The cells themselves are those of 0.1.1. Needs an Undine with cell folders (project format 4); an older Undine installs 0.1.x only. A minor version, since in 0.x that is the breaking one |
 | Changes in 0.1.1 | The first public release, from https://github.com/kadomoto-lab/sky130_ip and the default package index. The cells are those of 0.1.0; only the manifest's `repository` changed |
@@ -114,7 +116,7 @@ Every cell meets every spec, both on the schematic and post-layout.
 | `ana_ota_miller` | Two-stage Miller op-amp with power-down (EN), 5 pF | VDD, VSS, INP, INN, IBIAS, EN, OUT | Gain >= 60 dB -> 67.1 dB; UGB >= 10 MHz -> 10.46 MHz; PM (5 pF) >= 55 deg -> 56.3 deg (ff 125 C); Idd <= 160 uA -> 111.6 uA; EN = 0 current <= 100 nA -> 2.85 nA; 1 % settle <= 300 ns -> 93.8 ns | RC | 58.4 x 42.8 |
 | `ana_pfd` | Tri-state phase-frequency detector, no dead zone | VDD, VSS, REF, FB, UP, DN | 1 ns lead 1 ns +-50 ps -> 1.0223 ns (ss -40 C); 50 ps lead 25..75 ps -> 71.1 ps (ss -40 C; 67.5 ps at 27 C); reset pulse 0.1..0.8 ns -> 0.318..0.590 ns; 8 ns lead 7.9..8.1 ns -> 7.910 ns (ss -40 C) | RC | 32.2 x 17.9 |
 | `ana_por` | Power-on reset with brown-out, ~1.45 V release, ~11 us delay | VDD, VSS, RST_N | Release 1.35..1.6 V (27 C) -> 1.397 V; over temp 1.2..1.7 V -> 1.559 V; brown-out 1.1..1.5 V -> 1.363 V; delay 3..40 us -> 13.0 us; Idd < 5 uA -> 4.535 uA | C | 53.6 x 61.0 |
-| `ana_relax_osc` | RC relaxation oscillator, 2 MHz target, EN | VDD, VSS, EN, CLK | f 1.8..2.2 MHz -> 1.831 MHz (ss); over temp 1.7..2.3 MHz -> 1.807 MHz; at VDD 1.6 / 2.0 V -> 1.762 MHz (ss -40 C); duty 45..55 % -> 50.25 %; Irun < 50 uA -> 24.4 uA; ripple spread < 5 % -> 1.98 % | RC | 64.5 x 57.5 |
+| `ana_relax_osc` | RC relaxation oscillator, 2 MHz target, EN | VDD, VSS, EN, CLK | f 1.8..2.2 MHz -> 1.832 MHz (ss); over temp 1.7..2.3 MHz -> 1.807 MHz; at VDD 1.6 / 2.0 V -> 1.762 MHz (ss -40 C); duty 45..55 % -> 50.26 %; Irun < 50 uA -> 24.4 uA; ripple spread < 5 % -> 2.10 % | RC | 64.5 x 57.5 |
 | `ana_ring_osc` | Enable-able 7-stage ring oscillator, ~340 MHz | VDD, VSS, EN, OUT | f (27 C) tt 330..450 / ss 270..380 / ff 390..520 MHz -> 342.2 / 284.0 / 399.6 MHz; over temp 250..550 MHz -> 261.8..423.6 MHz; Irun < 300 uA -> 166.9 uA; Ioff < 100 nA -> 22 nA | RC | 24.3 x 7.3 |
 | `ana_rosc_cmp` | Comparator inside `ana_relax_osc` | VDD, VSS, INP, INN, IBN, EN, OUT | Systematic offset +-5 mV -> -1.11 mV (ss -40 C); rise delay < 25 ns -> 24.48 ns (125 C); fall delay < 25 ns -> 18.05 ns | RC | 27.2 x 16.6 |
 | `ana_schmitt` | CMOS Schmitt-trigger input buffer, non-inverting | VDD, VSS, IN, OUT | VT+ 0.95..1.35 V -> 1.191..1.214 V; VT- 0.45..0.85 V -> 0.602..0.661 V; hysteresis >= 0.25 V -> 0.530 V. 27 C only | C | 6.2 x 7.0 pitch (bbox 6.4 x 7.1) |
@@ -151,8 +153,8 @@ Read these before you use a cell in a chip.
     current (~0.65..1.75 x of nominal over the R sections), the `ana_relax_osc` frequency (-21 / +29 % with the
     model library's R / MIM corners), the POR delay, the `ana_vref_div` tap resistance (s6) and the `ana_dac_r2r8`
     output impedance.
-  - The R / MIM corners were run with ngspice directly, outside `check_specs`. Plan a trim where an absolute value
-    matters.
+  - The R / MIM corners were run with ngspice directly, outside `check_specs`, except the `rc_*` specs of
+    `tb_ana_bgr_vrf_ramp` (`ana_bgr` vref and `ana_ibias_bmr` in0). Plan a trim where an absolute value matters.
 - Some post-layout runs cover only part of the spec conditions:
   - 27 C only: `ana_comp_hyst`, `ana_comp_strongarm`, `ana_ota_5t`, `ana_schmitt` and `ana_dac_r2r8` (their
     specs list no other temperatures);
@@ -173,10 +175,11 @@ Read these before you use a cell in a chip.
   - The post-layout INL/DNL yield (Monte Carlo) has not been re-checked.
 - **`ana_relax_osc`**:
   - The frequency sits low in its window: tt is ~1.85 MHz against 1.8..2.2 MHz (target 2.0 MHz). The worst cases
-    are 1.831 MHz at ss (+31 kHz margin) and 1.762 MHz at VDD 1.6 V, ss -40 C (+62 kHz margin). This comes from the
+    are 1.832 MHz at ss (+32 kHz margin) and 1.762 MHz at VDD 1.6 V, ss -40 C (+62 kHz margin). This comes from the
     schematic, not from the layout.
-  - Post-layout Monte Carlo of s10 is incomplete: the verifier finished only 2 of its runs (1.848 and 1.850 MHz).
-    The author's 40-run post-layout MC passed (min 1.828 MHz).
+  - Post-layout Monte Carlo of s10 (C extraction, tt 27 C, 150 seeds): 149 runs met, 1 gave no value (it did not
+    oscillate, a numerical failure). Mean 1.847 MHz, sigma 13 kHz, min 1.803 MHz: the mean is only about 3.6 sigma
+    above the 1.8 MHz limit.
   - The R / MIM spread above comes on top of all this: trim RT for an absolute frequency.
 - **`ana_ldo`**:
   - s7b (VOUT peak on 0 <-> 10 mA load steps with 1 us edges) is 1.9725 V against 1.98 V at ss 125 C, 1 nF: only
@@ -185,8 +188,8 @@ Read these before you use a cell in a chip.
   - CL must be 0.47..2.2 nF (not in the cell).
   - PSRR falls to ~12..16 dB at 100 kHz.
   - There is no enable pin.
-  - The internal net `fb` has a met2 label so that the testbench `.nodeset` resolves. KLayout extraction therefore
-    exports it as a 7th pin (LVS still matches).
+  - The testbenches set a `.nodeset` on the internal net `fb`. The layout has no label on it (a label would make it a
+    pin), so a post-layout netlist keeps the name only if the extraction takes net names from LVS, as Undine's does.
   - The intent notes still give RZ as ~23 kOhm; it is ~17 kOhm (L = 3 um).
 - **`ana_sh`**:
   - Droop is 0.97 mV over 2 us (limit 2 mV), against 1.6 uV on the schematic. It comes from ~3.5 fF of
@@ -245,17 +248,15 @@ Read these before you use a cell in a chip.
     `check_specs` on that cell is refused until the package is trusted (`python -m undine lib trust <project>
     sky130_ana_ip`).
   - The seven `tb_ana_bgr_vrf_rc_*` testbenches (used only by the verification specs in
-    `tb_ana_bgr_vrf_ramp/tb_ana_bgr_vrf_ramp.intent.yaml`, for the R / MIM corners) hard-code
-    `.lib /home/kadomoto/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice <corner>`. That path exists only on the
-    machine the package was built on; elsewhere those testbenches fail or are refused by the trust rule. The specs
-    of the 28 `ana_*` cells do not use them.
+    `tb_ana_bgr_vrf_ramp/tb_ana_bgr_vrf_ramp.intent.yaml`, for the R / MIM corners) read their model section with
+    `.lib $::SKYWATER_MODELS/sky130.lib.spice <section>`. Undine puts the ngspice folder of the PDK in use for the
+    variable, so they run on any machine and in a consumer's project without trust (the listing at install still
+    counts them as include paths). Leave `corners` out when you check these specs: a corner replaces the section.
+    Xschem's own netlister does not fill in the variable here.
 - **RC extraction fails on the bipolar cells.** On nets that end on a `pnp_05v5` terminal (`ana_bgr`, `ana_temp_sense`),
   Magic RC extraction crashes, so those cells were verified with C extraction only (wire resistance not modelled; at
   ~17..31 uA it is negligible). A fresh RC extraction of `ana_comp_hyst` did not converge in transient ("Timestep
   too small"). Its C extraction and an earlier RC extraction simulate and pass.
-- **Extra internal labels**: `ana_ldo` (`fb`) and `ana_temp_sense` (`va`) carry a label on an internal net, which the
-  testbenches probe. KLayout extraction exports each one as an extra pin. In a parent cell's LVS it may show up as an
-  extra floating pin.
 - **Floating dummies**: the poly / diffusion dummies at the ends of matched rows float in `ana_ota_fc`,
   `ana_comp_hyst`, `ana_rosc_cmp` and `ana_cp`'s `ana_ota_5t` child (they show up as floating nets in extraction).
   DRC and LVS are clean.
@@ -387,7 +388,6 @@ intent and in reviews and are not checked by a flow yet. In short:
 | `ana_pfd` | must | REF, FB, UP, DN | it has no reset: after power-up, a reset or opening an unlocked loop, flush it with one REF and one FB edge together (skew within +-400 ps, tb_pll_pfd_flush job 20261205-085726-0009), or close the loop and wait for lock; otherwise UP or DN can stay latched (VCTRL 0.22 V off, Kvco 38 % low: 201 vs 326.5 MHz/V). No dead zone for small errors; near-2 pi errors inside the 0.32..0.59 ns reset pulse are lost |
 | `ana_cp` | should | OUT, UP, DN | budget net charge 1.2..1.3 fC per cycle, mismatch 1.6 % (27 C) .. 5.2 % (125 C), 6.4 % post-layout; static phase offset 15..92 ps schematic, 204 ps post-layout (ss -40 C); keep VOUT 0.5..1.3 V |
 | `ana_cp` | must | IBIAS | a 10 uA reference into IBIAS (pin at ~0.85 V); output ~1.97 x IBIAS |
-| `ana_cp` | should | UP, DN, OUT | under the TT DRC deck split the psdm over the 30 gate contacts (MR_licon.SP.6) |
 | `ana_vco_cs` | should | VCTRL, OUT | design the loop for Kvco 196..376 MHz/V (corners and post-layout), not 347; supply pushing up to 5 % per 100 mV |
 | `ana_ibias_bmr` | should | outputs, VBN, VBP | size for 0.65..1.75 x 8.5 uA (5.4..14.8 uA with the resistor spread), mismatch sigma 4.9 %; starts above VDD ~1.35 V; VBN / VBP are gate-only taps |
 | `ana_tgate` | should | A, B, EN | off leakage at 125 C, 1.8 V across: 0.24 uA tt schematic (what the stand-in models), 1.22 uA ff / 2.5 uA fs post-layout: use a T-switch on a high-impedance node (a single gate gave a 4.6 / 7.7 ns PLL phase offset, the T-switch <= 93 ps) |

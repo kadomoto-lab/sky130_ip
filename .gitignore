@@ -9,3 +9,4 @@
 __pycache__/
 /CONVENTIONS.md
 /history/
+/changesets/*.json
