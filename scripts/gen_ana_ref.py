@@ -1476,6 +1476,8 @@ def ana_relax_osc():
     # output buffer
     _inv(s, "XO1", "chg", "ob", wn=1, wp=2)
     _inv(s, "XO2", "ob", "CLK", wn=2, wp=4)
+    # end dummy of the ladder's resistor row in the layout, one unit (L 30 um) with every terminal on VSS
+    res(s, "RDUM", "VSS", "VSS", L=RO_RL // 2, kind="xhigh_po_0p35")
     s.write()
     sides = symbol(c, ports)
 

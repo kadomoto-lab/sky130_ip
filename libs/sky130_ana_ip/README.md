@@ -114,7 +114,7 @@ Every cell meets every spec, both on the schematic and post-layout.
 | `ana_ota_miller` | Two-stage Miller op-amp with power-down (EN), 5 pF | VDD, VSS, INP, INN, IBIAS, EN, OUT | Gain >= 60 dB -> 67.1 dB; UGB >= 10 MHz -> 10.46 MHz; PM (5 pF) >= 55 deg -> 56.3 deg (ff 125 C); Idd <= 160 uA -> 111.6 uA; EN = 0 current <= 100 nA -> 2.85 nA; 1 % settle <= 300 ns -> 93.8 ns | RC | 58.4 x 42.8 |
 | `ana_pfd` | Tri-state phase-frequency detector, no dead zone | VDD, VSS, REF, FB, UP, DN | 1 ns lead 1 ns +-50 ps -> 1.0223 ns (ss -40 C); 50 ps lead 25..75 ps -> 71.1 ps (ss -40 C; 67.5 ps at 27 C); reset pulse 0.1..0.8 ns -> 0.318..0.590 ns; 8 ns lead 7.9..8.1 ns -> 7.910 ns (ss -40 C) | RC | 32.2 x 17.9 |
 | `ana_por` | Power-on reset with brown-out, ~1.45 V release, ~11 us delay | VDD, VSS, RST_N | Release 1.35..1.6 V (27 C) -> 1.397 V; over temp 1.2..1.7 V -> 1.559 V; brown-out 1.1..1.5 V -> 1.363 V; delay 3..40 us -> 13.0 us; Idd < 5 uA -> 4.535 uA | C | 53.6 x 61.0 |
-| `ana_relax_osc` | RC relaxation oscillator, 2 MHz target, EN | VDD, VSS, EN, CLK | f 1.8..2.2 MHz -> 1.831 MHz (ss); over temp 1.7..2.3 MHz -> 1.807 MHz; at VDD 1.6 / 2.0 V -> 1.762 MHz (ss -40 C); duty 45..55 % -> 50.25 %; Irun < 50 uA -> 24.4 uA; ripple spread < 5 % -> 1.98 % | RC | 64.5 x 57.5 |
+| `ana_relax_osc` | RC relaxation oscillator, 2 MHz target, EN | VDD, VSS, EN, CLK | f 1.8..2.2 MHz -> 1.832 MHz (ss); over temp 1.7..2.3 MHz -> 1.807 MHz; at VDD 1.6 / 2.0 V -> 1.762 MHz (ss -40 C); duty 45..55 % -> 50.26 %; Irun < 50 uA -> 24.4 uA; ripple spread < 5 % -> 2.10 % | RC | 64.5 x 57.5 |
 | `ana_ring_osc` | Enable-able 7-stage ring oscillator, ~340 MHz | VDD, VSS, EN, OUT | f (27 C) tt 330..450 / ss 270..380 / ff 390..520 MHz -> 342.2 / 284.0 / 399.6 MHz; over temp 250..550 MHz -> 261.8..423.6 MHz; Irun < 300 uA -> 166.9 uA; Ioff < 100 nA -> 22 nA | RC | 24.3 x 7.3 |
 | `ana_rosc_cmp` | Comparator inside `ana_relax_osc` | VDD, VSS, INP, INN, IBN, EN, OUT | Systematic offset +-5 mV -> -1.11 mV (ss -40 C); rise delay < 25 ns -> 24.48 ns (125 C); fall delay < 25 ns -> 18.05 ns | RC | 27.2 x 16.6 |
 | `ana_schmitt` | CMOS Schmitt-trigger input buffer, non-inverting | VDD, VSS, IN, OUT | VT+ 0.95..1.35 V -> 1.191..1.214 V; VT- 0.45..0.85 V -> 0.602..0.661 V; hysteresis >= 0.25 V -> 0.530 V. 27 C only | C | 6.2 x 7.0 pitch (bbox 6.4 x 7.1) |
@@ -173,10 +173,11 @@ Read these before you use a cell in a chip.
   - The post-layout INL/DNL yield (Monte Carlo) has not been re-checked.
 - **`ana_relax_osc`**:
   - The frequency sits low in its window: tt is ~1.85 MHz against 1.8..2.2 MHz (target 2.0 MHz). The worst cases
-    are 1.831 MHz at ss (+31 kHz margin) and 1.762 MHz at VDD 1.6 V, ss -40 C (+62 kHz margin). This comes from the
+    are 1.832 MHz at ss (+32 kHz margin) and 1.762 MHz at VDD 1.6 V, ss -40 C (+62 kHz margin). This comes from the
     schematic, not from the layout.
-  - Post-layout Monte Carlo of s10 is incomplete: the verifier finished only 2 of its runs (1.848 and 1.850 MHz).
-    The author's 40-run post-layout MC passed (min 1.828 MHz).
+  - Post-layout Monte Carlo of s10 (C extraction, tt 27 C, 150 seeds): 149 runs met, 1 gave no value (it did not
+    oscillate, a numerical failure). Mean 1.847 MHz, sigma 13 kHz, min 1.803 MHz: the mean is only about 3.6 sigma
+    above the 1.8 MHz limit.
   - The R / MIM spread above comes on top of all this: trim RT for an absolute frequency.
 - **`ana_ldo`**:
   - s7b (VOUT peak on 0 <-> 10 mA load steps with 1 us edges) is 1.9725 V against 1.98 V at ss 125 C, 1 nF: only
@@ -185,8 +186,8 @@ Read these before you use a cell in a chip.
   - CL must be 0.47..2.2 nF (not in the cell).
   - PSRR falls to ~12..16 dB at 100 kHz.
   - There is no enable pin.
-  - The internal net `fb` has a met2 label so that the testbench `.nodeset` resolves. KLayout extraction therefore
-    exports it as a 7th pin (LVS still matches).
+  - The testbenches set a `.nodeset` on the internal net `fb`. The layout has no label on it (a label would make it a
+    pin), so a post-layout netlist keeps the name only if the extraction takes net names from LVS, as Undine's does.
   - The intent notes still give RZ as ~23 kOhm; it is ~17 kOhm (L = 3 um).
 - **`ana_sh`**:
   - Droop is 0.97 mV over 2 us (limit 2 mV), against 1.6 uV on the schematic. It comes from ~3.5 fF of
@@ -254,9 +255,6 @@ Read these before you use a cell in a chip.
   Magic RC extraction crashes, so those cells were verified with C extraction only (wire resistance not modelled; at
   ~17..31 uA it is negligible). A fresh RC extraction of `ana_comp_hyst` did not converge in transient ("Timestep
   too small"). Its C extraction and an earlier RC extraction simulate and pass.
-- **Extra internal labels**: `ana_ldo` (`fb`) and `ana_temp_sense` (`va`) carry a label on an internal net, which the
-  testbenches probe. KLayout extraction exports each one as an extra pin. In a parent cell's LVS it may show up as an
-  extra floating pin.
 - **Floating dummies**: the poly / diffusion dummies at the ends of matched rows float in `ana_ota_fc`,
   `ana_comp_hyst`, `ana_rosc_cmp` and `ana_cp`'s `ana_ota_5t` child (they show up as floating nets in extraction).
   DRC and LVS are clean.

@@ -170,12 +170,6 @@ CONSTRAINTS = {
          "Frequency follows the poly resistor and MIM capacitor: expect -22 / +30 % around 2 MHz, so trim or "
          "measure it before using it as a time base.",
          "ana_relax_osc corner runs (R/C spread not in the MOS corners)."),
-        ("should", [],
-         "Tiny Tapeout's FEOL deck still flags 2 MR_licon.CON.xx in this layout: the square poly contacts of a dummy "
-         "resistor strip inside urpm, lower left corners at (0.145, 20.665) and (0.145, 52.865) um. A tile with this "
-         "cell fails that precheck until these contacts are redrawn (the resistor PCell uses 0.19 x 2.0 um bars). KLayout "
-         "and Magic DRC with the PDK decks are clean.",
-         "ana_relax_osc.oas under the Tiny Tapeout FEOL deck (sky130A_mr.drc)."),
     ],
     "dig_ram_sp": [
         ("must", ["clk", "addr", "wdata", "we", "be", "cs", "rdata"],

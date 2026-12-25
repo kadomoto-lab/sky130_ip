@@ -191,3 +191,7 @@ instances:
       mult: '1', nf: '1', nrd: '''0.29 / W''', nrs: '''0.29 / W''', pd: '''2*int((nf+1)/2) * (W/nf + 0.29)''', ps: '''2*int((nf+2)/2)
         * (W/nf + 0.29)''', sa: '0', sb: '0', sd: '0', spiceprefix: X}
     pins: {D: CLK, G: ob, S: VDD, B: VDD}
+  RDUM:
+    symbol: sky130_fd_pr/res_xhigh_po_0p35.sym
+    props: {L: '30', model: res_xhigh_po_0p35, mult: '1', spiceprefix: X}
+    pins: {M: VSS, P: VSS, B: VSS}

@@ -224,17 +224,3 @@ items:
   source:
     by: agent:integration
   uid: 6716ea0675c8
-- id: ci2
-  kind: constraint
-  strength: should
-  text: 'Tiny Tapeout''s FEOL deck still flags 2 MR_licon.CON.xx in this layout: the square poly contacts of a dummy resistor
-    strip inside urpm, lower left corners at (0.145, 20.665) and (0.145, 52.865) um. A tile with this cell fails that precheck
-    until these contacts are redrawn (the resistor PCell uses 0.19 x 2.0 um bars). KLayout and Magic DRC with the PDK decks
-    are clean.'
-  rule:
-    type: integration
-    ports: []
-  reason: ana_relax_osc.oas under the Tiny Tapeout FEOL deck (sky130A_mr.drc).
-  source:
-    by: agent:integration
-  uid: b4f738747a47
