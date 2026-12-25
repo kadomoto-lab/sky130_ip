@@ -247,18 +247,3 @@ items:
   source:
     by: agent:integration
   uid: 8c8c2be71cfa
-- id: ci3
-  kind: constraint
-  strength: should
-  text: In a layout that uses the TT DRC deck, split the psdm over the 30 gate contacts (MR_licon.SP.6 flags the single
-    psdm box of the 0.2.0 layout); sky130_soc pll_cp carries the split version.
-  rule:
-    type: integration
-    ports:
-    - UP
-    - DN
-    - OUT
-  reason: sky130_soc soc_tt_pll Tiny Tapeout precheck.
-  source:
-    by: agent:integration
-  uid: 20050a3a0136
