@@ -99,7 +99,7 @@ instances:
   CC:
     symbol: sky130_fd_pr/cap_mim_m3_1.sym
     props: {L: '30', MF: '1', W: '30', model: cap_mim_m3_1, spiceprefix: X}
-    pins: {c0: VDD, c1: vg}
+    pins: {c0: vg, c1: VDD}
   MK0:
     symbol: sky130_fd_pr/nfet_01v8.sym
     props: {L: '1', W: '0.42', ad: '''int((nf+1)/2) * W/nf * 0.29''', as: '''int((nf+2)/2) * W/nf * 0.29''', model: nfet_01v8,

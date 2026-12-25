@@ -299,7 +299,7 @@ def _bgr_core(s):
     s.pfet("MA3", d="ad1", g="ad1", s="VDD", W=4, L=16, mult=4, model=lvt)
     s.pfet("MA4", d="vg", g="ad1", s="VDD", W=4, L=16, mult=4, model=lvt)
     s.nfet("MA5", d="atail", g="ibn", s="VSS", W=8, L=2, mult=2)
-    mim(s, "CC", "VDD", "vg", W=30, L=30)
+    mim(s, "CC", "vg", "VDD", W=30, L=30)          # bottom plate on VDD, as in the layout
     # junctions on the resistor nodes (off devices: n+ to VSS, p+ to VDD): they keep the DC solver off the
     # nonphysical points where the xhigh_po voltage coefficients make a resistance negative (nodes at +-1000 V)
     for i, n in enumerate(("VREF", "e3", "va", "vb", "eb", "ea", "nb")):

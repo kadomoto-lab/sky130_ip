@@ -2,7 +2,8 @@ version: 1
 notes: 'Unity-gain voltage buffer: two-stage Miller op-amp (LVT nMOS input pair, pMOS common-source output stage
   that sources the load current, 100 uA class-A nMOS sink) wired as a follower inside the cell.
 
-  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source). Supply 1.8 V, quiescent ~160 uA.
+  Bias: IBIAS takes 10 uA sunk into the cell (from a pMOS source). Supply 1.8 V, quiescent 126 uA (tt 27 C; 122
+  .. 129 uA over tt/ss/ff, -40..125 C).
 
   Load: designed for 10 kOhm || 10 pF to VSS (the pMOS stage sources up to ~0.5 mA). Input / output range 0.6 ..
   1.5 V (all corners, -40..125 C, 10 k || 10 pF): the loop gain stays >= 40 dB, i.e. incremental gain within 1 %
@@ -11,7 +12,10 @@ notes: 'Unity-gain voltage buffer: two-stage Miller op-amp (LVT nMOS input pair,
 
   Rev. 3 (after the vrf-amps review): LVT pair W24 L1 (was W8), LVT mirror W24 L2 (was W12 L1), output pMOS W240
   (was W120), bias devices W8 / W16 / W80 (was W2 / W4 / W20). Offset: systematic < 1.5 mV; random (Monte Carlo,
-  tt, 40 runs) sigma 1.9 mV (was 3.9 mV).'
+  tt, 120 runs) sigma 2.0 mV (was 3.9 mV).
+
+  The devices are drawn with the fingers of the layout (M7 is 10 x W8, an exact 10:1 mirror of M8): the models depend
+  on the finger width, so one wide device gives a different current.'
 ports:
   VDD:
     kind: supply
@@ -229,7 +233,7 @@ items:
 - id: s13
   kind: spec
   text: 'Offset v(OUT) - v(VIN) within +-8 mV at VIN 0.9 V (systematic < 1.5 mV; run check_specs with mismatch:
-    sigma ~1.9 mV, so the limit is ~4 sigma)'
+    sigma ~2.0 mV, so the limit is ~4 sigma)'
   spec:
     measure: v(OUT) - v(VCMDC)
     min: -0.008
