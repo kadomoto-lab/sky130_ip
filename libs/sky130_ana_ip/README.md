@@ -151,8 +151,8 @@ Read these before you use a cell in a chip.
     current (~0.65..1.75 x of nominal over the R sections), the `ana_relax_osc` frequency (-21 / +29 % with the
     model library's R / MIM corners), the POR delay, the `ana_vref_div` tap resistance (s6) and the `ana_dac_r2r8`
     output impedance.
-  - The R / MIM corners were run with ngspice directly, outside `check_specs`. Plan a trim where an absolute value
-    matters.
+  - The R / MIM corners were run with ngspice directly, outside `check_specs`, except the `rc_*` specs of
+    `tb_ana_bgr_vrf_ramp` (`ana_bgr` vref and `ana_ibias_bmr` in0). Plan a trim where an absolute value matters.
 - Some post-layout runs cover only part of the spec conditions:
   - 27 C only: `ana_comp_hyst`, `ana_comp_strongarm`, `ana_ota_5t`, `ana_schmitt` and `ana_dac_r2r8` (their
     specs list no other temperatures);
@@ -245,10 +245,11 @@ Read these before you use a cell in a chip.
     `check_specs` on that cell is refused until the package is trusted (`python -m undine lib trust <project>
     sky130_ana_ip`).
   - The seven `tb_ana_bgr_vrf_rc_*` testbenches (used only by the verification specs in
-    `tb_ana_bgr_vrf_ramp/tb_ana_bgr_vrf_ramp.intent.yaml`, for the R / MIM corners) hard-code
-    `.lib /home/kadomoto/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice <corner>`. That path exists only on the
-    machine the package was built on; elsewhere those testbenches fail or are refused by the trust rule. The specs
-    of the 28 `ana_*` cells do not use them.
+    `tb_ana_bgr_vrf_ramp/tb_ana_bgr_vrf_ramp.intent.yaml`, for the R / MIM corners) read their model section with
+    `.lib $::SKYWATER_MODELS/sky130.lib.spice <section>`. Undine puts the ngspice folder of the PDK in use for the
+    variable, so they run on any machine and in a consumer's project without trust (the listing at install still
+    counts them as include paths). Leave `corners` out when you check these specs: a corner replaces the section.
+    Xschem's own netlister does not fill in the variable here.
 - **RC extraction fails on the bipolar cells.** On nets that end on a `pnp_05v5` terminal (`ana_bgr`, `ana_temp_sense`),
   Magic RC extraction crashes, so those cells were verified with C extraction only (wire resistance not modelled; at
   ~17..31 uA it is negligible). A fresh RC extraction of `ana_comp_hyst` did not converge in transient ("Timestep

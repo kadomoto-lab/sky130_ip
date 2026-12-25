@@ -36,6 +36,6 @@ instances:
 code:
 - name: sim
   symbol: devices/code_shown.sym
-  props: {only_toplevel: 'false', value: '.lib /home/kadomoto/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice ll
+  props: {only_toplevel: 'false', value: '.lib $::SKYWATER_MODELS/sky130.lib.spice ll
 
       .op'}

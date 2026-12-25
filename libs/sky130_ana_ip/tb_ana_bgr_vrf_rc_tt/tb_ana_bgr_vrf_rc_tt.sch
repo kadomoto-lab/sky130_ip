@@ -11,7 +11,7 @@ C {devices/vsource.sym} 0 640 0 0 {name=Vp0 value=0.9 savecurrent=false}
 C {devices/vsource.sym} 400 640 0 0 {name=Vp1 value=0.9 savecurrent=false}
 C {devices/code_shown.sym} 0 1280 0 0 {name=sim
 only_toplevel=false
-value=".lib /home/kadomoto/.ciel/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+value=".lib $::SKYWATER_MODELS/sky130.lib.spice tt
 .op"}
 C {devices/lab_pin.sym} 0 -30 3 0 {name=l1 lab=vdd}
 C {devices/lab_pin.sym} 0 30 1 0 {name=l2 lab=0}
