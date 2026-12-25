@@ -15,8 +15,8 @@ variables:
   CLOCK_PORT:
   - wclk
   - rclk
-  PNR_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_async_fifo.sdc
-  SIGNOFF_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_async_fifo.sdc
+  PNR_SDC_FILE: dir::../../flows/dig_async_fifo.sdc
+  SIGNOFF_SDC_FILE: dir::../../flows/dig_async_fifo.sdc
   RT_MAX_LAYER: met4
   FP_PDN_MULTILAYER: false
   FP_PDN_VPITCH: 25

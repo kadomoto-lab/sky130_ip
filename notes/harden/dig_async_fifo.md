@@ -12,15 +12,15 @@ Changeset cs-933b08 ("Harden dig_async_fifo", session harden-dig_async_fifo, Und
 ## Constraints (flows/dig_async_fifo.sdc)
 - Two clocks, both 20 ns (50 MHz, no relaxation): `create_clock wclk` and `create_clock rclk`; flow variables
   `CLOCK_PORT: [wclk, rclk]` (the flow's `clock.port: wclk` is only the primary clock Undine needs) and
-  `PNR_SDC_FILE` / `SIGNOFF_SDC_FILE` pointing at the SDC (absolute path in the project dir; home is mounted in the podman container).
+  `PNR_SDC_FILE` / `SIGNOFF_SDC_FILE` naming the SDC relative to the run folder:
+  `dir::../../flows/dig_async_fifo.sdc`.
 - `set_clock_groups -asynchronous -group wclk -group rclk`: the only crossings are the gray pointers into the 2-FF
   synchronizers (u_r2w in wclk, u_w2r in rclk) and the memory read mem[rbin] -> rdata, whose word was written >= 2 rclk
   cycles before rempty fell. No paths between the domains are timed.
 - I/O delays per domain (IO_DELAY_CONSTRAINT % of the period): wrst_n / winc / wdata / wfull / wlevel against wclk,
   rrst_n / rinc / rempty / rlevel / rdata against rclk. The rest (driving cell, load, uncertainty, derate, max fanout /
   slew / cap, propagated clocks) as LibreLane base.sdc.
-- The SDC lies in the project dir on disk (`~/undine-projects/sky130_ip/flows/dig_async_fifo.sdc`), not in the changeset
-  (write_flow only writes the YAML); keep it with the flow.
+- The SDC is tracked in `flows/` next to the YAML (write_flow only writes the YAML); keep the two together.
 
 ## Flow
 - floorplan die 0 0 130 130 um (core 12590 um2), PL_TARGET_DENSITY_PCT 60.

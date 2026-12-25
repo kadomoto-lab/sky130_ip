@@ -42,5 +42,5 @@ variables:
   - sky130_fd_sc_hd__nand2_1
   CTS_CLK_MAX_WIRE_LENGTH: 150
   CTS_MAX_CAP: 0.15
-  PNR_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_ram_sp_pnr.sdc
-  SIGNOFF_SDC_FILE: /home/kadomoto/undine-projects/sky130_ip/flows/dig_ram_sp_signoff.sdc
+  PNR_SDC_FILE: dir::../../flows/dig_ram_sp_pnr.sdc
+  SIGNOFF_SDC_FILE: dir::../../flows/dig_ram_sp_signoff.sdc

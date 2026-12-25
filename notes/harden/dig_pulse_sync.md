@@ -8,8 +8,8 @@ final run job 20261129-121258-0001 (Undine server :8704, LibreLane in podman). I
 - Supplies: VPWR (supply), VGND (ground).
 
 ## Constraints (two asynchronous clocks)
-- Custom SDC `flows/dig_pulse_sync.sdc` (on disk in the project, outside the changeset; used as PNR_SDC_FILE and
-  SIGNOFF_SDC_FILE by absolute path), based on LibreLane base.sdc: clocks src_clk and dst_clk, both 20 ns (50 MHz,
+- Custom SDC `flows/dig_pulse_sync.sdc` (tracked in `flows/`; PNR_SDC_FILE and SIGNOFF_SDC_FILE name it relative to
+  the run folder, `dir::../../flows/dig_pulse_sync.sdc`), based on LibreLane base.sdc: clocks src_clk and dst_clk, both 20 ns (50 MHz,
   no relaxation), `set_clock_groups -asynchronous` between them, so the CDC paths src_tgl -> dst_sr[0] and
   dst_sr[2] -> ack_sr[0] (2-flop synchronizer inputs) are not timed. IO delays per domain: src_rst_n / src_pulse /
   src_busy on src_clk, dst_rst_n / dst_pulse on dst_clk. Same env variables (IO_DELAY_CONSTRAINT, MAX_*, uncertainty,
@@ -49,5 +49,4 @@ final run job 20261129-121258-0001 (Undine server :8704, LibreLane in podman). I
 - Power 0.088 mW (tt, generic activity).
 - Undine run_checks after import_layout: KLayout DRC 0, Magic DRC 0 (no schematic, so no LVS in Undine; LibreLane
   netgen LVS clean).
-- Changeset not applied by the agent (the coordinator applies it); flows/dig_pulse_sync.sdc must stay on disk at
-  the absolute path the flow names.
+- Changeset not applied by the agent (the coordinator applies it).
